@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar Pulsa CS123</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5fb;color:#172b4d
+}
+header{
+ background:#102b59;color:white;
+ padding:22px 18px;border-radius:0 0 22px 22px
+}
+header h2{margin:0 0 8px}
+header p{margin:0;color:#cbdcf5}
+.container{padding:16px;max-width:1000px;margin:auto}
+.stats{
+ background:white;padding:20px;border-radius:15px;
+ margin-bottom:16px;box-shadow:0 3px 12px #0001
+}
+.stats h3{margin:0 0 8px;color:#64748b}
+.stats strong{font-size:27px;color:#1765bc}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{
+ border:0;padding:15px;border-radius:12px;
+ background:#1765bc;color:white;
+ font-size:15px;font-weight:bold;cursor:pointer
+}
+button:hover{opacity:.85}
+.panel{
+ background:white;margin-top:18px;padding:12px;
+ border-radius:15px
+}
+iframe{
+ width:100%;height:700px;
+ border:0;border-radius:10px
+}
+.hidden{display:none}
+.wa{
+ position:fixed;bottom:20px;right:18px;
+ background:#16a34a;color:white;
+ padding:15px 18px;border-radius:30px;
+ text-decoration:none;font-weight:bold;
+ box-shadow:0 3px 12px #0003
+}
+footer{text-align:center;padding:25px;color:#718096}
+</style>
+</head>
+<body>
 
+<header>
+<h2>RADAR PULSA</h2>
+<p>Dashboard Agen Referral CS123</p>
+</header>
+
+<div class="container">
+
+<div class="stats">
+<h3>Total Pengguna Referral CS123</h3>
+<strong>Menunggu koneksi data</strong>
+<p>Statistik akan ditampilkan setelah API pendaftaran tersedia.</p>
+</div>
+
+<div class="menu">
+<button onclick="tampil('home')">🏠 Menu Utama</button>
+<button onclick="tampil('daftar')">📝 Daftar Agen</button>
+<button onclick="tampil('harga')">💰 Daftar Harga</button>
+<button onclick="bagikan()">🔗 Bagikan Referral</button>
+</div>
+
+<div id="home" class="panel">
+<h3>Selamat Datang di Radar Pulsa!</h3>
+<p>Gunakan menu di atas untuk mendaftar dan melihat harga produk.</p>
+<p>Kode Referral: <b>CS123</b></p>
+</div>
+
+<div id="daftar" class="panel hidden">
+<h3>Formulir Pendaftaran Agen</h3>
+<iframe
+src="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739">
+</iframe>
+</div>
+
+<div id="harga" class="panel hidden">
+<h3>Daftar Harga Radar Pulsa</h3>
+<p>Harga mengikuti sumber resmi Radar Pulsa.</p>
+<iframe
+src="https://radarpulsa.webreport.info/harga.js.php?id=604aa7cf909256c4137b31f7c0894a1cce6d9d762708e4329135ea760efad636c5058d161f531a28782724c0ff3bc8aa3982-740">
+</iframe>
+</div>
+
+</div>
+
+<a class="wa"
+href="https://wa.me/628XXXXXXXXXX"
+target="_blank">
+WhatsApp Admin
+</a>
+
+<footer>
+RADAR PULSA CS123 © 2026
+</footer>
+
+<script>
+function tampil(id){
+ document.querySelectorAll('.panel').forEach(p=>{
+  p.classList.add('hidden');
+ });
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function bagikan(){
+ const link = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
+ if(navigator.share){
+  navigator.share({title:"Daftar Radar Pulsa CS123",url:link});
+ }else{
+  navigator.clipboard.writeText(link);
+  alert("Link pendaftaran berhasil disalin!");
+ }
+}
+</script>
+
+</body>
+</html>

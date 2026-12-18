@@ -4,138 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Radar Pulsa CS123</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;padding:15px;
-  font-family:Arial,sans-serif;
-  background:#eef3f9;color:#172033
-}
-.container{
-  max-width:850px;margin:auto;
-  background:white;padding:22px;
-  border-radius:15px;
-  box-shadow:0 4px 18px #0001
-}
-h2{color:#0755a5;margin-top:0}
-h3{color:#0755a5}
-input{
-  width:100%;padding:12px;margin:6px 0;
-  border:1px solid #ccd5df;border-radius:8px;
-  font-size:15px
-}
-button{
-  padding:12px;margin:5px 0;
-  border:0;border-radius:8px;
-  font-size:14px;font-weight:bold;
-  background:#0755a5;color:white;
-  cursor:pointer
-}
-button:disabled{opacity:.6;cursor:not-allowed}
+body{margin:0;padding:15px;font-family:Arial,sans-serif;background:#eef3f9;color:#172033}
+.container{max-width:900px;margin:auto;background:white;padding:22px;border-radius:15px;box-shadow:0 4px 18px #0001}
+h2,h3{color:#0755a5}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
+button{padding:12px;margin:5px 0;border:0;border-radius:8px;font-size:14px;font-weight:bold;background:#0755a5;color:white;cursor:pointer}
+button:disabled{opacity:.6}
 button.danger{background:#d62828}
 button.gray{background:#64748b}
 button.green{background:#13834b}
 button.small{padding:8px 12px}
-.card{
-  border:1px solid #e1e7ef;border-radius:10px;
-  padding:13px;margin:12px 0;
-  background:#fff
-}
+.card{border:1px solid #e1e7ef;border-radius:10px;padding:13px;margin:12px 0;background:white}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
 .actions button{flex:1}
 .hidden{display:none!important}
 .status{font-size:13px;color:#64748b}
 hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
-.section{
-  background:#f8fafc;padding:15px;
-  border-radius:12px;margin-top:18px
-}
-.preview{
-  width:100%;max-height:200px;
-  object-fit:contain;border-radius:8px;
-  background:#e9eef5;margin-top:8px
-}
-.tag{
-  display:inline-block;padding:5px 9px;
-  border-radius:20px;font-size:12px;
-  background:#dbeafe;color:#0755a5
-}
-.header{
-  background:#0755a5;color:white;
-  padding:18px;border-radius:12px;
-  margin-bottom:18px
-}
+.section{background:#f8fafc;padding:15px;border-radius:12px;margin-top:18px}
+.preview{width:100%;max-height:200px;object-fit:contain;border-radius:8px;background:#e9eef5;margin-top:8px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;background:#dbeafe;color:#0755a5}
+.header{background:#0755a5;color:white;padding:18px;border-radius:12px;margin-bottom:18px}
 .header h2{color:white;margin:0}
 .header p{margin-bottom:0}
-@media(max-width:550px){
-  body{padding:8px}
-  .container{padding:14px}
-  .actions button{min-width:28%}
-}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat-box{background:white;border:1px solid #dce6f1;border-radius:12px;padding:16px}
+.stat-box strong{display:block;font-size:28px;color:#0755a5;margin-top:8px}
+.stat-box small{color:#64748b}
+.stat-list{padding:0;list-style:none}
+.stat-list li{padding:10px;border-bottom:1px solid #e1e7ef;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:550px){body{padding:8px}.container{padding:14px}.actions button{min-width:28%}.stat-grid{grid-template-columns:1fr 1fr}.stat-box strong{font-size:22px}}
 </style>
 </head>
-
 <body>
 <div class="container">
 
-  <div class="header">
-    <h2>RADAR PULSA CS123</h2>
-    <p>Panel Admin Pengelolaan Website</p>
-  </div>
+<div class="header">
+<h2>RADAR PULSA CS123</h2>
+<p>Panel Admin Pengelolaan Website</p>
+</div>
 
-  <section id="loginBox">
-    <h3>Login Admin</h3>
-    <input id="email" type="email" placeholder="Email admin">
-    <input id="password" type="password" placeholder="Password admin">
-    <button id="loginBtn">LOGIN ADMIN</button>
-    <p id="loginMessage" class="status"></p>
-  </section>
+<section id="loginBox">
+<h3>Login Admin</h3>
+<input id="email" type="email" placeholder="Email admin">
+<input id="password" type="password" placeholder="Password admin">
+<button id="loginBtn">LOGIN ADMIN</button>
+<p id="loginMessage" class="status"></p>
+</section>
 
-  <section id="adminBox" class="hidden">
+<section id="adminBox" class="hidden">
+<p id="welcome" class="status"></p>
+<button id="logoutBtn" class="gray">LOGOUT</button>
 
-    <p id="welcome" class="status"></p>
-    <button id="logoutBtn" class="gray">LOGOUT</button>
+<!-- DASHBOARD STATISTIK -->
+<div class="section">
+<h3>📊 Dashboard Statistik Radar Pulsa</h3>
+<p class="status">Data statistik yang tercatat di Firebase.</p>
+<div class="stat-grid">
+<div class="stat-box">
+<small>👥 Total Pengunjung</small>
+<strong id="totalPengunjung">0</strong>
+</div>
+<div class="stat-box">
+<small>🖱️ Total Klik Iklan</small>
+<strong id="totalKlik">0</strong>
+</div>
+</div>
+<p id="statistikUpdate" class="status">Menunggu data statistik...</p>
+<hr>
+<h3>🔥 Statistik Klik Setiap Iklan</h3>
+<ul id="statistikIklan" class="stat-list">
+<li>Menunggu data klik iklan...</li>
+</ul>
+</div>
 
-    <!-- PRODUK HOT -->
-    <div class="section">
-      <h3 id="formTitle">Tambah Produk Hot</h3>
+<!-- PRODUK HOT -->
+<div class="section">
+<h3 id="formTitle">Tambah Produk Hot</h3>
+<input id="nama" placeholder="Nama produk">
+<input id="kategori" placeholder="Kategori produk">
+<input id="kode" placeholder="Kode produk">
+<button id="saveBtn">SIMPAN PRODUK</button>
+<button id="cancelBtn" class="gray hidden">BATAL EDIT</button>
+<hr>
+<h3>Daftar Produk Hot</h3>
+<div id="productList">Memuat produk...</div>
+</div>
 
-      <input id="nama" placeholder="Nama produk">
-      <input id="kategori" placeholder="Kategori produk">
-      <input id="kode" placeholder="Kode produk">
-
-      <button id="saveBtn">SIMPAN PRODUK</button>
-      <button id="cancelBtn" class="gray hidden">BATAL EDIT</button>
-
-      <hr>
-      <h3>Daftar Produk Hot</h3>
-      <div id="productList">Memuat produk...</div>
-    </div>
-
-    <!-- MANAJEMEN IKLAN -->
-    <div class="section">
-      <h3 id="iklanFormTitle">📢 Tambah Iklan Baru</h3>
-
-      <input id="iklanJudul" placeholder="Judul iklan">
-      <input id="iklanDeskripsi" placeholder="Deskripsi iklan">
-      <input id="iklanGambar" type="url" placeholder="URL gambar banner (HTTPS)">
-      <input id="iklanLink" type="url" placeholder="Link tujuan iklan (HTTPS)">
-      <input id="iklanTombol" placeholder="Tulisan tombol, contoh: DAFTAR SEKARANG">
-      <input id="iklanUrutan" type="number" min="1" placeholder="Urutan tampil, contoh: 1">
-
-      <img id="previewIklan" class="preview hidden" alt="Preview banner iklan">
-
-      <button id="simpanIklanBtn">SIMPAN IKLAN</button>
-      <button id="batalIklanBtn" class="gray hidden">BATAL EDIT IKLAN</button>
-
-      <hr>
-      <h3>Daftar Iklan</h3>
-      <p class="status">Iklan aktif dapat ditampilkan di halaman utama website.</p>
-      <div id="daftarIklan">Memuat iklan...</div>
-    </div>
-
-  </section>
+<!-- MANAJEMEN IKLAN -->
+<div class="section">
+<h3 id="iklanFormTitle">📢 Tambah Iklan Baru</h3>
+<input id="iklanJudul" placeholder="Judul iklan">
+<input id="iklanDeskripsi" placeholder="Deskripsi iklan">
+<input id="iklanGambar" type="url" placeholder="URL gambar banner (HTTPS)">
+<input id="iklanLink" type="url" placeholder="Link tujuan iklan (HTTPS)">
+<input id="iklanTombol" placeholder="Tulisan tombol">
+<input id="iklanUrutan" type="number" min="1" placeholder="Urutan tampil">
+<img id="previewIklan" class="preview hidden" alt="Preview banner">
+<button id="simpanIklanBtn">SIMPAN IKLAN</button>
+<button id="batalIklanBtn" class="gray hidden">BATAL EDIT IKLAN</button>
+<hr>
+<h3>Daftar Iklan</h3>
+<p class="status">Iklan aktif dapat ditampilkan di halaman utama website.</p>
+<div id="daftarIklan">Memuat iklan...</div>
+</div>
+</section>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -145,465 +119,383 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 <script>
 "use strict";
 
-// FIREBASE
 const firebaseConfig = {
-  apiKey: "AIzaSyATsKmmnuaF2CoECTVYRs4UL1D1z0xjx2U",
-  authDomain: "radar-pulsa-cs123.firebaseapp.com",
-  projectId: "radar-pulsa-cs123",
-  storageBucket: "radar-pulsa-cs123.firebasestorage.app",
-  messagingSenderId: "634810789185",
-  appId: "1:634810789185:web:df9162d4c2ad269566c5c0"
+ apiKey:"AIzaSyATsKmmnuaF2CoECTVYRs4UL1D1z0xjx2U",
+ authDomain:"radar-pulsa-cs123.firebaseapp.com",
+ projectId:"radar-pulsa-cs123",
+ storageBucket:"radar-pulsa-cs123.firebasestorage.app",
+ messagingSenderId:"634810789185",
+ appId:"1:634810789185:web:df9162d4c2ad269566c5c0"
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+const products=db.collection("produk_hot");
+const iklanRef=db.collection("iklan");
+const statistikRef=db.collection("statistik").doc("website");
+const statistikIklanRef=db.collection("statistik_iklan");
+const ADMIN_EMAIL="nugraharazdan87@gmail.com";
+const $=id=>document.getElementById(id);
 
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-const products = db.collection("produk_hot");
-const iklanRef = db.collection("iklan");
-
-const ADMIN_EMAIL = "nugraharazdan87@gmail.com";
-
-const $ = id => document.getElementById(id);
-
-let editingId = null;
-let editIklanId = null;
-
-let unsubscribeProduk = null;
-let unsubscribeIklan = null;
+let editingId=null;
+let editIklanId=null;
+let unsubscribeProduk=null;
+let unsubscribeIklan=null;
+let unsubscribeStatistik=null;
+let unsubscribeStatistikIklan=null;
 
 // LOGIN
-$("loginBtn").onclick = async () => {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || !password) {
-    $("loginMessage").textContent = "Isi email dan password terlebih dahulu.";
-    return;
-  }
-
-  $("loginBtn").disabled = true;
-  $("loginMessage").textContent = "Memeriksa akun...";
-
-  try {
-    await auth.signInWithEmailAndPassword(email, password);
-    $("password").value = "";
-  } catch (error) {
-    $("loginMessage").textContent = "Login gagal: " + error.message;
-  } finally {
-    $("loginBtn").disabled = false;
-  }
+$("loginBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||!password){
+  $("loginMessage").textContent="Isi email dan password terlebih dahulu.";
+  return;
+ }
+ $("loginBtn").disabled=true;
+ $("loginMessage").textContent="Memeriksa akun...";
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+  $("password").value="";
+ }catch(error){
+  $("loginMessage").textContent="Login gagal: "+error.message;
+ }finally{
+  $("loginBtn").disabled=false;
+ }
 };
 
-// LOGOUT
-$("logoutBtn").onclick = async () => {
-  try {
-    await auth.signOut();
-  } catch (error) {
-    alert("Gagal logout: " + error.message);
-  }
+$("logoutBtn").onclick=async()=>{
+ try{await auth.signOut();}
+ catch(error){alert("Gagal logout: "+error.message);}
 };
 
-// STATUS LOGIN
-auth.onAuthStateChanged(async user => {
-  stopListeners();
-
-  if (user && user.email === ADMIN_EMAIL) {
-    $("loginBox").classList.add("hidden");
-    $("adminBox").classList.remove("hidden");
-    $("welcome").textContent = "Login sebagai " + user.email;
-
-    loadProducts();
-    loadAds();
-  } else {
-    if (user) {
-      await auth.signOut();
-    }
-
-    $("loginBox").classList.remove("hidden");
-    $("adminBox").classList.add("hidden");
-    $("loginMessage").textContent = "";
-    $("password").value = "";
-  }
+auth.onAuthStateChanged(async user=>{
+ stopListeners();
+ if(user&&user.email===ADMIN_EMAIL){
+  $("loginBox").classList.add("hidden");
+  $("adminBox").classList.remove("hidden");
+  $("welcome").textContent="Login sebagai "+user.email;
+  loadProducts();
+  loadAds();
+  loadStatistics();
+ }else{
+  if(user) await auth.signOut();
+  $("loginBox").classList.remove("hidden");
+  $("adminBox").classList.add("hidden");
+  $("loginMessage").textContent="";
+  $("password").value="";
+ }
 });
 
-function stopListeners() {
-  if (unsubscribeProduk) {
-    unsubscribeProduk();
-    unsubscribeProduk = null;
-  }
-
-  if (unsubscribeIklan) {
-    unsubscribeIklan();
-    unsubscribeIklan = null;
-  }
+function stopListeners(){
+ [unsubscribeProduk,unsubscribeIklan,unsubscribeStatistik,unsubscribeStatistikIklan]
+ .forEach(fn=>{if(fn)fn();});
+ unsubscribeProduk=null;
+ unsubscribeIklan=null;
+ unsubscribeStatistik=null;
+ unsubscribeStatistikIklan=null;
 }
 
-// ==========================
+// STATISTIK WEBSITE
+function formatAngka(value){
+ return Number(value||0).toLocaleString("id-ID");
+}
+
+function loadStatistics(){
+ $("statistikUpdate").textContent="Menghubungkan ke data statistik...";
+ unsubscribeStatistik=statistikRef.onSnapshot(doc=>{
+  if(!doc.exists){
+   $("totalPengunjung").textContent="0";
+   $("totalKlik").textContent="0";
+   $("statistikUpdate").textContent="Belum ada data. Statistik menunggu pemasangan pencatatan di website.";
+   return;
+  }
+  const data=doc.data();
+  $("totalPengunjung").textContent=formatAngka(data.pengunjungTotal);
+  $("totalKlik").textContent=formatAngka(data.klikIklanTotal);
+  $("statistikUpdate").textContent="Statistik berhasil diperbarui.";
+ },error=>{
+  $("statistikUpdate").textContent="Gagal membaca statistik: "+error.message;
+ });
+
+ unsubscribeStatistikIklan=statistikIklanRef.onSnapshot(snapshot=>{
+  const area=$("statistikIklan");
+  area.replaceChildren();
+  if(snapshot.empty){
+   area.textContent="Belum ada data klik iklan.";
+   return;
+  }
+  const daftar=snapshot.docs.map(doc=>({
+   id:doc.id,...doc.data()
+  }));
+  daftar.sort((a,b)=>Number(b.totalKlik||0)-Number(a.totalKlik||0));
+  daftar.forEach(item=>{
+   const li=document.createElement("li");
+   const nama=document.createElement("span");
+   nama.textContent=item.judul||item.id;
+   const angka=document.createElement("strong");
+   angka.textContent=formatAngka(item.totalKlik)+" klik";
+   li.append(nama,angka);
+   area.append(li);
+  });
+ },error=>{
+  $("statistikIklan").textContent="Gagal membaca klik iklan: "+error.message;
+ });
+}
+
 // PRODUK HOT
-// ==========================
-
-async function loadProducts() {
-  $("productList").textContent = "Memuat produk...";
-
-  unsubscribeProduk = products.onSnapshot(snapshot => {
-    $("productList").replaceChildren();
-
-    if (snapshot.empty) {
-      $("productList").textContent = "Belum ada produk.";
-      return;
-    }
-
-    snapshot.forEach(doc => {
-      const p = doc.data();
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const name = document.createElement("strong");
-      name.textContent = p.nama || "(Tanpa nama)";
-
-      const info = document.createElement("p");
-      info.className = "status";
-      info.textContent =
-        "Kategori: " + (p.kategori || "-") +
-        " | Kode: " + (p.kode || "-");
-
-      const status = document.createElement("span");
-      status.className = "tag";
-      status.textContent = p.aktif ? "Aktif" : "Nonaktif";
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-
-      const edit = document.createElement("button");
-      edit.className = "small";
-      edit.textContent = "Edit";
-      edit.onclick = () => editProduct(doc.id, p);
-
-      const toggle = document.createElement("button");
-      toggle.className = "small gray";
-      toggle.textContent = p.aktif ? "Nonaktifkan" : "Aktifkan";
-      toggle.onclick = () => toggleProduct(doc.id, p.aktif);
-
-      const del = document.createElement("button");
-      del.className = "small danger";
-      del.textContent = "Hapus";
-      del.onclick = () => deleteProduct(doc.id);
-
-      actions.append(edit, toggle, del);
-      card.append(name, info, status, actions);
-      $("productList").append(card);
-    });
-  }, error => {
-    $("productList").textContent = "Gagal memuat produk: " + error.message;
+function loadProducts(){
+ $("productList").textContent="Memuat produk...";
+ unsubscribeProduk=products.onSnapshot(snapshot=>{
+  $("productList").replaceChildren();
+  if(snapshot.empty){
+   $("productList").textContent="Belum ada produk.";
+   return;
+  }
+  snapshot.forEach(doc=>{
+   const p=doc.data();
+   const card=document.createElement("div");
+   card.className="card";
+   const name=document.createElement("strong");
+   name.textContent=p.nama||"(Tanpa nama)";
+   const info=document.createElement("p");
+   info.className="status";
+   info.textContent="Kategori: "+(p.kategori||"-")+" | Kode: "+(p.kode||"-");
+   const status=document.createElement("span");
+   status.className="tag";
+   status.textContent=p.aktif?"Aktif":"Nonaktif";
+   const actions=document.createElement("div");
+   actions.className="actions";
+   const edit=document.createElement("button");
+   edit.className="small";
+   edit.textContent="Edit";
+   edit.onclick=()=>editProduct(doc.id,p);
+   const toggle=document.createElement("button");
+   toggle.className="small gray";
+   toggle.textContent=p.aktif?"Nonaktifkan":"Aktifkan";
+   toggle.onclick=()=>toggleProduct(doc.id,p.aktif);
+   const del=document.createElement("button");
+   del.className="small danger";
+   del.textContent="Hapus";
+   del.onclick=()=>deleteProduct(doc.id);
+   actions.append(edit,toggle,del);
+   card.append(name,info,status,actions);
+   $("productList").append(card);
   });
+ },error=>{
+  $("productList").textContent="Gagal memuat produk: "+error.message;
+ });
 }
 
-$("saveBtn").onclick = async () => {
-  const nama = $("nama").value.trim();
-  const kategori = $("kategori").value.trim();
-  const kode = $("kode").value.trim();
-
-  if (!nama || !kategori || !kode) {
-    alert("Lengkapi nama, kategori, dan kode produk.");
-    return;
+$("saveBtn").onclick=async()=>{
+ const nama=$("nama").value.trim();
+ const kategori=$("kategori").value.trim();
+ const kode=$("kode").value.trim();
+ if(!nama||!kategori||!kode){
+  alert("Lengkapi nama, kategori, dan kode produk.");
+  return;
+ }
+ const data={nama,kategori,kode};
+ $("saveBtn").disabled=true;
+ try{
+  if(editingId){
+   await products.doc(editingId).update(data);
+   alert("Produk berhasil diperbarui.");
+  }else{
+   data.aktif=true;
+   await products.add(data);
+   alert("Produk berhasil ditambahkan.");
   }
-
-  const data = {nama, kategori, kode};
-
-  $("saveBtn").disabled = true;
-
-  try {
-    if (editingId) {
-      await products.doc(editingId).update(data);
-      alert("Produk berhasil diperbarui.");
-    } else {
-      data.aktif = true;
-      await products.add(data);
-      alert("Produk berhasil ditambahkan.");
-    }
-
-    resetForm();
-  } catch (error) {
-    alert("Gagal menyimpan produk: " + error.message);
-  } finally {
-    $("saveBtn").disabled = false;
-  }
+  resetForm();
+ }catch(error){alert("Gagal menyimpan produk: "+error.message);}
+ finally{$("saveBtn").disabled=false;}
 };
 
-function editProduct(id, p) {
-  editingId = id;
-
-  $("nama").value = p.nama || "";
-  $("kategori").value = p.kategori || "";
-  $("kode").value = p.kode || "";
-
-  $("formTitle").textContent = "Edit Produk Hot";
-  $("saveBtn").textContent = "SIMPAN PERUBAHAN";
-  $("cancelBtn").classList.remove("hidden");
-
-  window.scrollTo(0, 0);
+function editProduct(id,p){
+ editingId=id;
+ $("nama").value=p.nama||"";
+ $("kategori").value=p.kategori||"";
+ $("kode").value=p.kode||"";
+ $("formTitle").textContent="Edit Produk Hot";
+ $("saveBtn").textContent="SIMPAN PERUBAHAN";
+ $("cancelBtn").classList.remove("hidden");
+ window.scrollTo(0,0);
 }
 
-async function toggleProduct(id, current) {
-  try {
-    await products.doc(id).update({aktif: !current});
-  } catch (error) {
-    alert("Gagal mengubah status: " + error.message);
-  }
+async function toggleProduct(id,current){
+ try{await products.doc(id).update({aktif:!current});}
+ catch(error){alert("Gagal mengubah status: "+error.message);}
 }
 
-async function deleteProduct(id) {
-  if (!confirm("Yakin ingin menghapus produk ini?")) return;
-
-  try {
-    await products.doc(id).delete();
-
-    if (editingId === id) resetForm();
-  } catch (error) {
-    alert("Gagal menghapus produk: " + error.message);
-  }
+async function deleteProduct(id){
+ if(!confirm("Yakin ingin menghapus produk ini?"))return;
+ try{
+  await products.doc(id).delete();
+  if(editingId===id)resetForm();
+ }catch(error){alert("Gagal menghapus produk: "+error.message);}
 }
 
-function resetForm() {
-  editingId = null;
-  $("nama").value = "";
-  $("kategori").value = "";
-  $("kode").value = "";
-
-  $("formTitle").textContent = "Tambah Produk Hot";
-  $("saveBtn").textContent = "SIMPAN PRODUK";
-  $("cancelBtn").classList.add("hidden");
+function resetForm(){
+ editingId=null;
+ $("nama").value="";
+ $("kategori").value="";
+ $("kode").value="";
+ $("formTitle").textContent="Tambah Produk Hot";
+ $("saveBtn").textContent="SIMPAN PRODUK";
+ $("cancelBtn").classList.add("hidden");
 }
+$("cancelBtn").onclick=resetForm;
 
-$("cancelBtn").onclick = resetForm;
-
-// ==========================
 // MANAJEMEN IKLAN
-// ==========================
-
-// PREVIEW GAMBAR
-$("iklanGambar").addEventListener("input", () => {
-  const value = $("iklanGambar").value.trim();
-  const preview = $("previewIklan");
-
-  if (!value) {
-    preview.classList.add("hidden");
-    preview.removeAttribute("src");
-    return;
-  }
-
-  try {
-    const url = new URL(value);
-
-    if (url.protocol !== "https:") throw new Error("HTTPS diperlukan");
-
-    preview.src = url.href;
-    preview.classList.remove("hidden");
-  } catch {
-    preview.classList.add("hidden");
-  }
+$("iklanGambar").addEventListener("input",()=>{
+ const value=$("iklanGambar").value.trim();
+ const preview=$("previewIklan");
+ try{
+  const url=new URL(value);
+  if(url.protocol!=="https:")throw new Error();
+  preview.src=url.href;
+  preview.classList.remove("hidden");
+ }catch{
+  preview.classList.add("hidden");
+  preview.removeAttribute("src");
+ }
 });
 
-function resetIklanForm() {
-  editIklanId = null;
-
-  $("iklanJudul").value = "";
-  $("iklanDeskripsi").value = "";
-  $("iklanGambar").value = "";
-  $("iklanLink").value = "";
-  $("iklanTombol").value = "";
-  $("iklanUrutan").value = "";
-
-  $("previewIklan").removeAttribute("src");
-  $("previewIklan").classList.add("hidden");
-
-  $("iklanFormTitle").textContent = "📢 Tambah Iklan Baru";
-  $("simpanIklanBtn").textContent = "SIMPAN IKLAN";
-  $("batalIklanBtn").classList.add("hidden");
+function validHttps(value){
+ try{return new URL(value).protocol==="https:";}
+ catch{return false;}
 }
 
-function validHttps(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:";
-  } catch {
-    return false;
-  }
+function resetIklanForm(){
+ editIklanId=null;
+ ["iklanJudul","iklanDeskripsi","iklanGambar","iklanLink","iklanTombol","iklanUrutan"]
+ .forEach(id=>$(id).value="");
+ $("previewIklan").removeAttribute("src");
+ $("previewIklan").classList.add("hidden");
+ $("iklanFormTitle").textContent="📢 Tambah Iklan Baru";
+ $("simpanIklanBtn").textContent="SIMPAN IKLAN";
+ $("batalIklanBtn").classList.add("hidden");
 }
 
-// SIMPAN IKLAN
-$("simpanIklanBtn").onclick = async () => {
-  const judul = $("iklanJudul").value.trim();
-  const deskripsi = $("iklanDeskripsi").value.trim();
-  const gambar = $("iklanGambar").value.trim();
-  const link = $("iklanLink").value.trim();
-  const tombol = $("iklanTombol").value.trim() || "Lihat Sekarang";
-  const urutan = Number($("iklanUrutan").value || 1);
+$("simpanIklanBtn").onclick=async()=>{
+ const judul=$("iklanJudul").value.trim();
+ const deskripsi=$("iklanDeskripsi").value.trim();
+ const gambar=$("iklanGambar").value.trim();
+ const link=$("iklanLink").value.trim();
+ const tombol=$("iklanTombol").value.trim()||"Lihat Sekarang";
+ const urutan=Number($("iklanUrutan").value||1);
 
-  if (!judul || !gambar || !link) {
-    alert("Judul, gambar, dan link tujuan wajib diisi.");
-    return;
+ if(!judul||!gambar||!link){
+  alert("Judul, gambar, dan link tujuan wajib diisi.");
+  return;
+ }
+ if(!validHttps(gambar)||!validHttps(link)){
+  alert("URL gambar dan link tujuan harus menggunakan HTTPS.");
+  return;
+ }
+ if(!Number.isFinite(urutan)||urutan<1){
+  alert("Urutan iklan minimal 1.");
+  return;
+ }
+
+ const data={
+  judul,deskripsi,gambar,link,tombol,urutan,
+  diperbarui:firebase.firestore.FieldValue.serverTimestamp()
+ };
+ $("simpanIklanBtn").disabled=true;
+ try{
+  if(editIklanId){
+   await iklanRef.doc(editIklanId).update(data);
+   alert("Iklan berhasil diperbarui.");
+  }else{
+   data.aktif=true;
+   data.dibuat=firebase.firestore.FieldValue.serverTimestamp();
+   await iklanRef.add(data);
+   alert("Iklan berhasil ditambahkan.");
   }
-
-  if (!validHttps(gambar) || !validHttps(link)) {
-    alert("URL gambar dan link tujuan harus menggunakan HTTPS.");
-    return;
-  }
-
-  if (!Number.isFinite(urutan) || urutan < 1) {
-    alert("Urutan iklan harus berupa angka minimal 1.");
-    return;
-  }
-
-  const data = {
-    judul,
-    deskripsi,
-    gambar,
-    link,
-    tombol,
-    urutan,
-    diperbarui: firebase.firestore.FieldValue.serverTimestamp()
-  };
-
-  $("simpanIklanBtn").disabled = true;
-
-  try {
-    if (editIklanId) {
-      await iklanRef.doc(editIklanId).update(data);
-      alert("Iklan berhasil diperbarui.");
-    } else {
-      data.aktif = true;
-      data.dibuat = firebase.firestore.FieldValue.serverTimestamp();
-      await iklanRef.add(data);
-      alert("Iklan berhasil ditambahkan.");
-    }
-
-    resetIklanForm();
-  } catch (error) {
-    alert("Gagal menyimpan iklan: " + error.message);
-  } finally {
-    $("simpanIklanBtn").disabled = false;
-  }
+  resetIklanForm();
+ }catch(error){alert("Gagal menyimpan iklan: "+error.message);}
+ finally{$("simpanIklanBtn").disabled=false;}
 };
+$("batalIklanBtn").onclick=resetIklanForm;
 
-$("batalIklanBtn").onclick = resetIklanForm;
-
-// MEMUAT DAFTAR IKLAN
-function loadAds() {
-  $("daftarIklan").textContent = "Memuat iklan...";
-
-  unsubscribeIklan = iklanRef.onSnapshot(snapshot => {
-    $("daftarIklan").replaceChildren();
-
-    if (snapshot.empty) {
-      $("daftarIklan").textContent = "Belum ada iklan.";
-      return;
-    }
-
-    const ads = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-
-    ads.sort((a, b) => (a.urutan || 1) - (b.urutan || 1));
-
-    ads.forEach(iklan => {
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const judul = document.createElement("strong");
-      judul.textContent = iklan.judul || "Tanpa judul";
-
-      const deskripsi = document.createElement("p");
-      deskripsi.className = "status";
-      deskripsi.textContent = iklan.deskripsi || "-";
-
-      const gambar = document.createElement("img");
-      gambar.className = "preview";
-      gambar.src = iklan.gambar || "";
-      gambar.alt = iklan.judul || "Banner iklan";
-      gambar.onerror = () => {
-        gambar.alt = "Gambar iklan tidak dapat dimuat";
-        gambar.removeAttribute("src");
-      };
-
-      const status = document.createElement("p");
-      status.textContent =
-        "Urutan: " + (iklan.urutan || 1) +
-        " | Status: " + (iklan.aktif ? "Aktif" : "Nonaktif");
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-
-      const edit = document.createElement("button");
-      edit.className = "small";
-      edit.textContent = "Edit";
-      edit.onclick = () => editAd(iklan);
-
-      const toggle = document.createElement("button");
-      toggle.className = "small gray";
-      toggle.textContent = iklan.aktif ? "Nonaktifkan" : "Aktifkan";
-      toggle.onclick = () => toggleAd(iklan.id, iklan.aktif);
-
-      const del = document.createElement("button");
-      del.className = "small danger";
-      del.textContent = "Hapus";
-      del.onclick = () => deleteAd(iklan.id);
-
-      actions.append(edit, toggle, del);
-      card.append(judul, deskripsi, gambar, status, actions);
-
-      $("daftarIklan").append(card);
-    });
-  }, error => {
-    $("daftarIklan").textContent = "Gagal memuat iklan: " + error.message;
+function loadAds(){
+ $("daftarIklan").textContent="Memuat iklan...";
+ unsubscribeIklan=iklanRef.onSnapshot(snapshot=>{
+  $("daftarIklan").replaceChildren();
+  if(snapshot.empty){
+   $("daftarIklan").textContent="Belum ada iklan.";
+   return;
+  }
+  const ads=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+  ads.sort((a,b)=>(a.urutan||1)-(b.urutan||1));
+  ads.forEach(iklan=>{
+   const card=document.createElement("div");
+   card.className="card";
+   const judul=document.createElement("strong");
+   judul.textContent=iklan.judul||"Tanpa judul";
+   const deskripsi=document.createElement("p");
+   deskripsi.className="status";
+   deskripsi.textContent=iklan.deskripsi||"-";
+   const gambar=document.createElement("img");
+   gambar.className="preview";
+   gambar.src=iklan.gambar||"";
+   gambar.alt=iklan.judul||"Banner iklan";
+   gambar.onerror=()=>gambar.removeAttribute("src");
+   const status=document.createElement("p");
+   status.textContent="Urutan: "+(iklan.urutan||1)+" | Status: "+(iklan.aktif?"Aktif":"Nonaktif");
+   const actions=document.createElement("div");
+   actions.className="actions";
+   const edit=document.createElement("button");
+   edit.className="small";
+   edit.textContent="Edit";
+   edit.onclick=()=>editAd(iklan);
+   const toggle=document.createElement("button");
+   toggle.className="small gray";
+   toggle.textContent=iklan.aktif?"Nonaktifkan":"Aktifkan";
+   toggle.onclick=()=>toggleAd(iklan.id,iklan.aktif);
+   const del=document.createElement("button");
+   del.className="small danger";
+   del.textContent="Hapus";
+   del.onclick=()=>deleteAd(iklan.id);
+   actions.append(edit,toggle,del);
+   card.append(judul,deskripsi,gambar,status,actions);
+   $("daftarIklan").append(card);
   });
+ },error=>{
+  $("daftarIklan").textContent="Gagal memuat iklan: "+error.message;
+ });
 }
 
-function editAd(iklan) {
-  editIklanId = iklan.id;
-
-  $("iklanJudul").value = iklan.judul || "";
-  $("iklanDeskripsi").value = iklan.deskripsi || "";
-  $("iklanGambar").value = iklan.gambar || "";
-  $("iklanLink").value = iklan.link || "";
-  $("iklanTombol").value = iklan.tombol || "";
-  $("iklanUrutan").value = iklan.urutan || 1;
-
-  $("iklanFormTitle").textContent = "Edit Iklan";
-  $("simpanIklanBtn").textContent = "SIMPAN PERUBAHAN";
-  $("batalIklanBtn").classList.remove("hidden");
-
-  $("iklanGambar").dispatchEvent(new Event("input"));
-  window.scrollTo(0, 0);
+function editAd(iklan){
+ editIklanId=iklan.id;
+ $("iklanJudul").value=iklan.judul||"";
+ $("iklanDeskripsi").value=iklan.deskripsi||"";
+ $("iklanGambar").value=iklan.gambar||"";
+ $("iklanLink").value=iklan.link||"";
+ $("iklanTombol").value=iklan.tombol||"";
+ $("iklanUrutan").value=iklan.urutan||1;
+ $("iklanFormTitle").textContent="Edit Iklan";
+ $("simpanIklanBtn").textContent="SIMPAN PERUBAHAN";
+ $("batalIklanBtn").classList.remove("hidden");
+ $("iklanGambar").dispatchEvent(new Event("input"));
+ window.scrollTo(0,0);
 }
 
-async function toggleAd(id, current) {
-  try {
-    await iklanRef.doc(id).update({
-      aktif: !current
-    });
-  } catch (error) {
-    alert("Gagal mengubah status iklan: " + error.message);
-  }
+async function toggleAd(id,current){
+ try{await iklanRef.doc(id).update({aktif:!current});}
+ catch(error){alert("Gagal mengubah status iklan: "+error.message);}
 }
 
-async function deleteAd(id) {
-  if (!confirm("Yakin ingin menghapus iklan ini?")) return;
-
-  try {
-    await iklanRef.doc(id).delete();
-
-    if (editIklanId === id) resetIklanForm();
-
-    alert("Iklan berhasil dihapus.");
-  } catch (error) {
-    alert("Gagal menghapus iklan: " + error.message);
-  }
+async function deleteAd(id){
+ if(!confirm("Yakin ingin menghapus iklan ini?"))return;
+ try{
+  await iklanRef.doc(id).delete();
+  if(editIklanId===id)resetIklanForm();
+  alert("Iklan berhasil dihapus.");
+ }catch(error){alert("Gagal menghapus iklan: "+error.message);}
 }
 </script>
-
 </body>
 </html>

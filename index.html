@@ -412,16 +412,62 @@ let indeksIklan=0;
 let timerIklan=null;
 
 function toggleMenu(){
- document.getElementById("navlinks").classList.toggle("show");
+ const nav = document.getElementById("navlinks");
+
+ if(nav){
+  nav.classList.toggle("show");
+ }
 }
 
 function tampil(id){
- document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
- const tujuan=document.getElementById(id);
- if(tujuan)tujuan.classList.remove("hidden");
- document.getElementById("navlinks").classList.remove("show");
- if(id==="harga")muatHarga();
- document.querySelectorAll(".navlinks button").forEach(b=>b.classList.remove("active"));
+ const panel = document.getElementById(id);
+
+ // Pastikan bagian tujuan tersedia
+ if(!panel){
+  console.error("Bagian halaman tidak ditemukan:", id);
+  return;
+ }
+
+ // Sembunyikan semua panel utama
+ document.querySelectorAll("main > .panel").forEach(item=>{
+  item.classList.add("hidden");
+ });
+
+ // Tampilkan panel tujuan
+ panel.classList.remove("hidden");
+
+ // Tutup menu navigasi HP
+ const nav = document.getElementById("navlinks");
+ nav.classList.remove("show");
+
+ // Perbarui tombol navigasi aktif
+ document.querySelectorAll("#navlinks button").forEach(button=>{
+  button.classList.remove("active");
+
+  const aksi = button.getAttribute("onclick") || "";
+
+  if(aksi.includes("tampil('" + id + "')")){
+   button.classList.add("active");
+  }
+ });
+
+ // Muat harga ketika halaman harga dibuka
+ if(id === "harga" && semuaHarga.length === 0){
+  muatHarga();
+ }
+
+ // Atur posisi halaman
+ if(id === "home"){
+  window.scrollTo({
+   top:0,
+   behavior:"smooth"
+  });
+ }else{
+  window.scrollTo({
+   top:panel.getBoundingClientRect().top + window.scrollY - 85,
+   behavior:"smooth"
+  });
+ }
 }
 
 async function catatKunjungan(){

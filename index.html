@@ -2,8 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar Pulsa CS123</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -11,44 +12,54 @@ body{
  background:#f1f5fb;color:#172b4d
 }
 header{
- background:#102b59;color:white;
- padding:22px 18px;border-radius:0 0 22px 22px
+ background:linear-gradient(135deg,#102b59,#1765bc);
+ color:white;padding:25px 18px;
+ border-radius:0 0 22px 22px
 }
 header h2{margin:0 0 8px}
-header p{margin:0;color:#cbdcf5}
-.container{padding:16px;max-width:1000px;margin:auto}
-.stats{
- background:white;padding:20px;border-radius:15px;
+header p{margin:0;color:#d5e5ff}
+.container{max-width:1000px;margin:auto;padding:16px}
+.stats,.panel{
+ background:white;padding:18px;border-radius:15px;
  margin-bottom:16px;box-shadow:0 3px 12px #0001
 }
-.stats h3{margin:0 0 8px;color:#64748b}
-.stats strong{font-size:27px;color:#1765bc}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats strong{font-size:24px;color:#1765bc}
+.menu{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
 button{
- border:0;padding:15px;border-radius:12px;
- background:#1765bc;color:white;
- font-size:15px;font-weight:bold;cursor:pointer
+ border:0;padding:14px;border-radius:11px;
+ background:#1765bc;color:white;font-weight:bold;
+ cursor:pointer;font-size:14px
 }
 button:hover{opacity:.85}
-.panel{
- background:white;margin-top:18px;padding:12px;
- border-radius:15px
-}
-iframe{
- width:100%;height:700px;
- border:0;border-radius:10px
-}
+.panel{margin-top:16px}
 .hidden{display:none}
+iframe{width:100%;height:700px;border:0}
+.search{
+ width:100%;padding:14px;border:1px solid #d5dfed;
+ border-radius:10px;font-size:15px;margin:12px 0
+}
+.product{
+ border:1px solid #e1e8f1;padding:15px;
+ border-radius:12px;margin:10px 0;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px
+}
+.product h4{margin:0 0 6px}
+.product small{color:#64748b}
+.product button{padding:9px 12px}
+.hot-title{color:#1765bc}
 .wa{
  position:fixed;bottom:20px;right:18px;
- background:#16a34a;color:white;
- padding:15px 18px;border-radius:30px;
- text-decoration:none;font-weight:bold;
- box-shadow:0 3px 12px #0003
+ background:#16a34a;color:white;padding:15px 18px;
+ border-radius:30px;text-decoration:none;
+ font-weight:bold;box-shadow:0 3px 12px #0003
 }
 footer{text-align:center;padding:25px;color:#718096}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -61,7 +72,7 @@ footer{text-align:center;padding:25px;color:#718096}
 <div class="stats">
 <h3>Total Pengguna Referral CS123</h3>
 <strong>Menunggu koneksi data</strong>
-<p>Statistik akan ditampilkan setelah API pendaftaran tersedia.</p>
+<p>Statistik akan aktif setelah tersedia akses API referral.</p>
 </div>
 
 <div class="menu">
@@ -73,8 +84,16 @@ footer{text-align:center;padding:25px;color:#718096}
 
 <div id="home" class="panel">
 <h3>Selamat Datang di Radar Pulsa!</h3>
-<p>Gunakan menu di atas untuk mendaftar dan melihat harga produk.</p>
 <p>Kode Referral: <b>CS123</b></p>
+
+<h3 class="hot-title">🔥 PRODUK HOT PILIHAN ADMIN</h3>
+<input class="search" id="cari"
+placeholder="Cari produk pilihan admin..."
+oninput="cariProduk()">
+
+<div id="produk">
+Memuat produk hot...
+</div>
 </div>
 
 <div id="daftar" class="panel hidden">
@@ -105,6 +124,8 @@ RADAR PULSA CS123 © 2026
 </footer>
 
 <script>
+let semuaProduk=[];
+
 function tampil(id){
  document.querySelectorAll('.panel').forEach(p=>{
   p.classList.add('hidden');
@@ -112,15 +133,65 @@ function tampil(id){
  document.getElementById(id).classList.remove('hidden');
 }
 
+async function muatProduk(){
+ const area=document.getElementById('produk');
+ try{
+  const response=await fetch('produk-hot.json?v='+Date.now());
+  if(!response.ok) throw new Error('Gagal membaca data');
+  const data=await response.json();
+
+  semuaProduk=(data.produk||[]).filter(p=>p.aktif===true);
+  tampilkanProduk(semuaProduk);
+ }catch(error){
+  area.innerHTML='Produk belum dapat dimuat. Periksa file produk-hot.json.';
+ }
+}
+
+function tampilkanProduk(data){
+ const area=document.getElementById('produk');
+ if(!data.length){
+  area.innerHTML='Belum ada produk hot yang aktif.';
+  return;
+ }
+
+ area.innerHTML=data.map(p=>`
+ <div class="product">
+  <div>
+   <h4>🔥 ${aman(p.nama)}</h4>
+   <small>${aman(p.kategori)} | ${aman(p.kode)}</small>
+  </div>
+  <button onclick="tampil('harga')">Lihat Harga</button>
+ </div>
+ `).join('');
+}
+
+function aman(teks){
+ return String(teks??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function cariProduk(){
+ const q=document.getElementById('cari').value.toLowerCase();
+ const hasil=semuaProduk.filter(p=>
+  (p.nama+' '+p.kode+' '+p.kategori).toLowerCase().includes(q)
+ );
+ tampilkanProduk(hasil);
+}
+
 function bagikan(){
- const link = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
+ const link="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
  if(navigator.share){
   navigator.share({title:"Daftar Radar Pulsa CS123",url:link});
  }else{
-  navigator.clipboard.writeText(link);
-  alert("Link pendaftaran berhasil disalin!");
+  navigator.clipboard.writeText(link)
+  .then(()=>alert("Link berhasil disalin!"))
+  .catch(()=>alert("Silakan salin link pendaftaran secara manual."));
  }
 }
+
+muatProduk();
 </script>
 
 </body>

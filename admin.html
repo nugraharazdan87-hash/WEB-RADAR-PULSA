@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Radar Pulsa CS123</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;color:#172033
+}
+.container{
+  max-width:750px;margin:auto;
+  background:white;padding:22px;
+  border-radius:15px;
+  box-shadow:0 4px 18px #0001
+}
+h2{color:#0755a5;margin-top:0}
+input,button{
+  width:100%;padding:12px;margin:6px 0;
+  border:1px solid #ccd5df;border-radius:8px;
+  font-size:15px
+}
+button{
+  background:#0755a5;color:white;
+  border:0;font-weight:bold;cursor:pointer
+}
+button.danger{background:#d62828}
+button.gray{background:#64748b}
+button.small{width:auto;padding:8px 12px}
+.card{
+  border:1px solid #e1e7ef;border-radius:10px;
+  padding:13px;margin:12px 0
+}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{flex:1}
+.hidden{display:none}
+.status{font-size:13px;color:#64748b}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2>RADAR PULSA CS123</h2>
+  <p class="status">Panel Admin Produk Hot</p>
+
+  <section id="loginBox">
+    <h3>Login Admin</h3>
+    <input id="email" type="email"
+      placeholder="Email admin">
+    <input id="password" type="password"
+      placeholder="Password admin">
+    <button id="loginBtn">LOGIN</button>
+    <p id="loginMessage" class="status"></p>
+  </section>
+
+  <section id="adminBox" class="hidden">
+    <p id="welcome"></p>
+    <button id="logoutBtn" class="gray">LOGOUT</button>
+
+    <hr>
+    <h3 id="formTitle">Tambah Produk Hot</h3>
+
+    <input id="nama" placeholder="Nama produk">
+    <input id="kategori" placeholder="Kategori produk">
+    <input id="kode" placeholder="Kode produk">
+
+    <button id="saveBtn">SIMPAN PRODUK</button>
+    <button id="cancelBtn" class="gray hidden">
+      BATAL EDIT
+    </button>
+
+    <hr>
+    <h3>Daftar Produk Hot</h3>
+    <div id="productList">Memuat produk...</div>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyATsKmmnuaF2CoECTVYRs4UL1D1z0xjx2U",
+  authDomain: "radar-pulsa-cs123.firebaseapp.com",
+  projectId: "radar-pulsa-cs123",
+  storageBucket: "radar-pulsa-cs123.firebasestorage.app",
+  messagingSenderId: "634810789185",
+  appId: "1:634810789185:web:df9162d4c2ad269566c5c0"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const products = db.collection("produk_hot");
+
+const ADMIN_EMAIL = "nugraharazdan87@gmail.com";
+
+const loginBox = document.getElementById("loginBox");
+const adminBox = document.getElementById("adminBox");
+const loginMessage = document.getElementById("loginMessage");
+const productList = document.getElementById("productList");
+
+let editingId = null;
+let unsubscribe = null;
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  loginMessage.textContent = "Memeriksa akun...";
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+  } catch (error) {
+    loginMessage.textContent = "Login gagal: " + error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = () => {
+  auth.signOut();
+};
+
+auth.onAuthStateChanged(async user => {
+  if (unsubscribe) {
+    unsubscribe();
+    unsubscribe = null;
+  }
+
+  if (user && user.email === ADMIN_EMAIL) {
+    loginBox.classList.add("hidden");
+    adminBox.classList.remove("hidden");
+    document.getElementById("welcome").textContent =
+      "Login sebagai " + user.email;
+
+    loadProducts();
+  } else {
+    if (user) await auth.signOut();
+    loginBox.classList.remove("hidden");
+    adminBox.classList.add("hidden");
+    productList.textContent = "";
+  }
+});
+
+async function loadProducts() {
+  productList.textContent = "Memuat produk...";
+
+  unsubscribe = products.onSnapshot(snapshot => {
+    productList.replaceChildren();
+
+    if (snapshot.empty) {
+      productList.textContent = "Belum ada produk.";
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const p = doc.data();
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const name = document.createElement("strong");
+      name.textContent = p.nama || "(Tanpa nama)";
+
+      const info = document.createElement("p");
+      info.textContent =
+        "Kategori: " + (p.kategori || "-") +
+        " | Kode: " + (p.kode || "-");
+
+      const status = document.createElement("p");
+      status.textContent = p.aktif ? "Status: Aktif" : "Status: Nonaktif";
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const edit = document.createElement("button");
+      edit.className = "small";
+      edit.textContent = "Edit";
+      edit.onclick = () => editProduct(doc.id, p);
+
+      const toggle = document.createElement("button");
+      toggle.className = "small gray";
+      toggle.textContent = p.aktif ? "Nonaktifkan" : "Aktifkan";
+      toggle.onclick = () => toggleProduct(doc.id, p.aktif);
+
+      const del = document.createElement("button");
+      del.className = "small danger";
+      del.textContent = "Hapus";
+      del.onclick = () => deleteProduct(doc.id);
+
+      actions.append(edit, toggle, del);
+      card.append(name, info, status, actions);
+      productList.append(card);
+    });
+  }, error => {
+    productList.textContent = "Gagal memuat: " + error.message;
+  });
+}
+
+document.getElementById("saveBtn").onclick = async () => {
+  const nama = document.getElementById("nama").value.trim();
+  const kategori = document.getElementById("kategori").value.trim();
+  const kode = document.getElementById("kode").value.trim();
+
+  if (!nama || !kategori || !kode) {
+    alert("Lengkapi nama, kategori, dan kode produk.");
+    return;
+  }
+
+  const data = { nama, kategori, kode, aktif: true };
+
+  try {
+    if (editingId) {
+      await products.doc(editingId).update({
+        nama, kategori, kode
+      });
+      alert("Produk berhasil diperbarui.");
+    } else {
+      await products.add(data);
+      alert("Produk berhasil ditambahkan.");
+    }
+
+    resetForm();
+  } catch (error) {
+    alert("Gagal menyimpan: " + error.message);
+  }
+};
+
+function editProduct(id, p) {
+  editingId = id;
+  document.getElementById("nama").value = p.nama || "";
+  document.getElementById("kategori").value = p.kategori || "";
+  document.getElementById("kode").value = p.kode || "";
+  document.getElementById("formTitle").textContent = "Edit Produk";
+  document.getElementById("saveBtn").textContent = "SIMPAN PERUBAHAN";
+  document.getElementById("cancelBtn").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+async function toggleProduct(id, current) {
+  try {
+    await products.doc(id).update({ aktif: !current });
+  } catch (error) {
+    alert("Gagal mengubah status: " + error.message);
+  }
+}
+
+async function deleteProduct(id) {
+  if (!confirm("Yakin ingin menghapus produk ini?")) return;
+
+  try {
+    await products.doc(id).delete();
+    if (editingId === id) resetForm();
+  } catch (error) {
+    alert("Gagal menghapus: " + error.message);
+  }
+}
+
+function resetForm() {
+  editingId = null;
+  document.getElementById("nama").value = "";
+  document.getElementById("kategori").value = "";
+  document.getElementById("kode").value = "";
+  document.getElementById("formTitle").textContent = "Tambah Produk Hot";
+  document.getElementById("saveBtn").textContent = "SIMPAN PRODUK";
+  document.getElementById("cancelBtn").classList.add("hidden");
+}
+
+document.getElementById("cancelBtn").onclick = resetForm;
+</script>
+</body>
+</html>

@@ -57,6 +57,10 @@ iframe{width:100%;height:700px;border:0}
  font-weight:bold;box-shadow:0 3px 12px #0003
 }
 footer{text-align:center;padding:25px;color:#718096}
+@media(max-width:550px){
+ .product{align-items:flex-start;flex-direction:column}
+ .product button{width:100%}
+}
 </style>
 </head>
 
@@ -87,13 +91,12 @@ footer{text-align:center;padding:25px;color:#718096}
 <p>Kode Referral: <b>CS123</b></p>
 
 <h3 class="hot-title">🔥 PRODUK HOT PILIHAN ADMIN</h3>
+
 <input class="search" id="cari"
 placeholder="Cari produk pilihan admin..."
 oninput="cariProduk()">
 
-<div id="produk">
-Memuat produk hot...
-</div>
+<div id="produk">Menghubungkan ke database...</div>
 </div>
 
 <div id="daftar" class="panel hidden">
@@ -115,7 +118,7 @@ src="https://radarpulsa.webreport.info/harga.js.php?id=604aa7cf909256c4137b31f7c
 
 <a class="wa"
 href="https://wa.me/628XXXXXXXXXX"
-target="_blank">
+target="_blank" rel="noopener">
 WhatsApp Admin
 </a>
 
@@ -123,8 +126,25 @@ WhatsApp Admin
 RADAR PULSA CS123 © 2026
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
-let semuaProduk=[];
+const firebaseConfig = {
+ apiKey: "AIzaSyATsKmmnuaF2CoECTVYRs4UL1D1z0xjx2U",
+ authDomain: "radar-pulsa-cs123.firebaseapp.com",
+ projectId: "radar-pulsa-cs123",
+ storageBucket: "radar-pulsa-cs123.firebasestorage.app",
+ messagingSenderId: "634810789185",
+ appId: "1:634810789185:web:df9162d4c2ad269566c5c0"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+const produkRef = db.collection("produk_hot");
+
+let semuaProduk = [];
 
 function tampil(id){
  document.querySelectorAll('.panel').forEach(p=>{
@@ -133,61 +153,78 @@ function tampil(id){
  document.getElementById(id).classList.remove('hidden');
 }
 
-async function muatProduk(){
- const area=document.getElementById('produk');
- try{
-  const response=await fetch('produk-hot.json?v='+Date.now());
-  if(!response.ok) throw new Error('Gagal membaca data');
-  const data=await response.json();
+function muatProduk(){
+ const area = document.getElementById('produk');
 
-  semuaProduk=(data.produk||[]).filter(p=>p.aktif===true);
-  tampilkanProduk(semuaProduk);
- }catch(error){
-  area.innerHTML='Produk belum dapat dimuat. Periksa file produk-hot.json.';
- }
+ produkRef.where('aktif','==',true).onSnapshot(snapshot=>{
+  semuaProduk = [];
+
+  snapshot.forEach(doc=>{
+   semuaProduk.push(doc.data());
+  });
+
+  cariProduk();
+
+ },error=>{
+  console.error(error);
+  area.textContent =
+   'Produk belum dapat dimuat. Periksa koneksi database dan Rules Firestore.';
+ });
 }
 
 function tampilkanProduk(data){
- const area=document.getElementById('produk');
+ const area = document.getElementById('produk');
+
  if(!data.length){
-  area.innerHTML='Belum ada produk hot yang aktif.';
+  area.textContent = 'Belum ada produk hot yang aktif.';
   return;
  }
 
- area.innerHTML=data.map(p=>`
- <div class="product">
-  <div>
-   <h4>🔥 ${aman(p.nama)}</h4>
-   <small>${aman(p.kategori)} | ${aman(p.kode)}</small>
+ area.innerHTML = data.map(p=>`
+  <div class="product">
+   <div>
+    <h4>🔥 ${aman(p.nama)}</h4>
+    <small>${aman(p.kategori)} | ${aman(p.kode)}</small>
+   </div>
+   <button onclick="tampil('harga')">Lihat Harga</button>
   </div>
-  <button onclick="tampil('harga')">Lihat Harga</button>
- </div>
  `).join('');
 }
 
 function aman(teks){
  return String(teks??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
  }[c]));
 }
 
 function cariProduk(){
- const q=document.getElementById('cari').value.toLowerCase();
- const hasil=semuaProduk.filter(p=>
-  (p.nama+' '+p.kode+' '+p.kategori).toLowerCase().includes(q)
+ const q = document.getElementById('cari').value.toLowerCase();
+
+ const hasil = semuaProduk.filter(p=>
+  String(p.nama||'').toLowerCase().includes(q) ||
+  String(p.kode||'').toLowerCase().includes(q) ||
+  String(p.kategori||'').toLowerCase().includes(q)
  );
+
  tampilkanProduk(hasil);
 }
 
 function bagikan(){
- const link="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
+ const link = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
+
  if(navigator.share){
-  navigator.share({title:"Daftar Radar Pulsa CS123",url:link});
+  navigator.share({
+   title:"Daftar Radar Pulsa CS123",
+   url:link
+  });
  }else{
   navigator.clipboard.writeText(link)
-  .then(()=>alert("Link berhasil disalin!"))
-  .catch(()=>alert("Silakan salin link pendaftaran secara manual."));
+   .then(()=>alert("Link berhasil disalin!"))
+   .catch(()=>alert("Silakan salin link pendaftaran secara manual."));
  }
 }
 

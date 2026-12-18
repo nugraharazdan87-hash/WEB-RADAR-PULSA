@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -34,11 +35,11 @@ button{
 }
 button:hover{opacity:.85}
 .panel{margin-top:16px}
-.hidden{display:none}
+.hidden{display:none!important}
 iframe{width:100%;height:700px;border:0}
-.search{
+.search,.filter{
  width:100%;padding:14px;border:1px solid #d5dfed;
- border-radius:10px;font-size:15px;margin:12px 0
+ border-radius:10px;font-size:15px;margin:10px 0
 }
 .product{
  border:1px solid #e1e8f1;padding:15px;
@@ -50,6 +51,25 @@ iframe{width:100%;height:700px;border:0}
 .product small{color:#64748b}
 .product button{padding:9px 12px}
 .hot-title{color:#1765bc}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{
+ width:100%;border-collapse:collapse;
+ font-size:13px;min-width:550px
+}
+th{
+ background:#1765bc;color:white;padding:12px;
+ text-align:center
+}
+td{
+ padding:11px;border-bottom:1px solid #e1e8f1
+}
+td:first-child,td:nth-child(3),td:nth-child(4){
+ text-align:center
+}
+.status-open{color:green;font-weight:bold}
+.status-kosong{color:#dc2626;font-weight:bold}
+.status-lain{color:#d97706;font-weight:bold}
+.info{color:#64748b;font-size:13px}
 .wa{
  position:fixed;bottom:20px;right:18px;
  background:#16a34a;color:white;padding:15px 18px;
@@ -76,7 +96,7 @@ footer{text-align:center;padding:25px;color:#718096}
 <div class="stats">
 <h3>Total Pengguna Referral CS123</h3>
 <strong>Menunggu koneksi data</strong>
-<p>Statistik akan aktif setelah tersedia akses API referral.</p>
+<p class="info">Statistik akan aktif setelah tersedia akses API referral.</p>
 </div>
 
 <div class="menu">
@@ -86,6 +106,7 @@ footer{text-align:center;padding:25px;color:#718096}
 <button onclick="bagikan()">🔗 Bagikan Referral</button>
 </div>
 
+<!-- MENU UTAMA -->
 <div id="home" class="panel">
 <h3>Selamat Datang di Radar Pulsa!</h3>
 <p>Kode Referral: <b>CS123</b></p>
@@ -99,6 +120,7 @@ oninput="cariProduk()">
 <div id="produk">Menghubungkan ke database...</div>
 </div>
 
+<!-- PENDAFTARAN -->
 <div id="daftar" class="panel hidden">
 <h3>Formulir Pendaftaran Agen</h3>
 <iframe
@@ -106,44 +128,56 @@ src="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c
 </iframe>
 </div>
 
+<!-- DAFTAR HARGA -->
 <div id="harga" class="panel hidden">
-  <h3>💰 Daftar Harga Radar Pulsa</h3>
-  <p>Harga otomatis dari sumber resmi Radar Pulsa.</p>
+<h3>💰 Daftar Harga Radar Pulsa</h3>
+<p class="info">Harga otomatis dari sumber resmi Radar Pulsa.</p>
 
-  <select id="filterOperator" class="search"
-    onchange="filterHarga()">
-    <option value="Semua">Semua Operator</option>
-    <option value="Telkomsel">Telkomsel</option>
-    <option value="AXIS">AXIS</option>
-    <option value="Indosat">Indosat</option>
-    <option value="XL">XL</option>
-    <option value="Tri">Tri</option>
-    <option value="Smartfren">Smartfren</option>
-    <option value="by.U">by.U</option>
-    <option value="PLN">PLN</option>
-  </select>
+<select id="filterOperator" class="filter"
+onchange="filterHarga()">
+<option value="Semua">Semua Operator</option>
+<option value="Telkomsel">Telkomsel</option>
+<option value="AXIS">AXIS</option>
+<option value="Indosat">Indosat</option>
+<option value="XL">XL</option>
+<option value="Tri">Tri</option>
+<option value="Smartfren">Smartfren</option>
+<option value="by.U">by.U</option>
+<option value="PLN">PLN</option>
+<option value="Lainnya">Lainnya</option>
+</select>
 
-  <input id="cariHarga" class="search"
-    placeholder="Cari kode atau nama produk..."
-    oninput="filterHarga()">
+<input id="cariHarga" class="search"
+placeholder="Cari kode atau nama produk..."
+oninput="filterHarga()">
 
-  <p id="infoHarga">Menunggu data harga...</p>
+<button onclick="muatHarga()" style="width:100%">
+🔄 PERBARUI HARGA
+</button>
 
-  <div style="overflow-x:auto">
-    <table style="width:100%;border-collapse:collapse;font-size:13px">
-      <thead>
-        <tr style="background:#1765bc;color:white">
-          <th style="padding:11px">Kode</th>
-          <th style="padding:11px">Keterangan</th>
-          <th style="padding:11px">Harga</th>
-          <th style="padding:11px">Status</th>
-        </tr>
-      </thead>
-      <tbody id="tabelHarga"></tbody>
-    </table>
-  </div>
+<p id="infoHarga" class="info">Belum mengambil data harga.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Keterangan</th>
+<th>Harga</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="tabelHarga">
+<tr>
+<td colspan="4">Silakan buka menu Daftar Harga.</td>
+</tr>
+</tbody>
+</table>
 </div>
- 
+</div>
+
+</div>
+
 <a class="wa"
 href="https://wa.me/628XXXXXXXXXX"
 target="_blank" rel="noopener">
@@ -158,6 +192,10 @@ RADAR PULSA CS123 © 2026
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+// ===================================
+// KONFIGURASI FIREBASE
+// ===================================
+
 const firebaseConfig = {
  apiKey: "AIzaSyATsKmmnuaF2CoECTVYRs4UL1D1z0xjx2U",
  authDomain: "radar-pulsa-cs123.firebaseapp.com",
@@ -172,115 +210,68 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const produkRef = db.collection("produk_hot");
 
-let semuaProduk = [];
+// ===================================
+// KONFIGURASI CLOUDFLARE WORKER
+// ===================================
 
 const WORKER_URL =
  "https://radar-pulsa-harga.indexrprojeck.workers.dev";
 
+let semuaProduk = [];
 let semuaHarga = [];
-let hargaSudahDimuat = false;
+let hargaSedangDimuat = false;
+let unsubscribeProduk = null;
 
-async function muatHarga(){
- const info = document.getElementById('infoHarga');
- const tabel = document.getElementById('tabelHarga');
+// ===================================
+// NAVIGASI MENU
+// ===================================
 
- info.textContent = "Mengambil harga terbaru...";
- tabel.innerHTML = "";
-
- try{
-  const response = await fetch(WORKER_URL + "/harga");
-
-  const hasil = await response.json();
-
-  if(!response.ok || hasil.status !== "success"){
-   throw new Error(hasil.pesan || "Gagal mengambil harga");
-  }
-
-  semuaHarga = hasil.data || [];
-  hargaSudahDimuat = true;
-
-  filterHarga();
-
- }catch(error){
-  console.error(error);
-  info.textContent =
-   "Gagal mengambil harga. Silakan coba kembali.";
- }
-}
-
-function filterHarga(){
- const operator =
-  document.getElementById('filterOperator').value;
-
- const cari =
-  document.getElementById('cariHarga').value.toLowerCase();
-
- const hasil = semuaHarga.filter(p=>{
-  const cocokOperator =
-   operator === "Semua" || p.operator === operator;
-
-  const cocokCari =
-   (p.kode + " " + p.nama).toLowerCase().includes(cari);
-
-  return cocokOperator && cocokCari;
+function tampil(id){
+ document.querySelectorAll('.panel').forEach(panel=>{
+  panel.classList.add('hidden');
  });
 
- const tabel = document.getElementById('tabelHarga');
+ const tujuan = document.getElementById(id);
 
- document.getElementById('infoHarga').textContent =
-  "Menampilkan " + hasil.length + " produk dari " +
-  semuaHarga.length + " produk. Harga mengikuti sumber resmi.";
-
- if(!hasil.length){
-  tabel.innerHTML =
-   '<tr><td colspan="4" style="padding:15px;text-align:center">Produk tidak ditemukan.</td></tr>';
-  return;
+ if(tujuan){
+  tujuan.classList.remove('hidden');
  }
 
- tabel.innerHTML = hasil.map(p=>{
-  const status = String(p.status || "");
-  const warna =
-   status.toLowerCase() === "open" ? "green" :
-   status.toLowerCase() === "kosong" ? "#dc2626" :
-   "#d97706";
-
-  return `
-   <tr style="border-bottom:1px solid #ddd">
-    <td style="padding:11px;text-align:center">${aman(p.kode)}</td>
-    <td style="padding:11px">${aman(p.nama)}</td>
-    <td style="padding:11px;text-align:center">Rp ${aman(p.harga)}</td>
-    <td style="padding:11px;text-align:center;color:${warna}">
-     ${aman(status)}
-    </td>
-   </tr>
-  `;
- }).join('');
+ if(id === 'harga'){
+  muatHarga();
+ }
 }
+
+// ===================================
+// PRODUK HOT DARI FIREBASE
+// ===================================
 
 function muatProduk(){
  const area = document.getElementById('produk');
 
- produkRef.where('aktif','==',true).onSnapshot(snapshot=>{
-  semuaProduk = [];
+ unsubscribeProduk = produkRef
+  .where('aktif','==',true)
+  .onSnapshot(snapshot=>{
+   semuaProduk = [];
 
-  snapshot.forEach(doc=>{
-   semuaProduk.push(doc.data());
+   snapshot.forEach(doc=>{
+    semuaProduk.push(doc.data());
+   });
+
+   cariProduk();
+
+  },error=>{
+   console.error("Firebase:",error);
+   area.textContent =
+    "Produk gagal dimuat. Periksa koneksi Firebase.";
   });
-
-  cariProduk();
-
- },error=>{
-  console.error(error);
-  area.textContent =
-   'Produk belum dapat dimuat. Periksa koneksi database dan Rules Firestore.';
- });
 }
 
 function tampilkanProduk(data){
  const area = document.getElementById('produk');
 
  if(!data.length){
-  area.textContent = 'Belum ada produk hot yang aktif.';
+  area.textContent = "Belum ada produk hot yang aktif.";
   return;
  }
 
@@ -290,19 +281,11 @@ function tampilkanProduk(data){
     <h4>🔥 ${aman(p.nama)}</h4>
     <small>${aman(p.kategori)} | ${aman(p.kode)}</small>
    </div>
-   <button onclick="tampil('harga')">Lihat Harga</button>
+   <button onclick="lihatHarga('${encodeURIComponent(p.nama||'')}','${encodeURIComponent(p.kode||'')}')">
+    Lihat Harga
+   </button>
   </div>
  `).join('');
-}
-
-function aman(teks){
- return String(teks??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
 }
 
 function cariProduk(){
@@ -317,22 +300,193 @@ function cariProduk(){
  tampilkanProduk(hasil);
 }
 
+// ===================================
+// PILIH OPERATOR DARI PRODUK HOT
+// ===================================
+
+function lihatHarga(namaEncoded,kodeEncoded){
+ const nama = decodeURIComponent(namaEncoded).toLowerCase();
+ const kode = decodeURIComponent(kodeEncoded).toUpperCase();
+
+ let operator = "Semua";
+
+ if(nama.includes("telkomsel") || nama.includes("simpati") ||
+    nama.includes("tsel") || kode === "TSEL"){
+  operator = "Telkomsel";
+ }
+ else if(nama.includes("axis") || kode.startsWith("AX")){
+  operator = "AXIS";
+ }
+ else if(nama.includes("indosat") || nama.includes("im3") ||
+         nama.includes("isat")){
+  operator = "Indosat";
+ }
+ else if(nama.includes("xl")){
+  operator = "XL";
+ }
+ else if(nama.includes("tri")){
+  operator = "Tri";
+ }
+ else if(nama.includes("smartfren")){
+  operator = "Smartfren";
+ }
+ else if(nama.includes("by.u") || nama.includes("byu")){
+  operator = "by.U";
+ }
+ else if(nama.includes("pln") || nama.includes("token")){
+  operator = "PLN";
+ }
+
+ document.getElementById('filterOperator').value = operator;
+ document.getElementById('cariHarga').value = "";
+
+ tampil('harga');
+}
+
+// ===================================
+// AMBIL HARGA DARI CLOUDFLARE
+// ===================================
+
+async function muatHarga(){
+ if(hargaSedangDimuat) return;
+
+ hargaSedangDimuat = true;
+
+ const info = document.getElementById('infoHarga');
+ const tabel = document.getElementById('tabelHarga');
+
+ info.textContent = "Mengambil harga terbaru...";
+ tabel.innerHTML =
+  '<tr><td colspan="4">Sedang memuat...</td></tr>';
+
+ try{
+  const response = await fetch(WORKER_URL + "/harga");
+
+  const hasil = await response.json();
+
+  if(!response.ok || hasil.status !== "success"){
+   throw new Error(hasil.pesan || "Gagal mengambil harga");
+  }
+
+  semuaHarga = hasil.data || [];
+
+  filterHarga();
+
+  info.textContent =
+   "Berhasil mengambil " + semuaHarga.length +
+   " produk. Data sumber: Radar Pulsa.";
+
+ }catch(error){
+  console.error("Harga:",error);
+
+  info.textContent =
+   "Gagal mengambil harga: " + error.message;
+
+  tabel.innerHTML =
+   '<tr><td colspan="4">Harga belum dapat dimuat. Coba perbarui kembali.</td></tr>';
+
+ }finally{
+  hargaSedangDimuat = false;
+ }
+}
+
+// ===================================
+// FILTER DAN PENCARIAN HARGA
+// ===================================
+
+function filterHarga(){
+ const operator =
+  document.getElementById('filterOperator').value;
+
+ const cari =
+  document.getElementById('cariHarga').value.toLowerCase();
+
+ const hasil = semuaHarga.filter(p=>{
+  const cocokOperator =
+   operator === "Semua" || p.operator === operator;
+
+  const cocokCari =
+   (String(p.kode||'') + " " + String(p.nama||''))
+    .toLowerCase().includes(cari);
+
+  return cocokOperator && cocokCari;
+ });
+
+ const tabel = document.getElementById('tabelHarga');
+
+ document.getElementById('infoHarga').textContent =
+  "Menampilkan " + hasil.length + " dari " +
+  semuaHarga.length + " produk.";
+
+ if(!hasil.length){
+  tabel.innerHTML =
+   '<tr><td colspan="4">Produk tidak ditemukan.</td></tr>';
+  return;
+ }
+
+ tabel.innerHTML = hasil.map(p=>{
+  const status = String(p.status||"");
+  let kelas = "status-lain";
+
+  if(status.toLowerCase() === "open"){
+   kelas = "status-open";
+  }else if(status.toLowerCase() === "kosong"){
+   kelas = "status-kosong";
+  }
+
+  return `
+   <tr>
+    <td>${aman(p.kode)}</td>
+    <td>${aman(p.nama)}</td>
+    <td>Rp ${aman(p.harga)}</td>
+    <td class="${kelas}">${aman(status)}</td>
+   </tr>
+  `;
+ }).join('');
+}
+
+// ===================================
+// KEAMANAN TAMPILAN TEKS
+// ===================================
+
+function aman(teks){
+ return String(teks??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+// ===================================
+// BAGIKAN LINK REFERRAL
+// ===================================
+
 function bagikan(){
- const link = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
+ const link =
+ "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
 
  if(navigator.share){
   navigator.share({
    title:"Daftar Radar Pulsa CS123",
    url:link
-  });
- }else{
+  }).catch(error=>console.log(error));
+ }else if(navigator.clipboard){
   navigator.clipboard.writeText(link)
    .then(()=>alert("Link berhasil disalin!"))
    .catch(()=>alert("Silakan salin link pendaftaran secara manual."));
+ }else{
+  prompt("Salin link pendaftaran berikut:",link);
  }
 }
 
+// ===================================
+// MULAI WEBSITE
+// ===================================
+
 muatProduk();
+
 </script>
 
 </body>

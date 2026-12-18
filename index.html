@@ -107,15 +107,43 @@ src="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c
 </div>
 
 <div id="harga" class="panel hidden">
-<h3>Daftar Harga Radar Pulsa</h3>
-<p>Harga mengikuti sumber resmi Radar Pulsa.</p>
-<iframe
-src="https://radarpulsa.webreport.info/harga.js.php?id=604aa7cf909256c4137b31f7c0894a1cce6d9d762708e4329135ea760efad636c5058d161f531a28782724c0ff3bc8aa3982-740">
-</iframe>
-</div>
+  <h3>💰 Daftar Harga Radar Pulsa</h3>
+  <p>Harga otomatis dari sumber resmi Radar Pulsa.</p>
 
-</div>
+  <select id="filterOperator" class="search"
+    onchange="filterHarga()">
+    <option value="Semua">Semua Operator</option>
+    <option value="Telkomsel">Telkomsel</option>
+    <option value="AXIS">AXIS</option>
+    <option value="Indosat">Indosat</option>
+    <option value="XL">XL</option>
+    <option value="Tri">Tri</option>
+    <option value="Smartfren">Smartfren</option>
+    <option value="by.U">by.U</option>
+    <option value="PLN">PLN</option>
+  </select>
 
+  <input id="cariHarga" class="search"
+    placeholder="Cari kode atau nama produk..."
+    oninput="filterHarga()">
+
+  <p id="infoHarga">Menunggu data harga...</p>
+
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#1765bc;color:white">
+          <th style="padding:11px">Kode</th>
+          <th style="padding:11px">Keterangan</th>
+          <th style="padding:11px">Harga</th>
+          <th style="padding:11px">Status</th>
+        </tr>
+      </thead>
+      <tbody id="tabelHarga"></tbody>
+    </table>
+  </div>
+</div>
+ 
 <a class="wa"
 href="https://wa.me/628XXXXXXXXXX"
 target="_blank" rel="noopener">
@@ -146,11 +174,87 @@ const produkRef = db.collection("produk_hot");
 
 let semuaProduk = [];
 
-function tampil(id){
- document.querySelectorAll('.panel').forEach(p=>{
-  p.classList.add('hidden');
+const WORKER_URL =
+ "https://radar-pulsa-harga.indexrprojeck.workers.dev";
+
+let semuaHarga = [];
+let hargaSudahDimuat = false;
+
+async function muatHarga(){
+ const info = document.getElementById('infoHarga');
+ const tabel = document.getElementById('tabelHarga');
+
+ info.textContent = "Mengambil harga terbaru...";
+ tabel.innerHTML = "";
+
+ try{
+  const response = await fetch(WORKER_URL + "/harga");
+
+  const hasil = await response.json();
+
+  if(!response.ok || hasil.status !== "success"){
+   throw new Error(hasil.pesan || "Gagal mengambil harga");
+  }
+
+  semuaHarga = hasil.data || [];
+  hargaSudahDimuat = true;
+
+  filterHarga();
+
+ }catch(error){
+  console.error(error);
+  info.textContent =
+   "Gagal mengambil harga. Silakan coba kembali.";
+ }
+}
+
+function filterHarga(){
+ const operator =
+  document.getElementById('filterOperator').value;
+
+ const cari =
+  document.getElementById('cariHarga').value.toLowerCase();
+
+ const hasil = semuaHarga.filter(p=>{
+  const cocokOperator =
+   operator === "Semua" || p.operator === operator;
+
+  const cocokCari =
+   (p.kode + " " + p.nama).toLowerCase().includes(cari);
+
+  return cocokOperator && cocokCari;
  });
- document.getElementById(id).classList.remove('hidden');
+
+ const tabel = document.getElementById('tabelHarga');
+
+ document.getElementById('infoHarga').textContent =
+  "Menampilkan " + hasil.length + " produk dari " +
+  semuaHarga.length + " produk. Harga mengikuti sumber resmi.";
+
+ if(!hasil.length){
+  tabel.innerHTML =
+   '<tr><td colspan="4" style="padding:15px;text-align:center">Produk tidak ditemukan.</td></tr>';
+  return;
+ }
+
+ tabel.innerHTML = hasil.map(p=>{
+  const status = String(p.status || "");
+  const warna =
+   status.toLowerCase() === "open" ? "green" :
+   status.toLowerCase() === "kosong" ? "#dc2626" :
+   "#d97706";
+
+  return `
+   <tr style="border-bottom:1px solid #ddd">
+    <td style="padding:11px;text-align:center">${aman(p.kode)}</td>
+    <td style="padding:11px">${aman(p.nama)}</td>
+    <td style="padding:11px;text-align:center">Rp ${aman(p.harga)}</td>
+    <td style="padding:11px;text-align:center;color:${warna}">
+     ${aman(status)}
+    </td>
+   </tr>
+  `;
+ }).join('');
 }
 
 function muatProduk(){

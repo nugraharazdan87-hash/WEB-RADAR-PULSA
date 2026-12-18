@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -74,12 +73,50 @@ td:first-child,td:nth-child(3),td:nth-child(4){
  position:fixed;bottom:20px;right:18px;
  background:#16a34a;color:white;padding:15px 18px;
  border-radius:30px;text-decoration:none;
- font-weight:bold;box-shadow:0 3px 12px #0003
+ font-weight:bold;box-shadow:0 3px 12px #0003;
+ z-index:20
 }
+
+/* IKLAN RADAR PULSA */
+.iklan-area{
+ margin-bottom:16px;
+ position:relative
+}
+.iklan-slide{
+ display:none;background:white;
+ border-radius:15px;overflow:hidden;
+ box-shadow:0 3px 12px #0001;
+ border:1px solid #e1e8f1
+}
+.iklan-slide.aktif{display:block}
+.iklan-slide img{
+ display:block;width:100%;
+ max-height:300px;object-fit:cover
+}
+.iklan-info{padding:15px}
+.iklan-info h3{margin:0 0 8px;color:#1765bc}
+.iklan-info p{margin:0 0 12px;color:#64748b}
+.iklan-info a{
+ display:inline-block;text-decoration:none;
+ background:#1765bc;color:white;
+ padding:10px 16px;border-radius:9px;
+ font-weight:bold;font-size:14px
+}
+.iklan-titik{
+ display:flex;justify-content:center;
+ gap:7px;margin-top:10px
+}
+.iklan-titik button{
+ width:9px;height:9px;padding:0;
+ border-radius:50%;background:#b8c7da
+}
+.iklan-titik button.aktif{background:#1765bc}
 footer{text-align:center;padding:25px;color:#718096}
+
 @media(max-width:550px){
  .product{align-items:flex-start;flex-direction:column}
  .product button{width:100%}
+ .iklan-slide img{max-height:220px}
 }
 </style>
 </head>
@@ -92,6 +129,11 @@ footer{text-align:center;padding:25px;color:#718096}
 </header>
 
 <div class="container">
+
+<!-- IKLAN OTOMATIS -->
+<div id="iklanRadar" class="iklan-area">
+ <div class="stats">Memuat iklan...</div>
+</div>
 
 <div class="stats">
 <h3>Total Pengguna Referral CS123</h3>
@@ -179,7 +221,7 @@ oninput="filterHarga()">
 </div>
 
 <a class="wa"
-href="https://wa.me/628XXXXXXXXXX"
+href="https://wa.me/628977089749"
 target="_blank" rel="noopener">
 WhatsApp Admin
 </a>
@@ -209,6 +251,7 @@ firebase.initializeApp(firebaseConfig);
 
 const db = firebase.firestore();
 const produkRef = db.collection("produk_hot");
+const iklanRef = db.collection("iklan");
 
 // ===================================
 // KONFIGURASI CLOUDFLARE WORKER
@@ -221,6 +264,10 @@ let semuaProduk = [];
 let semuaHarga = [];
 let hargaSedangDimuat = false;
 let unsubscribeProduk = null;
+let unsubscribeIklan = null;
+let daftarIklan = [];
+let indeksIklan = 0;
+let timerIklan = null;
 
 // ===================================
 // NAVIGASI MENU
@@ -261,7 +308,7 @@ function muatProduk(){
    cariProduk();
 
   },error=>{
-   console.error("Firebase:",error);
+   console.error("Firebase produk:",error);
    area.textContent =
     "Produk gagal dimuat. Periksa koneksi Firebase.";
   });
@@ -361,7 +408,6 @@ async function muatHarga(){
 
  try{
   const response = await fetch(WORKER_URL + "/harga");
-
   const hasil = await response.json();
 
   if(!response.ok || hasil.status !== "success"){
@@ -369,7 +415,6 @@ async function muatHarga(){
   }
 
   semuaHarga = hasil.data || [];
-
   filterHarga();
 
   info.textContent =
@@ -446,6 +491,171 @@ function filterHarga(){
 }
 
 // ===================================
+// IKLAN OTOMATIS DARI FIREBASE
+// ===================================
+
+function ambilField(data,namaField){
+ for(const nama of namaField){
+  if(data[nama] !== undefined && data[nama] !== null &&
+     data[nama] !== ""){
+   return data[nama];
+  }
+ }
+ return "";
+}
+
+function urlAman(url){
+ try{
+  const hasil = new URL(String(url));
+  return hasil.protocol === "https:" ? hasil.href : "";
+ }catch(e){
+  return "";
+ }
+}
+
+function muatIklanRadar(){
+ const area = document.getElementById('iklanRadar');
+
+ unsubscribeIklan = iklanRef
+  .where('aktif','==',true)
+  .onSnapshot(snapshot=>{
+   daftarIklan = [];
+
+   snapshot.forEach(doc=>{
+    const d = doc.data();
+
+    const gambar = urlAman(
+     ambilField(d,['gambar','image','imageUrl','foto'])
+    );
+
+    const link = urlAman(
+     ambilField(d,['link','url','destination','linkTujuan'])
+    );
+
+    if(!gambar) return;
+
+    daftarIklan.push({
+     id:doc.id,
+     judul:ambilField(d,['judul','title','nama']),
+     deskripsi:ambilField(d,['deskripsi','description']),
+     gambar:gambar,
+     link:link,
+     tombol:ambilField(d,['tombol','buttonText','teksTombol']) || 'Lihat Selengkapnya',
+     urutan:Number(ambilField(d,['urutan','order']) || 0)
+    });
+   });
+
+   daftarIklan.sort((a,b)=>a.urutan-b.urutan);
+   indeksIklan = 0;
+   tampilkanIklanRadar();
+
+  },error=>{
+   console.error("Firebase iklan:",error);
+   area.textContent = "Iklan belum dapat dimuat.";
+  });
+}
+
+function tampilkanIklanRadar(){
+ const area = document.getElementById('iklanRadar');
+
+ if(timerIklan){
+  clearInterval(timerIklan);
+  timerIklan = null;
+ }
+
+ area.innerHTML = "";
+
+ if(!daftarIklan.length){
+  area.style.display = "none";
+  return;
+ }
+
+ area.style.display = "block";
+
+ daftarIklan.forEach((iklan,index)=>{
+  const slide = document.createElement('div');
+  slide.className = 'iklan-slide' + (index===0?' aktif':'');
+
+  const img = document.createElement('img');
+  img.src = iklan.gambar;
+  img.alt = iklan.judul || 'Iklan Radar Pulsa';
+  img.loading = 'lazy';
+  img.onerror = ()=>slide.remove();
+
+  slide.appendChild(img);
+
+  if(iklan.judul || iklan.deskripsi || iklan.link){
+   const info = document.createElement('div');
+   info.className = 'iklan-info';
+
+   if(iklan.judul){
+    const judul = document.createElement('h3');
+    judul.textContent = iklan.judul;
+    info.appendChild(judul);
+   }
+
+   if(iklan.deskripsi){
+    const deskripsi = document.createElement('p');
+    deskripsi.textContent = iklan.deskripsi;
+    info.appendChild(deskripsi);
+   }
+
+   if(iklan.link){
+    const tombol = document.createElement('a');
+    tombol.href = iklan.link;
+    tombol.target = '_blank';
+    tombol.rel = 'noopener';
+    tombol.textContent = iklan.tombol;
+    info.appendChild(tombol);
+   }
+
+   slide.appendChild(info);
+  }
+
+  area.appendChild(slide);
+ });
+
+ if(daftarIklan.length > 1){
+  const titik = document.createElement('div');
+  titik.className = 'iklan-titik';
+
+  daftarIklan.forEach((iklan,index)=>{
+   const tombol = document.createElement('button');
+   tombol.type = 'button';
+   tombol.setAttribute('aria-label','Iklan '+(index+1));
+   if(index===0) tombol.classList.add('aktif');
+
+   tombol.addEventListener('click',()=>{
+    indeksIklan = index;
+    gantiIklan();
+   });
+
+   titik.appendChild(tombol);
+  });
+
+  area.appendChild(titik);
+
+  timerIklan = setInterval(()=>{
+   indeksIklan = (indeksIklan+1)%daftarIklan.length;
+   gantiIklan();
+  },5000);
+ }
+}
+
+function gantiIklan(){
+ const slides = document.querySelectorAll('.iklan-slide');
+ const titik = document.querySelectorAll('.iklan-titik button');
+
+ slides.forEach((slide,index)=>{
+  slide.classList.toggle('aktif',index===indeksIklan);
+ });
+
+ titik.forEach((button,index)=>{
+  button.classList.toggle('aktif',index===indeksIklan);
+ });
+}
+
+// ===================================
 // KEAMANAN TAMPILAN TEKS
 // ===================================
 
@@ -486,6 +696,7 @@ function bagikan(){
 // ===================================
 
 muatProduk();
+muatIklanRadar();
 
 </script>
 

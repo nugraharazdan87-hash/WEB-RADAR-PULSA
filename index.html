@@ -3,722 +3,672 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar Pulsa CS123</title>
+<meta name="theme-color" content="#102b59">
+<title>Radar Pulsa CS123 | Dashboard Agen</title>
 
 <style>
 *{box-sizing:border-box}
+:root{
+ --navy:#102b59;
+ --blue:#1765bc;
+ --light:#eef5ff;
+ --text:#172b4d;
+ --muted:#718096;
+ --white:#fff;
+ --border:#e3eaf3;
+}
 body{
  margin:0;font-family:Arial,sans-serif;
- background:#f1f5fb;color:#172b4d
+ background:#f4f7fc;color:var(--text);
 }
-header{
- background:linear-gradient(135deg,#102b59,#1765bc);
- color:white;padding:25px 18px;
- border-radius:0 0 22px 22px
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+.topbar{
+ background:var(--navy);color:white;
+ position:sticky;top:0;z-index:50;
+ box-shadow:0 3px 15px #0002;
 }
-header h2{margin:0 0 8px}
-header p{margin:0;color:#d5e5ff}
-.container{max-width:1000px;margin:auto;padding:16px}
-.stats,.panel{
- background:white;padding:18px;border-radius:15px;
- margin-bottom:16px;box-shadow:0 3px 12px #0001
+.nav{
+ max-width:1150px;margin:auto;padding:13px 18px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;
 }
-.stats strong{font-size:24px;color:#1765bc}
-.menu{
- display:grid;grid-template-columns:1fr 1fr;gap:10px
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{
+ width:43px;height:43px;border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#4ca2ff,#1765bc);
+ font-size:23px;
 }
-button{
- border:0;padding:14px;border-radius:11px;
- background:#1765bc;color:white;font-weight:bold;
- cursor:pointer;font-size:14px
+.brand h2{font-size:19px;margin:0;letter-spacing:.5px}
+.brand small{display:block;color:#c9dcf7;margin-top:4px}
+.navlinks{display:flex;align-items:center;gap:7px}
+.navlinks button{
+ background:transparent;color:#eaf3ff;
+ border:0;padding:11px 13px;border-radius:9px;
+ font-weight:bold;font-size:13px;
 }
-button:hover{opacity:.85}
-.panel{margin-top:16px}
+.navlinks button:hover,.navlinks button.active{
+ background:#ffffff20;color:white;
+}
+.navlinks .register{background:#fff;color:var(--navy)}
+.mobile-menu{display:none;background:#ffffff20}
+.container{max-width:1150px;margin:auto;padding:22px 18px}
+.hero{
+ position:relative;overflow:hidden;
+ border-radius:23px;padding:35px;
+ background:linear-gradient(120deg,#102b59,#1765bc);
+ color:white;display:grid;
+ grid-template-columns:1.4fr .8fr;gap:20px;
+ align-items:center;min-height:260px;
+ box-shadow:0 12px 30px #123b7025;
+}
+.hero:after{
+ content:"";position:absolute;width:300px;height:300px;
+ border-radius:50%;background:#ffffff12;
+ right:-70px;top:-130px;
+}
+.hero-content{position:relative;z-index:1}
+.hero-label{
+ display:inline-block;background:#ffffff20;
+ border:1px solid #ffffff35;padding:7px 12px;
+ border-radius:30px;font-size:12px;
+}
+.hero h1{font-size:34px;line-height:1.2;margin:18px 0 10px}
+.hero p{color:#dceaff;line-height:1.7;max-width:550px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn-primary,.btn-light{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:13px 18px;border-radius:10px;
+ border:0;font-weight:bold;
+}
+.btn-primary{background:#fff;color:var(--navy)}
+.btn-light{background:#ffffff20;color:white;border:1px solid #ffffff50}
+.hero-code{
+ position:relative;z-index:1;
+ background:#ffffff16;border:1px solid #ffffff35;
+ padding:23px;border-radius:18px;text-align:center;
+ backdrop-filter:blur(8px);
+}
+.hero-code small{color:#d8e9ff}
+.hero-code strong{
+ display:block;font-size:39px;letter-spacing:3px;
+ margin:12px 0;
+}
+.hero-code button{
+ background:white;color:var(--navy);
+ border:0;padding:10px 17px;border-radius:9px;
+ font-weight:bold;
+}
+.section-heading{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:12px;margin:30px 0 14px;
+}
+.section-heading h2{font-size:21px;margin:0;color:var(--navy)}
+.section-heading p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.stats-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:18px;
+}
+.stat-card{
+ background:white;border:1px solid var(--border);
+ border-radius:15px;padding:17px;
+ display:flex;align-items:center;gap:13px;
+ box-shadow:0 3px 12px #102b5908;
+}
+.stat-icon{
+ width:45px;height:45px;border-radius:13px;
+ display:grid;place-items:center;
+ background:#e9f2ff;color:var(--blue);font-size:21px;
+}
+.stat-card strong{display:block;font-size:16px;color:var(--navy)}
+.stat-card small{color:var(--muted);font-size:12px}
+.menu-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
+}
+.menu-card{
+ background:white;border:1px solid var(--border);
+ border-radius:15px;padding:19px 13px;
+ text-align:center;color:var(--text);
+ transition:.2s;cursor:pointer;
+}
+.menu-card:hover{
+ transform:translateY(-3px);
+ border-color:#9fc7f7;box-shadow:0 8px 20px #102b5912;
+}
+.menu-icon{
+ width:49px;height:49px;border-radius:15px;
+ background:#eaf3ff;color:var(--blue);
+ display:grid;place-items:center;
+ font-size:23px;margin:0 auto 11px;
+}
+.menu-card strong{display:block;font-size:14px}
+.menu-card small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;padding:22px;margin-top:18px;
+ box-shadow:0 3px 14px #102b5908;
+}
+.panel h3{color:var(--navy);margin-top:0}
 .hidden{display:none!important}
-iframe{width:100%;height:700px;border:0}
 .search,.filter{
- width:100%;padding:14px;border:1px solid #d5dfed;
- border-radius:10px;font-size:15px;margin:10px 0
+ width:100%;padding:13px 14px;
+ border:1px solid #d5dfed;border-radius:10px;
+ font-size:14px;background:white;margin:9px 0;
+ outline:none;
 }
+.search:focus,.filter:focus{border-color:var(--blue)}
 .product{
- border:1px solid #e1e8f1;padding:15px;
+ border:1px solid var(--border);padding:15px;
  border-radius:12px;margin:10px 0;
  display:flex;justify-content:space-between;
- align-items:center;gap:10px
+ align-items:center;gap:12px;
 }
-.product h4{margin:0 0 6px}
-.product small{color:#64748b}
-.product button{padding:9px 12px}
-.hot-title{color:#1765bc}
-.table-wrap{overflow-x:auto;margin-top:12px}
-table{
- width:100%;border-collapse:collapse;
- font-size:13px;min-width:550px
+.product h4{margin:0 0 6px;color:var(--navy)}
+.product small{color:var(--muted)}
+.product button,.action-button{
+ border:0;padding:10px 14px;border-radius:9px;
+ background:var(--blue);color:white;font-weight:bold;
 }
-th{
- background:#1765bc;color:white;padding:12px;
- text-align:center
-}
-td{padding:11px;border-bottom:1px solid #e1e8f1}
-td:first-child,td:nth-child(3),td:nth-child(4){
- text-align:center
-}
-.status-open{color:green;font-weight:bold}
+.hot-title{color:var(--blue)}
+.table-wrap{overflow-x:auto;margin-top:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:550px}
+th{background:var(--navy);color:white;padding:13px;text-align:center}
+td{padding:12px;border-bottom:1px solid var(--border)}
+td:first-child,td:nth-child(3),td:nth-child(4){text-align:center}
+.status-open{color:#16834b;font-weight:bold}
 .status-kosong{color:#dc2626;font-weight:bold}
 .status-lain{color:#d97706;font-weight:bold}
-.info{color:#64748b;font-size:13px}
-.wa{
- position:fixed;bottom:20px;right:18px;
- background:#16a34a;color:white;padding:15px 18px;
- border-radius:30px;text-decoration:none;
- font-weight:bold;box-shadow:0 3px 12px #0003;
- z-index:20
-}
-
-/* IKLAN RADAR PULSA */
-.iklan-area{margin-bottom:16px;position:relative}
+.info{color:var(--muted);font-size:13px;line-height:1.6}
+.iklan-area{margin-top:22px;position:relative}
 .iklan-slide{
- display:none;background:white;border-radius:15px;
- overflow:hidden;box-shadow:0 3px 12px #0001;
- border:1px solid #e1e8f1
+ display:none;background:white;border-radius:16px;
+ overflow:hidden;border:1px solid var(--border);
+ box-shadow:0 5px 20px #102b5910;
 }
 .iklan-slide.aktif{display:block}
 .iklan-slide img{
- display:block;width:100%;max-height:300px;
- object-fit:cover
+ display:block;width:100%;max-height:320px;object-fit:cover;
 }
-.iklan-info{padding:15px}
-.iklan-info h3{margin:0 0 8px;color:#1765bc}
-.iklan-info p{margin:0 0 12px;color:#64748b}
+.iklan-info{padding:17px}
+.iklan-info h3{margin:0 0 8px;color:var(--navy)}
+.iklan-info p{margin:0 0 12px;color:var(--muted)}
 .iklan-info a{
- display:inline-block;text-decoration:none;
- background:#1765bc;color:white;
- padding:10px 16px;border-radius:9px;
- font-weight:bold;font-size:14px
+ display:inline-block;background:var(--blue);
+ color:white;padding:11px 17px;border-radius:9px;
+ font-size:13px;font-weight:bold;
 }
-.iklan-titik{
- display:flex;justify-content:center;gap:7px;margin-top:10px
-}
+.iklan-titik{display:flex;justify-content:center;gap:7px;margin-top:11px}
 .iklan-titik button{
- width:9px;height:9px;padding:0;
- border-radius:50%;background:#b8c7da
+ width:9px;height:9px;padding:0;border:0;
+ border-radius:50%;background:#b8c7da;
 }
-.iklan-titik button.aktif{background:#1765bc}
-footer{text-align:center;padding:25px;color:#718096}
-
-@media(max-width:550px){
+.iklan-titik button.aktif{background:var(--blue)}
+iframe{width:100%;height:700px;border:0}
+.wa{
+ position:fixed;bottom:20px;right:18px;
+ background:#16a34a;color:white;padding:14px 19px;
+ border-radius:30px;font-weight:bold;
+ box-shadow:0 4px 15px #0003;z-index:40;
+}
+footer{
+ margin-top:40px;background:var(--navy);
+ color:white;padding:30px 18px;text-align:center;
+}
+footer p{color:#c8d9ef;font-size:13px}
+.footer-inner{max-width:1150px;margin:auto}
+@media(max-width:760px){
+ .nav{flex-wrap:wrap}
+ .mobile-menu{display:block}
+ .navlinks{display:none;width:100%;flex-direction:column;align-items:stretch}
+ .navlinks.show{display:flex}
+ .navlinks button{text-align:left}
+ .hero{grid-template-columns:1fr;padding:25px}
+ .hero h1{font-size:27px}
+ .hero-code{max-width:100%}
+ .stats-grid{grid-template-columns:1fr 1fr}
+ .menu-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+ .container{padding:14px}
+ .hero{padding:22px}
+ .hero h1{font-size:25px}
+ .stats-grid{gap:9px}
+ .stat-card{padding:12px;gap:8px}
+ .stat-icon{width:37px;height:37px;font-size:18px}
+ .stat-card strong{font-size:13px}
+ .stat-card small{font-size:10px}
+ .menu-card{padding:15px 8px}
+ .panel{padding:15px}
  .product{align-items:flex-start;flex-direction:column}
  .product button{width:100%}
  .iklan-slide img{max-height:220px}
+ .wa{bottom:13px;right:12px;padding:12px 15px;font-size:13px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h2>RADAR PULSA</h2>
-<p>Dashboard Agen Referral CS123</p>
+<header class="topbar">
+ <div class="nav">
+  <div class="brand">
+   <div class="brand-icon">📡</div>
+   <div>
+    <h2>RADAR PULSA</h2>
+    <small>Dashboard Agen Referral CS123</small>
+   </div>
+  </div>
+  <button class="mobile-menu" onclick="toggleMenu()">☰ MENU</button>
+  <nav class="navlinks" id="navlinks">
+   <button class="active" onclick="tampil('home')">Beranda</button>
+   <button onclick="tampil('harga')">Daftar Harga</button>
+   <button onclick="tampil('daftar')">Daftar Agen</button>
+   <button onclick="bagikan()">Bagikan Referral</button>
+   <button class="register" onclick="tampil('daftar')">Daftar Sekarang</button>
+  </nav>
+ </div>
 </header>
 
-<div class="container">
+<main class="container">
+
+<section class="hero">
+ <div class="hero-content">
+  <span class="hero-label">● LAYANAN AGEN RADAR PULSA</span>
+  <h1>Solusi Pulsa & PPOB<br>Lebih Mudah dan Praktis</h1>
+  <p>Bergabung menjadi agen Radar Pulsa. Nikmati kemudahan melihat daftar harga dan melakukan pendaftaran melalui sistem resmi.</p>
+  <div class="hero-actions">
+   <button class="btn-primary" onclick="tampil('daftar')">Daftar Jadi Agen →</button>
+   <button class="btn-light" onclick="tampil('harga')">Lihat Daftar Harga</button>
+  </div>
+ </div>
+ <div class="hero-code">
+  <small>KODE REFERRAL AGEN</small>
+  <strong>CS123</strong>
+  <button onclick="bagikan()">↗ Bagikan Referral</button>
+ </div>
+</section>
+
+<section class="stats-grid">
+ <div class="stat-card">
+  <div class="stat-icon">📡</div>
+  <div><strong>Radar Pulsa</strong><small>Layanan agen pulsa</small></div>
+ </div>
+ <div class="stat-card">
+  <div class="stat-icon">⚡</div>
+  <div><strong>Harga Otomatis</strong><small>Terhubung sumber harga</small></div>
+ </div>
+ <div class="stat-card">
+  <div class="stat-icon">🤝</div>
+  <div><strong>Referral CS123</strong><small>Kode pendaftaran agen</small></div>
+ </div>
+</section>
 
 <div id="iklanRadar" class="iklan-area">
- <div class="stats">Memuat iklan...</div>
+ <div class="panel">Memuat iklan...</div>
 </div>
 
-<div class="stats">
-<h3>Total Pengguna Referral CS123</h3>
-<strong>Menunggu koneksi data</strong>
-<p class="info">Statistik pendaftaran referral memerlukan akses data dari penyedia.</p>
+<div class="section-heading">
+ <div><h2>Menu Layanan</h2><p>Pilih layanan yang ingin kamu buka.</p></div>
 </div>
 
-<div class="menu">
-<button onclick="tampil('home')">🏠 Menu Utama</button>
-<button onclick="tampil('daftar')">📝 Daftar Agen</button>
-<button onclick="tampil('harga')">💰 Daftar Harga</button>
-<button onclick="bagikan()">🔗 Bagikan Referral</button>
-</div>
+<section class="menu-grid">
+ <div class="menu-card" onclick="tampil('home')">
+  <div class="menu-icon">🏠</div><strong>Beranda</strong><small>Produk pilihan admin</small>
+ </div>
+ <div class="menu-card" onclick="tampil('harga')">
+  <div class="menu-icon">💰</div><strong>Daftar Harga</strong><small>Cek harga produk</small>
+ </div>
+ <div class="menu-card" onclick="tampil('daftar')">
+  <div class="menu-icon">📝</div><strong>Daftar Agen</strong><small>Registrasi agen</small>
+ </div>
+ <div class="menu-card" onclick="bagikan()">
+  <div class="menu-icon">🔗</div><strong>Bagikan Referral</strong><small>Ajak teman bergabung</small>
+ </div>
+</section>
 
 <div id="home" class="panel">
-<h3>Selamat Datang di Radar Pulsa!</h3>
-<p>Kode Referral: <b>CS123</b></p>
-
-<h3 class="hot-title">🔥 PRODUK HOT PILIHAN ADMIN</h3>
-
-<input class="search" id="cari"
-placeholder="Cari produk pilihan admin..."
-oninput="cariProduk()">
-
-<div id="produk">Menghubungkan ke database...</div>
+ <h3>🔥 Produk Hot Pilihan Admin</h3>
+ <p class="info">Produk pilihan yang diperbarui melalui panel Admin Radar Pulsa.</p>
+ <input class="search" id="cari" placeholder="Cari produk pilihan admin..." oninput="cariProduk()">
+ <div id="produk">Menghubungkan ke database...</div>
 </div>
 
 <div id="daftar" class="panel hidden">
-<h3>Formulir Pendaftaran Agen</h3>
-<iframe
-src="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739">
-</iframe>
+ <h3>📝 Formulir Pendaftaran Agen</h3>
+ <p class="info">Silakan isi formulir pendaftaran agen melalui layanan resmi Radar Pulsa.</p>
+ <iframe
+  src="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739"
+  title="Formulir pendaftaran agen">
+ </iframe>
 </div>
 
 <div id="harga" class="panel hidden">
-<h3>💰 Daftar Harga Radar Pulsa</h3>
-<p class="info">Harga otomatis dari sumber resmi Radar Pulsa.</p>
-
-<select id="filterOperator" class="filter" onchange="filterHarga()">
-<option value="Semua">Semua Operator</option>
-<option value="Telkomsel">Telkomsel</option>
-<option value="AXIS">AXIS</option>
-<option value="Indosat">Indosat</option>
-<option value="XL">XL</option>
-<option value="Tri">Tri</option>
-<option value="Smartfren">Smartfren</option>
-<option value="by.U">by.U</option>
-<option value="PLN">PLN</option>
-<option value="Lainnya">Lainnya</option>
-</select>
-
-<input id="cariHarga" class="search"
-placeholder="Cari kode atau nama produk..."
-oninput="filterHarga()">
-
-<button onclick="muatHarga()" style="width:100%">
-🔄 PERBARUI HARGA
-</button>
-
-<p id="infoHarga" class="info">Belum mengambil data harga.</p>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Kode</th><th>Keterangan</th><th>Harga</th><th>Status</th>
-</tr>
-</thead>
-<tbody id="tabelHarga">
-<tr><td colspan="4">Silakan buka menu Daftar Harga.</td></tr>
-</tbody>
-</table>
-</div>
+ <h3>💰 Daftar Harga Radar Pulsa</h3>
+ <p class="info">Harga otomatis dari sumber Radar Pulsa. Gunakan filter operator atau pencarian produk.</p>
+ <select id="filterOperator" class="filter" onchange="filterHarga()">
+  <option value="Semua">Semua Operator</option>
+  <option value="Telkomsel">Telkomsel</option>
+  <option value="AXIS">AXIS</option>
+  <option value="Indosat">Indosat</option>
+  <option value="XL">XL</option>
+  <option value="Tri">Tri</option>
+  <option value="Smartfren">Smartfren</option>
+  <option value="by.U">by.U</option>
+  <option value="PLN">PLN</option>
+  <option value="Lainnya">Lainnya</option>
+ </select>
+ <input id="cariHarga" class="search" placeholder="Cari kode atau nama produk..." oninput="filterHarga()">
+ <button class="action-button" onclick="muatHarga()" style="width:100%">🔄 PERBARUI HARGA</button>
+ <p id="infoHarga" class="info">Belum mengambil data harga.</p>
+ <div class="table-wrap">
+  <table>
+   <thead><tr><th>Kode</th><th>Keterangan</th><th>Harga</th><th>Status</th></tr></thead>
+   <tbody id="tabelHarga"><tr><td colspan="4">Silakan buka menu Daftar Harga.</td></tr></tbody>
+  </table>
+ </div>
 </div>
 
-</div>
+</main>
 
-<a class="wa" href="https://wa.me/628977089749"
-target="_blank" rel="noopener">WhatsApp Admin</a>
+<a class="wa" href="https://wa.me/628977089749" target="_blank" rel="noopener">☏ WhatsApp Admin</a>
 
-<footer>RADAR PULSA CS123 © 2026</footer>
+<footer>
+ <div class="footer-inner">
+  <h3>RADAR PULSA CS123</h3>
+  <p>Layanan informasi harga dan pendaftaran agen pulsa.</p>
+  <p>© 2026 Radar Pulsa. Seluruh hak cipta dilindungi.</p>
+ </div>
+</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-// ===================================
-// KONFIGURASI FIREBASE
-// ===================================
+"use strict";
 
 const firebaseConfig = {
- apiKey: "AIzaSyATsKmmnuaF2CoECTVYRs4UL1D1z0xjx2U",
- authDomain: "radar-pulsa-cs123.firebaseapp.com",
- projectId: "radar-pulsa-cs123",
- storageBucket: "radar-pulsa-cs123.firebasestorage.app",
- messagingSenderId: "634810789185",
- appId: "1:634810789185:web:df9162d4c2ad269566c5c0"
+ apiKey:"AIzaSyATsKmmnuaF2CoECTVYRs4UL1D1z0xjx2U",
+ authDomain:"radar-pulsa-cs123.firebaseapp.com",
+ projectId:"radar-pulsa-cs123",
+ storageBucket:"radar-pulsa-cs123.firebasestorage.app",
+ messagingSenderId:"634810789185",
+ appId:"1:634810789185:web:df9162d4c2ad269566c5c0"
 };
 
 firebase.initializeApp(firebaseConfig);
 
-const db = firebase.firestore();
-const produkRef = db.collection("produk_hot");
-const iklanRef = db.collection("iklan");
+const db=firebase.firestore();
+const produkRef=db.collection("produk_hot");
+const iklanRef=db.collection("iklan");
+const WORKER_URL="https://radar-pulsa-harga.indexrprojeck.workers.dev";
 
-// ===================================
-// CLOUDFLARE WORKER
-// ===================================
+let semuaProduk=[];
+let semuaHarga=[];
+let hargaSedangDimuat=false;
+let daftarIklan=[];
+let indeksIklan=0;
+let timerIklan=null;
 
-const WORKER_URL =
- "https://radar-pulsa-harga.indexrprojeck.workers.dev";
-
-let semuaProduk = [];
-let semuaHarga = [];
-let hargaSedangDimuat = false;
-let daftarIklan = [];
-let indeksIklan = 0;
-let timerIklan = null;
-
-// ===================================
-// STATISTIK PENGUNJUNG
-// ===================================
-
-async function catatKunjungan(){
- const kunci = "radar_kunjungan_tercatat";
-
- try{
-  if(sessionStorage.getItem(kunci) === "1") return;
-
-  const response = await fetch(WORKER_URL + "/kunjungan",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({})
-  });
-
-  const hasil = await response.json();
-
-  if(!response.ok || hasil.status !== "success"){
-   throw new Error(hasil.pesan || "Gagal mencatat kunjungan");
-  }
-
-  sessionStorage.setItem(kunci,"1");
-  console.log("Kunjungan berhasil dicatat.");
-
- }catch(error){
-  console.error("Statistik kunjungan:",error);
- }
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("show");
 }
-
-// ===================================
-// STATISTIK KLIK IKLAN
-// ===================================
-
-async function catatKlikIklan(iklan){
- if(!iklan || !iklan.id) return;
-
- try{
-  const response = await fetch(WORKER_URL + "/klik-iklan",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    id:String(iklan.id),
-    judul:String(iklan.judul || "Iklan")
-   }),
-   keepalive:true
-  });
-
-  const hasil = await response.json();
-
-  if(!response.ok || hasil.status !== "success"){
-   throw new Error(hasil.pesan || "Gagal mencatat klik iklan");
-  }
-
-  console.log("Klik iklan berhasil dicatat:",iklan.id);
-
- }catch(error){
-  console.error("Statistik klik iklan:",error);
- }
-}
-
-// ===================================
-// NAVIGASI
-// ===================================
 
 function tampil(id){
- document.querySelectorAll(".panel").forEach(panel=>{
-  panel.classList.add("hidden");
- });
-
- const tujuan = document.getElementById(id);
- if(tujuan) tujuan.classList.remove("hidden");
-
- if(id === "harga") muatHarga();
+ document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));
+ const tujuan=document.getElementById(id);
+ if(tujuan)tujuan.classList.remove("hidden");
+ document.getElementById("navlinks").classList.remove("show");
+ if(id==="harga")muatHarga();
+ document.querySelectorAll(".navlinks button").forEach(b=>b.classList.remove("active"));
 }
 
-// ===================================
-// PRODUK HOT
-// ===================================
+async function catatKunjungan(){
+ const kunci="radar_kunjungan_tercatat";
+ try{
+  if(sessionStorage.getItem(kunci)==="1")return;
+  const response=await fetch(WORKER_URL+"/kunjungan",{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})
+  });
+  const hasil=await response.json();
+  if(!response.ok||hasil.status!=="success")throw new Error(hasil.pesan||"Gagal mencatat kunjungan");
+  sessionStorage.setItem(kunci,"1");
+ }catch(error){console.error("Statistik kunjungan:",error);}
+}
+
+async function catatKlikIklan(iklan){
+ if(!iklan||!iklan.id)return;
+ try{
+  const response=await fetch(WORKER_URL+"/klik-iklan",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({id:String(iklan.id),judul:String(iklan.judul||"Iklan")}),
+   keepalive:true
+  });
+  const hasil=await response.json();
+  if(!response.ok||hasil.status!=="success")throw new Error(hasil.pesan||"Gagal mencatat klik iklan");
+  console.log("Klik iklan berhasil dicatat:",iklan.id);
+ }catch(error){console.error("Statistik klik iklan:",error);}
+}
 
 function muatProduk(){
- const area = document.getElementById("produk");
-
+ const area=document.getElementById("produk");
  produkRef.where("aktif","==",true).onSnapshot(snapshot=>{
-  semuaProduk = [];
-
-  snapshot.forEach(doc=>{
-   semuaProduk.push({
-    id:doc.id,
-    ...doc.data()
-   });
-  });
-
+  semuaProduk=[];
+  snapshot.forEach(doc=>semuaProduk.push({id:doc.id,...doc.data()}));
   cariProduk();
-
  },error=>{
   console.error("Firebase produk:",error);
-  area.textContent = "Produk gagal dimuat. Periksa koneksi Firebase.";
+  area.textContent="Produk gagal dimuat. Periksa koneksi Firebase.";
  });
 }
 
 function tampilkanProduk(data){
- const area = document.getElementById("produk");
- area.innerHTML = "";
-
- if(!data.length){
-  area.textContent = "Belum ada produk hot yang aktif.";
-  return;
- }
-
+ const area=document.getElementById("produk");
+ area.innerHTML="";
+ if(!data.length){area.textContent="Belum ada produk hot yang aktif.";return;}
  data.forEach(p=>{
-  const kartu = document.createElement("div");
-  kartu.className = "product";
-
-  const informasi = document.createElement("div");
-  const nama = document.createElement("h4");
-  nama.textContent = "🔥 " + (p.nama || "");
-  const detail = document.createElement("small");
-  detail.textContent = (p.kategori || "") + " | " + (p.kode || "");
-
+  const kartu=document.createElement("div");kartu.className="product";
+  const informasi=document.createElement("div");
+  const nama=document.createElement("h4");nama.textContent="🔥 "+(p.nama||"");
+  const detail=document.createElement("small");detail.textContent=(p.kategori||"")+" | "+(p.kode||"");
   informasi.append(nama,detail);
-
-  const tombol = document.createElement("button");
-  tombol.textContent = "Lihat Harga";
-  tombol.addEventListener("click",()=>{
-   lihatHarga(p.nama || "",p.kode || "");
-  });
-
-  kartu.append(informasi,tombol);
-  area.appendChild(kartu);
+  const tombol=document.createElement("button");tombol.textContent="Lihat Harga";
+  tombol.addEventListener("click",()=>lihatHarga(p.nama||"",p.kode||""));
+  kartu.append(informasi,tombol);area.appendChild(kartu);
  });
 }
 
 function cariProduk(){
- const q = document.getElementById("cari").value.toLowerCase();
-
- const hasil = semuaProduk.filter(p=>
-  String(p.nama || "").toLowerCase().includes(q) ||
-  String(p.kode || "").toLowerCase().includes(q) ||
-  String(p.kategori || "").toLowerCase().includes(q)
- );
-
- tampilkanProduk(hasil);
+ const q=document.getElementById("cari").value.toLowerCase();
+ tampilkanProduk(semuaProduk.filter(p=>
+  String(p.nama||"").toLowerCase().includes(q)||
+  String(p.kode||"").toLowerCase().includes(q)||
+  String(p.kategori||"").toLowerCase().includes(q)
+ ));
 }
 
-// ===================================
-// PILIH OPERATOR
-// ===================================
-
 function lihatHarga(nama,kode){
- nama = String(nama).toLowerCase();
- kode = String(kode).toUpperCase();
-
- let operator = "Semua";
-
- if(nama.includes("telkomsel") || nama.includes("simpati") ||
-    nama.includes("tsel") || kode === "TSEL"){
-  operator = "Telkomsel";
- }else if(nama.includes("axis") || kode.startsWith("AX")){
-  operator = "AXIS";
- }else if(nama.includes("indosat") || nama.includes("im3") ||
-         nama.includes("isat")){
-  operator = "Indosat";
- }else if(nama.includes("xl")){
-  operator = "XL";
- }else if(nama.includes("tri")){
-  operator = "Tri";
- }else if(nama.includes("smartfren")){
-  operator = "Smartfren";
- }else if(nama.includes("by.u") || nama.includes("byu")){
-  operator = "by.U";
- }else if(nama.includes("pln") || nama.includes("token")){
-  operator = "PLN";
- }
-
- document.getElementById("filterOperator").value = operator;
- document.getElementById("cariHarga").value = "";
+ nama=String(nama).toLowerCase();kode=String(kode).toUpperCase();
+ let operator="Semua";
+ if(nama.includes("telkomsel")||nama.includes("simpati")||nama.includes("tsel")||kode==="TSEL")operator="Telkomsel";
+ else if(nama.includes("axis")||kode.startsWith("AX"))operator="AXIS";
+ else if(nama.includes("indosat")||nama.includes("im3")||nama.includes("isat"))operator="Indosat";
+ else if(nama.includes("xl"))operator="XL";
+ else if(nama.includes("tri"))operator="Tri";
+ else if(nama.includes("smartfren"))operator="Smartfren";
+ else if(nama.includes("by.u")||nama.includes("byu"))operator="by.U";
+ else if(nama.includes("pln")||nama.includes("token"))operator="PLN";
+ document.getElementById("filterOperator").value=operator;
+ document.getElementById("cariHarga").value="";
  tampil("harga");
 }
 
-// ===================================
-// DAFTAR HARGA
-// ===================================
-
 async function muatHarga(){
- if(hargaSedangDimuat) return;
-
- hargaSedangDimuat = true;
-
- const info = document.getElementById("infoHarga");
- const tabel = document.getElementById("tabelHarga");
-
- info.textContent = "Mengambil harga terbaru...";
- tabel.innerHTML = '<tr><td colspan="4">Sedang memuat...</td></tr>';
-
+ if(hargaSedangDimuat)return;
+ hargaSedangDimuat=true;
+ const info=document.getElementById("infoHarga");
+ const tabel=document.getElementById("tabelHarga");
+ info.textContent="Mengambil harga terbaru...";
+ tabel.innerHTML='<tr><td colspan="4">Sedang memuat...</td></tr>';
  try{
-  const response = await fetch(WORKER_URL + "/harga");
-  const hasil = await response.json();
-
-  if(!response.ok || hasil.status !== "success"){
-   throw new Error(hasil.pesan || "Gagal mengambil harga");
-  }
-
-  semuaHarga = hasil.data || [];
+  const response=await fetch(WORKER_URL+"/harga");
+  const hasil=await response.json();
+  if(!response.ok||hasil.status!=="success")throw new Error(hasil.pesan||"Gagal mengambil harga");
+  semuaHarga=hasil.data||[];
   filterHarga();
-
-  info.textContent = "Berhasil mengambil " +
-   semuaHarga.length + " produk. Data sumber: Radar Pulsa.";
-
+  info.textContent="Berhasil mengambil "+semuaHarga.length+" produk. Data sumber: Radar Pulsa.";
  }catch(error){
   console.error("Harga:",error);
-  info.textContent = "Gagal mengambil harga: " + error.message;
-  tabel.innerHTML =
-   '<tr><td colspan="4">Harga belum dapat dimuat. Coba perbarui kembali.</td></tr>';
- }finally{
-  hargaSedangDimuat = false;
- }
+  info.textContent="Gagal mengambil harga: "+error.message;
+  tabel.innerHTML='<tr><td colspan="4">Harga belum dapat dimuat. Coba perbarui kembali.</td></tr>';
+ }finally{hargaSedangDimuat=false;}
 }
 
 function filterHarga(){
- const operator = document.getElementById("filterOperator").value;
- const cari = document.getElementById("cariHarga").value.toLowerCase();
-
- const hasil = semuaHarga.filter(p=>{
-  const cocokOperator = operator === "Semua" || p.operator === operator;
-  const cocokCari = (String(p.kode || "") + " " +
-   String(p.nama || "")).toLowerCase().includes(cari);
-
-  return cocokOperator && cocokCari;
+ const operator=document.getElementById("filterOperator").value;
+ const cari=document.getElementById("cariHarga").value.toLowerCase();
+ const hasil=semuaHarga.filter(p=>{
+  const cocokOperator=operator==="Semua"||p.operator===operator;
+  const cocokCari=(String(p.kode||"")+" "+String(p.nama||"")).toLowerCase().includes(cari);
+  return cocokOperator&&cocokCari;
  });
-
- const tabel = document.getElementById("tabelHarga");
-
- document.getElementById("infoHarga").textContent =
-  "Menampilkan " + hasil.length + " dari " + semuaHarga.length + " produk.";
-
- if(!hasil.length){
-  tabel.innerHTML = '<tr><td colspan="4">Produk tidak ditemukan.</td></tr>';
-  return;
- }
-
- tabel.innerHTML = hasil.map(p=>{
-  const status = String(p.status || "");
-  let kelas = "status-lain";
-
-  if(status.toLowerCase() === "open") kelas = "status-open";
-  else if(status.toLowerCase() === "kosong") kelas = "status-kosong";
-
-  return `<tr>
-   <td>${aman(p.kode)}</td>
-   <td>${aman(p.nama)}</td>
-   <td>Rp ${aman(p.harga)}</td>
-   <td class="${kelas}">${aman(status)}</td>
-  </tr>`;
+ const tabel=document.getElementById("tabelHarga");
+ document.getElementById("infoHarga").textContent="Menampilkan "+hasil.length+" dari "+semuaHarga.length+" produk.";
+ if(!hasil.length){tabel.innerHTML='<tr><td colspan="4">Produk tidak ditemukan.</td></tr>';return;}
+ tabel.innerHTML=hasil.map(p=>{
+  const status=String(p.status||"");
+  let kelas="status-lain";
+  if(status.toLowerCase()==="open")kelas="status-open";
+  else if(status.toLowerCase()==="kosong")kelas="status-kosong";
+  return `<tr><td>${aman(p.kode)}</td><td>${aman(p.nama)}</td><td>Rp ${aman(p.harga)}</td><td class="${kelas}">${aman(status)}</td></tr>`;
  }).join("");
 }
 
-// ===================================
-// IKLAN OTOMATIS FIREBASE
-// ===================================
-
 function ambilField(data,namaField){
  for(const nama of namaField){
-  if(data[nama] !== undefined && data[nama] !== null &&
-     data[nama] !== ""){
-   return data[nama];
-  }
+  if(data[nama]!==undefined&&data[nama]!==null&&data[nama]!=="")return data[nama];
  }
  return "";
 }
 
 function urlAman(url){
- try{
-  const hasil = new URL(String(url));
-  return hasil.protocol === "https:" ? hasil.href : "";
- }catch(e){
-  return "";
- }
+ try{const hasil=new URL(String(url));return hasil.protocol==="https:"?hasil.href:"";}
+ catch(e){return "";}
 }
 
 function muatIklanRadar(){
- const area = document.getElementById("iklanRadar");
-
+ const area=document.getElementById("iklanRadar");
  iklanRef.where("aktif","==",true).onSnapshot(snapshot=>{
-  daftarIklan = [];
-
+  daftarIklan=[];
   snapshot.forEach(doc=>{
-   const d = doc.data();
-
-   const gambar = urlAman(
-    ambilField(d,["gambar","image","imageUrl","foto"])
-   );
-
-   const link = urlAman(
-    ambilField(d,["link","url","destination","linkTujuan"])
-   );
-
-   if(!gambar) return;
-
+   const d=doc.data();
+   const gambar=urlAman(ambilField(d,["gambar","image","imageUrl","foto"]));
+   const link=urlAman(ambilField(d,["link","url","destination","linkTujuan"]));
+   if(!gambar)return;
    daftarIklan.push({
     id:doc.id,
     judul:ambilField(d,["judul","title","nama"]),
     deskripsi:ambilField(d,["deskripsi","description"]),
-    gambar,
-    link,
-    tombol:ambilField(d,["tombol","buttonText","teksTombol"]) ||
-     "Lihat Selengkapnya",
-    urutan:Number(ambilField(d,["urutan","order"]) || 0)
+    gambar,link,
+    tombol:ambilField(d,["tombol","buttonText","teksTombol"])||"Lihat Selengkapnya",
+    urutan:Number(ambilField(d,["urutan","order"])||0)
    });
   });
-
   daftarIklan.sort((a,b)=>a.urutan-b.urutan);
-  indeksIklan = 0;
+  indeksIklan=0;
   tampilkanIklanRadar();
-
  },error=>{
   console.error("Firebase iklan:",error);
-  area.textContent = "Iklan belum dapat dimuat.";
+  area.textContent="Iklan belum dapat dimuat.";
  });
 }
 
 function tampilkanIklanRadar(){
- const area = document.getElementById("iklanRadar");
-
- if(timerIklan){
-  clearInterval(timerIklan);
-  timerIklan = null;
- }
-
- area.innerHTML = "";
-
- if(!daftarIklan.length){
-  area.style.display = "none";
-  return;
- }
-
- area.style.display = "block";
+ const area=document.getElementById("iklanRadar");
+ if(timerIklan){clearInterval(timerIklan);timerIklan=null;}
+ area.innerHTML="";
+ if(!daftarIklan.length){area.style.display="none";return;}
+ area.style.display="block";
 
  daftarIklan.forEach((iklan,index)=>{
-  const slide = document.createElement("div");
-  slide.className = "iklan-slide" + (index === 0 ? " aktif" : "");
-
-  const img = document.createElement("img");
-  img.src = iklan.gambar;
-  img.alt = iklan.judul || "Iklan Radar Pulsa";
-  img.loading = "lazy";
-  img.onerror = ()=>slide.remove();
-
+  const slide=document.createElement("div");
+  slide.className="iklan-slide"+(index===0?" aktif":"");
+  const img=document.createElement("img");
+  img.src=iklan.gambar;img.alt=iklan.judul||"Iklan Radar Pulsa";img.loading="lazy";
+  img.onerror=()=>slide.remove();
   slide.appendChild(img);
 
-  if(iklan.judul || iklan.deskripsi || iklan.link){
-   const info = document.createElement("div");
-   info.className = "iklan-info";
-
-   if(iklan.judul){
-    const judul = document.createElement("h3");
-    judul.textContent = iklan.judul;
-    info.appendChild(judul);
-   }
-
-   if(iklan.deskripsi){
-    const deskripsi = document.createElement("p");
-    deskripsi.textContent = iklan.deskripsi;
-    info.appendChild(deskripsi);
-   }
-
-   if(iklan.link){
-    const tombol = document.createElement("a");
-    tombol.href = iklan.link;
-    tombol.target = "_blank";
-    tombol.rel = "noopener";
-    tombol.textContent = iklan.tombol;
-
-    // CATAT KLIK IKLAN KE WORKER
-    tombol.addEventListener("click",()=>{
-     catatKlikIklan(iklan);
-    });
-
-    info.appendChild(tombol);
-   }
-
-   slide.appendChild(info);
+  // Klik banner gambar juga dicatat
+  if(iklan.link){
+   img.style.cursor="pointer";
+   img.addEventListener("click",()=>{
+    catatKlikIklan(iklan);
+    window.open(iklan.link,"_blank","noopener");
+   });
   }
 
+  if(iklan.judul||iklan.deskripsi||iklan.link){
+   const info=document.createElement("div");info.className="iklan-info";
+   if(iklan.judul){const judul=document.createElement("h3");judul.textContent=iklan.judul;info.appendChild(judul);}
+   if(iklan.deskripsi){const deskripsi=document.createElement("p");deskripsi.textContent=iklan.deskripsi;info.appendChild(deskripsi);}
+   if(iklan.link){
+    const tombol=document.createElement("a");
+    tombol.href=iklan.link;tombol.target="_blank";tombol.rel="noopener";
+    tombol.textContent=iklan.tombol;
+    tombol.addEventListener("click",()=>catatKlikIklan(iklan));
+    info.appendChild(tombol);
+   }
+   slide.appendChild(info);
+  }
   area.appendChild(slide);
  });
 
- if(daftarIklan.length > 1){
-  const titik = document.createElement("div");
-  titik.className = "iklan-titik";
-
+ if(daftarIklan.length>1){
+  const titik=document.createElement("div");titik.className="iklan-titik";
   daftarIklan.forEach((iklan,index)=>{
-   const tombol = document.createElement("button");
-   tombol.type = "button";
-   tombol.setAttribute("aria-label","Iklan " + (index+1));
-
-   if(index === 0) tombol.classList.add("aktif");
-
-   tombol.addEventListener("click",()=>{
-    indeksIklan = index;
-    gantiIklan();
-   });
-
+   const tombol=document.createElement("button");
+   tombol.type="button";tombol.setAttribute("aria-label","Iklan "+(index+1));
+   if(index===0)tombol.classList.add("aktif");
+   tombol.addEventListener("click",()=>{indeksIklan=index;gantiIklan();});
    titik.appendChild(tombol);
   });
-
   area.appendChild(titik);
-
-  timerIklan = setInterval(()=>{
-   indeksIklan = (indeksIklan+1) % daftarIklan.length;
+  timerIklan=setInterval(()=>{
+   indeksIklan=(indeksIklan+1)%daftarIklan.length;
    gantiIklan();
   },5000);
  }
 }
 
 function gantiIklan(){
- const slides = document.querySelectorAll(".iklan-slide");
- const titik = document.querySelectorAll(".iklan-titik button");
-
- slides.forEach((slide,index)=>{
-  slide.classList.toggle("aktif",index === indeksIklan);
- });
-
- titik.forEach((button,index)=>{
-  button.classList.toggle("aktif",index === indeksIklan);
- });
+ const slides=document.querySelectorAll(".iklan-slide");
+ const titik=document.querySelectorAll(".iklan-titik button");
+ slides.forEach((slide,index)=>slide.classList.toggle("aktif",index===indeksIklan));
+ titik.forEach((button,index)=>button.classList.toggle("aktif",index===indeksIklan));
 }
 
-// ===================================
-// KEAMANAN TAMPILAN TEKS
-// ===================================
-
 function aman(teks){
- return String(teks ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+ return String(teks??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-// ===================================
-// BAGIKAN LINK REFERRAL
-// ===================================
-
 function bagikan(){
- const link =
- "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
-
+ const link="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
  if(navigator.share){
-  navigator.share({
-   title:"Daftar Radar Pulsa CS123",
-   url:link
-  }).catch(error=>console.log(error));
+  navigator.share({title:"Daftar Radar Pulsa CS123",url:link}).catch(error=>console.log(error));
  }else if(navigator.clipboard){
-  navigator.clipboard.writeText(link)
-   .then(()=>alert("Link berhasil disalin!"))
-   .catch(()=>alert("Silakan salin link pendaftaran secara manual."));
+  navigator.clipboard.writeText(link).then(()=>alert("Link berhasil disalin!"))
+   .catch(()=>prompt("Salin link pendaftaran:",link));
  }else{
-  prompt("Salin link pendaftaran berikut:",link);
+  prompt("Salin link pendaftaran:",link);
  }
 }
-
-// ===================================
-// MULAI WEBSITE
-// ===================================
 
 muatProduk();
 muatIklanRadar();
 catatKunjungan();
-
 </script>
-
 </body>
 </html>
-```

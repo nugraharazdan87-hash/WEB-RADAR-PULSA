@@ -1,0 +1,29 @@
+
+{
+  "produk": [
+    {
+      "nama": "Telkomsel",
+      "kategori": "Pulsa dan Data",
+      "kode": "TSEL",
+      "aktif": true
+    },
+    {
+      "nama": "AXIS",
+      "kategori": "Paket Data",
+      "kode": "AXIS",
+      "aktif": true
+    },
+    {
+      "nama": "Indosat",
+      "kategori": "Pulsa dan Data",
+      "kode": "ISAT",
+      "aktif": true
+    },
+    {
+      "nama": "Token PLN",
+      "kategori": "Listrik",
+      "kode": "PLN",
+      "aktif": true
+    }
+  ]
+}

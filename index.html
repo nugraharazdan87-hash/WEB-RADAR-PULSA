@@ -1017,6 +1017,57 @@ footer p{color:#c8d9ef;font-size:13px}
   padding-top:28px;
  }
 }
+
+ /* PILIHAN WHATSAPP */
+.wa{
+ border:0;
+ cursor:pointer;
+ font-size:14px;
+}
+.pilihan-wa{
+ position:fixed;
+ right:18px;
+ bottom:85px;
+ width:270px;
+ background:white;
+ color:#172b4d;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 5px 25px #0003;
+ z-index:1000;
+}
+.pilihan-wa h3{
+ margin:0 0 8px;
+ color:#0756a5;
+}
+.pilihan-wa p{
+ font-size:13px;
+ color:#64748b;
+}
+.pilihan-wa a{
+ display:block;
+ text-decoration:none;
+ color:white;
+ background:#16a34a;
+ padding:12px;
+ border-radius:9px;
+ margin-top:10px;
+ font-size:13px;
+ font-weight:bold;
+}
+.pilihan-wa a:nth-of-type(2){
+ background:#0756a5;
+}
+.pilihan-wa button{
+ width:100%;
+ margin-top:12px;
+ padding:10px;
+ border:0;
+ border-radius:8px;
+ background:#e8eef6;
+ color:#334155;
+ cursor:pointer;
+}
  
  
 </style>
@@ -1257,7 +1308,22 @@ footer p{color:#c8d9ef;font-size:13px}
  
 </main>
 
-<a class="wa" href="https://wa.me/628977089749" target="_blank" rel="noopener">☏ WhatsApp Admin</a>
+<button class="wa" onclick="bukaPilihanWA()">☏ WhatsApp</button>
+
+<div id="pilihanWA" class="pilihan-wa" style="display:none">
+ <h3>Hubungi Radar Pulsa</h3>
+ <p>Pilih bagian yang ingin dihubungi:</p>
+
+ <a href="https://wa.me/628977089749" target="_blank" rel="noopener">
+  📢 WhatsApp Marketing
+ </a>
+
+ <a href="https://wa.me/6289524546074" target="_blank" rel="noopener">
+  🎧 WhatsApp Customer Service
+ </a>
+
+ <button onclick="tutupPilihanWA()">Tutup ✕</button>
+</div>
 
 <footer class="footer-radar">
  <div class="footer-inner">
@@ -1929,6 +1995,23 @@ function kirimReferral(jenis){
  }
 
  window.open(url,"_blank");
+}
+
+ function bukaPilihanWA(){
+ const pilihan=document.getElementById("pilihanWA");
+
+ if(pilihan){
+  pilihan.style.display =
+   pilihan.style.display === "block" ? "none" : "block";
+ }
+}
+
+function tutupPilihanWA(){
+ const pilihan=document.getElementById("pilihanWA");
+
+ if(pilihan){
+  pilihan.style.display="none";
+ }
 }
  
 </script>

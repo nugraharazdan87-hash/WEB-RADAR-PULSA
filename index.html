@@ -7,6 +7,16 @@
 <title>Radar Pulsa CS123 | Dashboard Agen</title>
 
 <style>
+ .video-radar iframe,
+.video-radar video {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+  border-radius: 14px;
+}
 *{box-sizing:border-box}
 :root{
  --navy:#102b59;
@@ -805,7 +815,7 @@ function muatVideoRadar(){
     daftar.forEach(video=>{
       const kartu = document.createElement("div");
       kartu.style.cssText =
-        "background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:12px;margin:12px 0;";
+        "background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:12px;margin:12px auto;max-width:350px;";
 
       const judul = document.createElement("h3");
       judul.textContent = video.judul || "Video Radar Pulsa";
@@ -819,7 +829,7 @@ function muatVideoRadar(){
 
       const wadah = document.createElement("div");
       wadah.style.cssText =
-        "position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden;";
+        "position:relative;width:100%;max-width:320px;margin:12px auto;aspect-ratio:9/16;background:#111;border-radius:10px;overflow:hidden;";
 
       if(video.jenis === "youtube"){
         const id = ambilIdYouTube(video.url);
@@ -869,24 +879,6 @@ function muatVideoRadar(){
     console.error("Gagal memuat video:",error);
     area.textContent = "Video belum dapat dimuat. Silakan coba lagi.";
   });
-}
-
-function aman(teks){
- return String(teks??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function bagikan(){
- const link="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
- if(navigator.share){
-  navigator.share({title:"Daftar Radar Pulsa CS123",url:link}).catch(error=>console.log(error));
- }else if(navigator.clipboard){
-  navigator.clipboard.writeText(link).then(()=>alert("Link berhasil disalin!"))
-   .catch(()=>prompt("Salin link pendaftaran:",link));
- }else{
-  prompt("Salin link pendaftaran:",link);
- }
 }
 
 muatProduk();

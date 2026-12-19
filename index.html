@@ -7,6 +7,120 @@
 <title>Radar Pulsa CS123 | Dashboard Agen</title>
 
 <style>
+ /* HEADER RADAR PULSA MODERN */
+.topbar{
+ background:linear-gradient(120deg,#082b59,#0756a5);
+ color:#fff;
+ box-shadow:0 5px 20px rgba(0,35,80,.18);
+ position:sticky;
+ top:0;
+ z-index:999;
+}
+
+.nav{
+ max-width:1200px;
+ margin:auto;
+ padding:15px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.brand-icon{
+ width:48px;
+ height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:rgba(255,255,255,.15);
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:14px;
+ font-size:27px;
+}
+
+.brand h2{
+ margin:0;
+ font-size:21px;
+ letter-spacing:1px;
+ font-weight:800;
+}
+
+.brand small{
+ display:block;
+ margin-top:4px;
+ color:#d8eaff;
+ font-size:11px;
+}
+
+.navlinks{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+
+.navlinks button{
+ border:0;
+ background:transparent;
+ color:#fff;
+ padding:11px 12px;
+ border-radius:9px;
+ font-weight:600;
+ cursor:pointer;
+}
+
+.navlinks button:hover,
+.navlinks button.active{
+ background:rgba(255,255,255,.17);
+}
+
+.navlinks button.register{
+ background:#fff;
+ color:#0756a5;
+ padding:12px 17px;
+ font-weight:800;
+}
+
+.navlinks button.register:hover{
+ background:#e5f1ff;
+}
+
+.mobile-menu{
+ display:none;
+}
+
+@media(max-width:850px){
+ .nav{
+  flex-wrap:wrap;
+ }
+ .mobile-menu{
+  display:block;
+  background:rgba(255,255,255,.15);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.3);
+  padding:10px 13px;
+  border-radius:8px;
+  font-weight:bold;
+ }
+ .navlinks{
+  display:none;
+  width:100%;
+  flex-direction:column;
+  align-items:stretch;
+ }
+ .navlinks.show{
+  display:flex;
+ }
+ .navlinks button{
+  text-align:left;
+ }
+}
  .video-radar iframe,
 .video-radar video {
   width: 100%;
@@ -265,18 +379,20 @@ footer p{color:#c8d9ef;font-size:13px}
  <div class="nav">
   <div class="brand">
    <div class="brand-icon">📡</div>
-   <div>
+   <div class="brand-text">
     <h2>RADAR PULSA</h2>
-    <small>Dashboard Agen Referral CS123</small>
+    <small>Dashboard Agen Referral <b>CS123</b></small>
    </div>
   </div>
+
   <button class="mobile-menu" onclick="toggleMenu()">☰ MENU</button>
+
   <nav class="navlinks" id="navlinks">
-   <button class="active" onclick="tampil('home')">Beranda</button>
-   <button onclick="tampil('harga')">Daftar Harga</button>
-   <button onclick="tampil('daftar')">Daftar Agen</button>
-   <button onclick="bagikan()">Bagikan Referral</button>
-   <button class="register" onclick="tampil('daftar')">Daftar Sekarang</button>
+   <button class="active" onclick="tampil('home')">⌂ Beranda</button>
+   <button onclick="tampil('harga')">▤ Daftar Harga</button>
+   <button onclick="tampil('daftar')">♙ Daftar Agen</button>
+   <button onclick="bagikan()">↗ Bagikan Referral</button>
+   <button class="register" onclick="tampil('daftar')">Daftar Sekarang →</button>
   </nav>
  </div>
 </header>

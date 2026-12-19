@@ -291,18 +291,31 @@ footer p{color:#c8d9ef;font-size:13px}
 </section>
 
 <section class="stats-grid">
+
  <div class="stat-card">
-  <div class="stat-icon">📡</div>
-  <div><strong>Radar Pulsa</strong><small>Layanan agen pulsa</small></div>
+  <div class="stat-icon">👥</div>
+  <div>
+   <strong id="totalPengunjung">Memuat...</strong>
+   <small>Total Pengunjung</small>
+  </div>
  </div>
+
  <div class="stat-card">
-  <div class="stat-icon">⚡</div>
-  <div><strong>Harga Otomatis</strong><small>Terhubung sumber harga</small></div>
+  <div class="stat-icon">📢</div>
+  <div>
+   <strong id="totalKlikIklan">Memuat...</strong>
+   <small>Total Klik Iklan</small>
+  </div>
  </div>
+
  <div class="stat-card">
   <div class="stat-icon">🤝</div>
-  <div><strong>Referral CS123</strong><small>Kode pendaftaran agen</small></div>
+  <div>
+   <strong>CS123</strong>
+   <small>Kode Referral Agen</small>
+  </div>
  </div>
+
 </section>
 
 <div id="iklanRadar" class="iklan-area">
@@ -411,11 +424,45 @@ let daftarIklan=[];
 let indeksIklan=0;
 let timerIklan=null;
 
-function toggleMenu(){
+async function muatStatistik(){
+ const pengunjung = document.getElementById("totalPengunjung");
+ const klik = document.getElementById("totalKlikIklan");
+
+ function toggleMenu(){
  const nav = document.getElementById("navlinks");
 
  if(nav){
   nav.classList.toggle("show");
+ }
+}
+
+// LETAKKAN FUNGSI muatStatistik() DI SINI
+
+function tampil(id){
+ // kode navigasi kamu
+}
+ try{
+  const response = await fetch(
+   WORKER_URL + "/statistik",
+   {cache:"no-store"}
+  );
+
+  const hasil = await response.json();
+
+  if(!response.ok || hasil.status !== "success"){
+   throw new Error("Gagal mengambil statistik");
+  }
+
+  pengunjung.textContent =
+   Number(hasil.data.pengunjungTotal || 0).toLocaleString("id-ID");
+
+  klik.textContent =
+   Number(hasil.data.klikIklanTotal || 0).toLocaleString("id-ID");
+
+ }catch(error){
+  console.error("Statistik dashboard:",error);
+  pengunjung.textContent = "Tidak tersedia";
+  klik.textContent = "Tidak tersedia";
  }
 }
 
@@ -715,6 +762,8 @@ function bagikan(){
 muatProduk();
 muatIklanRadar();
 catatKunjungan();
+muatStatistik();
+setInterval(muatStatistik, 30000);
 </script>
 </body>
 </html>

@@ -1587,22 +1587,103 @@ setInterval(muatStatistik, 30000);
  function bagikan(){
  const linkDaftar = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
 
- const pesan =
-`🔥 AYO GABUNG MENJADI AGEN RADAR PULSA!
+ const pesan = "🔥 AYO GABUNG MENJADI AGEN RADAR PULSA!\n\n"+
+ "Nikmati kemudahan transaksi pulsa, paket data dan PPOB.\n\n"+
+ "Kode Referral: CS123\n\n"+
+ "Daftar sekarang:\n"+linkDaftar;
 
-Nikmati kemudahan transaksi pulsa, paket data dan PPOB dengan harga bersaing.
+ const pilihan = `
+ <div id="modalReferral" style="
+ position:fixed;inset:0;background:rgba(0,0,0,.6);
+ z-index:99999;display:flex;align-items:center;
+ justify-content:center;padding:15px;">
+  <div style="
+  background:white;width:100%;max-width:380px;
+  padding:24px;border-radius:18px;text-align:center;
+  color:#17375e;">
+   <h3>🚀 Bagikan Referral</h3>
+   <p>Kode Referral: <b style="color:#0756a5">CS123</b></p>
+   <button onclick="salinReferral()" style="
+   width:100%;padding:13px;margin:6px 0;
+   background:#0756a5;color:white;border:0;
+   border-radius:9px;font-weight:bold;">
+   📋 Salin Link Referral
+   </button>
+   <button onclick="kirimReferral('wa')" style="
+   width:100%;padding:13px;margin:6px 0;
+   background:#168b48;color:white;border:0;
+   border-radius:9px;font-weight:bold;">
+   WhatsApp
+   </button>
+   <button onclick="kirimReferral('fb')" style="
+   width:100%;padding:13px;margin:6px 0;
+   background:#1877f2;color:white;border:0;
+   border-radius:9px;font-weight:bold;">
+   Facebook
+   </button>
+   <button onclick="kirimReferral('telegram')" style="
+   width:100%;padding:13px;margin:6px 0;
+   background:#229ed9;color:white;border:0;
+   border-radius:9px;font-weight:bold;">
+   Telegram
+   </button>
+   <button onclick="kirimReferral('lainnya')" style="
+   width:100%;padding:13px;margin:6px 0;
+   background:#526579;color:white;border:0;
+   border-radius:9px;font-weight:bold;">
+   Bagikan ke Media Sosial Lainnya
+   </button>
+   <button onclick="document.getElementById('modalReferral').remove()" style="
+   margin-top:12px;padding:10px 20px;
+   background:#edf2f7;border:0;border-radius:8px;">
+   Tutup
+   </button>
+  </div>
+ </div>`;
 
-Kode Referral: CS123
+ document.getElementById("modalReferral")?.remove();
+ document.body.insertAdjacentHTML("beforeend",pilihan);
+}
 
-Daftar sekarang:
-${linkDaftar}
+function salinReferral(){
+ const link = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
 
-Yuk bergabung bersama Radar Pulsa!`;
+ navigator.clipboard.writeText(link).then(()=>{
+  alert("Link referral CS123 berhasil disalin!");
+ }).catch(()=>{
+  prompt("Salin link referral berikut:",link);
+ });
+}
 
- const urlWhatsApp =
- "https://api.whatsapp.com/send?text="+encodeURIComponent(pesan);
+function kirimReferral(jenis){
+ const link = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
 
- window.open(urlWhatsApp,"_blank");
+ const pesan = "🔥 AYO GABUNG MENJADI AGEN RADAR PULSA!\n\n"+
+ "Kode Referral: CS123\n\n"+
+ "Daftar sekarang:\n"+link;
+
+ let url = "";
+
+ if(jenis==="wa"){
+  url="https://wa.me/?text="+encodeURIComponent(pesan);
+ }else if(jenis==="fb"){
+  url="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link);
+ }else if(jenis==="telegram"){
+  url="https://t.me/share/url?url="+encodeURIComponent(link)+
+  "&text="+encodeURIComponent("Gabung Agen Radar Pulsa! Referral CS123");
+ }else{
+  if(navigator.share){
+   navigator.share({title:"Radar Pulsa CS123",text:pesan,url:link})
+    .catch(error=>{
+     if(error.name!=="AbortError")alert("Gagal membuka menu berbagi.");
+    });
+  }else{
+   salinReferral();
+  }
+  return;
+ }
+
+ window.open(url,"_blank");
 }
  
 </script>

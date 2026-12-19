@@ -107,8 +107,243 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 <hr>
 <h3>Daftar Iklan</h3>
 <p class="status">Iklan aktif dapat ditampilkan di halaman utama website.</p>
-<div id="daftarIklan">Memuat iklan...</div>
+loadProducts(); loadAds(); loadStatistics();
+</div><!-- MANAJEMEN VIDEO RADAR PULSA -->
+<div class="section">
+  <h3>🎬 Manajemen Video Radar Pulsa</h3>
+  <p class="status">
+    Tambahkan video YouTube atau video MP4 dari hosting luar.
+    Video aktif akan tampil di website.
+  </p>
+
+  <input id="videoJudul" placeholder="Judul video">
+  <input id="videoDeskripsi" placeholder="Deskripsi video (opsional)">
+
+  <select id="videoTipe" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5df;border-radius:8px">
+    <option value="youtube">YouTube</option>
+    <option value="mp4">Video MP4 dari link luar</option>
+  </select>
+
+  <input id="videoUrl" type="url" placeholder="Tempel link YouTube atau MP4 (HTTPS)">
+  <input id="videoUrutan" type="number" min="1" value="1" placeholder="Urutan tampil">
+
+  <button id="simpanVideoBtn">SIMPAN VIDEO</button>
+  <button id="batalVideoBtn" class="gray hidden">BATAL EDIT VIDEO</button>
+
+  <hr>
+  <h3>Daftar Video</h3>
+  <div id="daftarVideo">Memuat video...</div>
 </div>
+</section>
+```
+
+## Langkah 2 — Tambahkan fungsi JavaScript
+
+Di bagian paling bawah `admin.html`, cari kode:
+
+```html
+</script>
+</body>
+</html>
+```
+
+Tempel kode berikut **tepat sebelum `</script>`**:
+
+<CodeBlock language="javascript" editable>
+// ==================================
+// MANAJEMEN VIDEO RADAR PULSA
+// ==================================
+
+const videoRef = db.collection("video_radar");
+let editVideoId = null;
+let unsubscribeVideo = null;
+
+function resetVideoForm(){
+  editVideoId = null;
+
+  $("videoJudul").value = "";
+  $("videoDeskripsi").value = "";
+  $("videoTipe").value = "youtube";
+  $("videoUrl").value = "";
+  $("videoUrutan").value = 1;
+
+  $("simpanVideoBtn").textContent = "SIMPAN VIDEO";
+  $("batalVideoBtn").classList.add("hidden");
+}
+
+function validasiVideoUrl(url, tipe){
+  try{
+    const hasil = new URL(url);
+
+    if(hasil.protocol !== "https:") return false;
+
+    if(tipe === "youtube"){
+      return /(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(hasil.hostname);
+    }
+
+    if(tipe === "mp4"){
+      return true;
+    }
+
+    return false;
+  }catch(error){
+    return false;
+  }
+}
+
+$("simpanVideoBtn").onclick = async()=>{
+  const judul = $("videoJudul").value.trim();
+  const deskripsi = $("videoDeskripsi").value.trim();
+  const tipe = $("videoTipe").value;
+  const url = $("videoUrl").value.trim();
+  const urutan = Number($("videoUrutan").value || 1);
+
+  if(!judul || !url){
+    alert("Judul dan link video wajib diisi.");
+    return;
+  }
+
+  if(!validasiVideoUrl(url, tipe)){
+    alert("Link video tidak valid. Gunakan link HTTPS yang sesuai jenis video.");
+    return;
+  }
+
+  if(!Number.isFinite(urutan) || urutan < 1){
+    alert("Urutan minimal 1.");
+    return;
+  }
+
+  const data = {
+    judul,
+    deskripsi,
+    tipe,
+    url,
+    urutan,
+    diperbarui: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  $("simpanVideoBtn").disabled = true;
+
+  try{
+    if(editVideoId){
+      await videoRef.doc(editVideoId).update(data);
+      alert("Video berhasil diperbarui.");
+    }else{
+      data.aktif = true;
+      data.dibuat = firebase.firestore.FieldValue.serverTimestamp();
+      await videoRef.add(data);
+      alert("Video berhasil ditambahkan.");
+    }
+
+    resetVideoForm();
+
+  }catch(error){
+    alert("Gagal menyimpan video: " + error.message);
+  }finally{
+    $("simpanVideoBtn").disabled = false;
+  }
+};
+
+$("batalVideoBtn").onclick = resetVideoForm;
+
+function loadVideos(){
+  $("daftarVideo").textContent = "Memuat video...";
+
+  if(unsubscribeVideo) unsubscribeVideo();
+
+  unsubscribeVideo = videoRef.onSnapshot(snapshot=>{
+    const area = $("daftarVideo");
+    area.replaceChildren();
+
+    if(snapshot.empty){
+      area.textContent = "Belum ada video.";
+      return;
+    }
+
+    const daftar = snapshot.docs.map(doc=>({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    daftar.sort((a,b)=>(a.urutan || 1)-(b.urutan || 1));
+
+    daftar.forEach(video=>{
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const judul = document.createElement("strong");
+      judul.textContent = video.judul || "Tanpa judul";
+
+      const info = document.createElement("p");
+      info.className = "status";
+      info.textContent =
+        "Jenis: " + video.tipe +
+        " | Urutan: " + (video.urutan || 1) +
+        " | Status: " + (video.aktif ? "Aktif" : "Nonaktif");
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const edit = document.createElement("button");
+      edit.className = "small";
+      edit.textContent = "Edit";
+      edit.onclick = ()=>editVideo(video);
+
+      const toggle = document.createElement("button");
+      toggle.className = "small gray";
+      toggle.textContent = video.aktif ? "Nonaktifkan" : "Aktifkan";
+      toggle.onclick = async()=>{
+        try{
+          await videoRef.doc(video.id).update({
+            aktif: !video.aktif
+          });
+        }catch(error){
+          alert("Gagal mengubah status: " + error.message);
+        }
+      };
+
+      const hapus = document.createElement("button");
+      hapus.className = "small danger";
+      hapus.textContent = "Hapus";
+      hapus.onclick = async()=>{
+        if(!confirm("Yakin ingin menghapus video ini?")) return;
+
+        try{
+          await videoRef.doc(video.id).delete();
+
+          if(editVideoId === video.id){
+            resetVideoForm();
+          }
+        }catch(error){
+          alert("Gagal menghapus video: " + error.message);
+        }
+      };
+
+      actions.append(edit,toggle,hapus);
+      card.append(judul,info,actions);
+      area.append(card);
+    });
+
+  },error=>{
+    $("daftarVideo").textContent =
+      "Gagal memuat video: " + error.message;
+  });
+}
+
+function editVideo(video){
+  editVideoId = video.id;
+
+  $("videoJudul").value = video.judul || "";
+  $("videoDeskripsi").value = video.deskripsi || "";
+  $("videoTipe").value = video.tipe || "youtube";
+  $("videoUrl").value = video.url || "";
+  $("videoUrutan").value = video.urutan || 1;
+
+  $("simpanVideoBtn").textContent = "SIMPAN PERUBAHAN";
+  $("batalVideoBtn").classList.remove("hidden");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 </section>
 </div>
 
@@ -179,6 +414,7 @@ auth.onAuthStateChanged(async user=>{
   loadProducts();
   loadAds();
   loadStatistics();
+  loadVideos();
  }else{
   if(user) await auth.signOut();
   $("loginBox").classList.remove("hidden");

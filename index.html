@@ -483,6 +483,17 @@ function tampil(id){
 
  // Tampilkan panel tujuan
  panel.classList.remove("hidden");
+ // Atur tampilan Video Radar
+const videoPanel = document.getElementById("videoRadar");
+const areaVideo = document.getElementById("daftarVideoPublik");
+
+if(videoPanel){
+  if(id === "home" && areaVideo && areaVideo.children.length > 0){
+    videoPanel.classList.remove("hidden");
+  }else{
+    videoPanel.classList.add("hidden");
+  }
+}
 
  // Tutup menu navigasi HP
  const nav = document.getElementById("navlinks");

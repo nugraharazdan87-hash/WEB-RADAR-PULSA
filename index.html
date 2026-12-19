@@ -844,6 +844,96 @@ footer p{color:#c8d9ef;font-size:13px}
  }
 }
 
+/* KONTAK KAMI */
+.kontak-header{
+ background:linear-gradient(120deg,#082b59,#0756a5);
+ color:white;
+ padding:30px;
+ border-radius:18px;
+ text-align:center;
+}
+
+.kontak-header span{
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+.kontak-header h2{
+ font-size:27px;
+ margin:12px 0;
+}
+
+.kontak-header p{
+ color:#dcecff;
+}
+
+.kontak-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+ margin:25px 0;
+}
+
+.kontak-card{
+ background:white;
+ border:1px solid #dce8f5;
+ border-radius:17px;
+ padding:25px;
+ text-align:center;
+ box-shadow:0 5px 18px rgba(8,43,89,.07);
+}
+
+.kontak-icon{
+ font-size:38px;
+}
+
+.kontak-card h3{
+ color:#083b78;
+}
+
+.kontak-card p{
+ color:#718198;
+ font-size:13px;
+}
+
+.kontak-card strong{
+ display:block;
+ font-size:21px;
+ color:#0756a5;
+ margin:18px 0;
+}
+
+.kontak-card a{
+ display:block;
+ padding:12px;
+ margin-top:10px;
+ background:#087d43;
+ color:white;
+ text-decoration:none;
+ border-radius:9px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.kontak-card a.kontak-call{
+ background:#0756a5;
+}
+
+.kontak-footer{
+ text-align:center;
+ padding:15px;
+ color:#61748c;
+}
+
+@media(max-width:600px){
+ .kontak-grid{
+  grid-template-columns:1fr;
+ }
+ .kontak-header h2{
+  font-size:23px;
+ }
+}
+ 
  
 </style>
 </head>
@@ -866,6 +956,7 @@ footer p{color:#c8d9ef;font-size:13px}
    <button class="active" onclick="tampil('home')">⌂ Beranda</button>
    <button onclick="tampil('harga')">▤ Daftar Harga</button>
    <button onclick="tampil('daftar')">♙ Daftar Agen</button>
+   <button onclick="tampil('kontak')">☎ Kontak Kami</button>
    <button onclick="bagikan()">↗ Bagikan Referral</button>
    <button class="register" onclick="tampil('daftar')">Daftar Sekarang →</button>
   </nav>

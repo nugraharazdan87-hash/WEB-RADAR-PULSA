@@ -481,6 +481,71 @@ footer p{color:#c8d9ef;font-size:13px}
   width:100%;
  }
 }
+
+ /* STATISTIK RADAR PULSA */
+.stats-grid{
+ max-width:1160px;
+ margin:25px auto;
+ padding:0 15px;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;
+}
+
+.stat-card{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding:22px 20px;
+ background:linear-gradient(135deg,#ffffff,#edf6ff);
+ border:1px solid #d8e8fa;
+ border-radius:17px;
+ box-shadow:0 6px 20px rgba(8,43,89,.07);
+ transition:transform .25s,box-shadow .25s;
+}
+
+.stat-card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 12px 25px rgba(8,43,89,.13);
+}
+
+.stat-icon{
+ width:53px;
+ height:53px;
+ flex-shrink:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#dceeff;
+ border-radius:15px;
+ font-size:27px;
+}
+
+.stat-card strong{
+ display:block;
+ color:#083b78;
+ font-size:25px;
+ font-weight:800;
+}
+
+.stat-card small{
+ display:block;
+ margin-top:5px;
+ color:#61748c;
+ font-size:12px;
+ font-weight:600;
+}
+
+@media(max-width:700px){
+ .stats-grid{
+  grid-template-columns:1fr;
+  gap:12px;
+ }
+ .stat-card{
+  padding:17px;
+ }
+}
+ 
  
 </style>
 </head>

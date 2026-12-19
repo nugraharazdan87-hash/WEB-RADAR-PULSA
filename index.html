@@ -751,6 +751,126 @@ function gantiIklan(){
  titik.forEach((button,index)=>button.classList.toggle("aktif",index===indeksIklan));
 }
 
+function ambilIdYouTube(url){
+  try{
+    const u = new URL(url);
+    let id = "";
+
+    if(u.hostname === "youtu.be"){
+      id = u.pathname.split("/").filter(Boolean)[0] || "";
+    }else if(
+      u.hostname === "youtube.com" ||
+      u.hostname === "www.youtube.com" ||
+      u.hostname === "m.youtube.com"
+    ){
+      if(u.pathname === "/watch"){
+        id = u.searchParams.get("v") || "";
+      }else if(/^\/(embed|shorts)\/[^/]+/.test(u.pathname)){
+        id = u.pathname.split("/")[2] || "";
+      }
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : "";
+  }catch(error){
+    return "";
+  }
+}
+
+function muatVideoRadar(){
+  const panel = document.getElementById("videoRadar");
+  const area = document.getElementById("daftarVideoPublik");
+
+  if(!panel || !area || !videoRef){
+    console.error("Bagian video atau videoRef belum tersedia.");
+    return;
+  }
+
+  videoRef.where("aktif","==",true).onSnapshot(snapshot=>{
+    area.replaceChildren();
+
+    if(snapshot.empty){
+      panel.classList.add("hidden");
+      return;
+    }
+
+    panel.classList.remove("hidden");
+
+    const daftar = snapshot.docs.map(doc=>({
+      id:doc.id,
+      ...doc.data()
+    }));
+
+    daftar.sort((a,b)=>(a.urutan || 1)-(b.urutan || 1));
+
+    daftar.forEach(video=>{
+      const kartu = document.createElement("div");
+      kartu.style.cssText =
+        "background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:12px;margin:12px 0;";
+
+      const judul = document.createElement("h3");
+      judul.textContent = video.judul || "Video Radar Pulsa";
+      kartu.appendChild(judul);
+
+      if(video.deskripsi){
+        const deskripsi = document.createElement("p");
+        deskripsi.textContent = video.deskripsi;
+        kartu.appendChild(deskripsi);
+      }
+
+      const wadah = document.createElement("div");
+      wadah.style.cssText =
+        "position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden;";
+
+      if(video.tipe === "youtube"){
+        const id = ambilIdYouTube(video.url);
+
+        if(!id){
+          wadah.textContent = "Link YouTube tidak valid.";
+        }else{
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + id;
+          iframe.title = video.judul || "Video Radar Pulsa";
+          iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.style.cssText =
+            "position:absolute;inset:0;width:100%;height:100%;border:0;";
+          wadah.appendChild(iframe);
+        }
+      }else if(video.tipe === "mp4"){
+        try{
+          const url = new URL(video.url);
+
+          if(url.protocol !== "https:"){
+            throw new Error("URL harus HTTPS");
+          }
+
+          const pemutar = document.createElement("video");
+          pemutar.src = url.href;
+          pemutar.controls = true;
+          pemutar.preload = "metadata";
+          pemutar.playsInline = true;
+          pemutar.style.cssText =
+            "width:100%;height:100%;object-fit:contain;";
+          wadah.appendChild(pemutar);
+        }catch(error){
+          wadah.textContent = "Link MP4 tidak valid.";
+        }
+      }else{
+        wadah.textContent = "Jenis video tidak dikenali.";
+      }
+
+      kartu.appendChild(wadah);
+      area.appendChild(kartu);
+    });
+
+  },error=>{
+    console.error("Gagal memuat video:",error);
+    area.textContent = "Video belum dapat dimuat. Silakan coba lagi.";
+  });
+}
+
 function aman(teks){
  return String(teks??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -771,6 +891,7 @@ function bagikan(){
 
 muatProduk();
 muatIklanRadar();
+muatVideoRadar();
 catatKunjungan();
 muatStatistik();
 setInterval(muatStatistik, 30000);

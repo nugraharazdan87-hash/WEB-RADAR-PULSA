@@ -933,6 +933,90 @@ footer p{color:#c8d9ef;font-size:13px}
   font-size:23px;
  }
 }
+
+ /* FOOTER RADAR PULSA */
+.footer-radar{
+ background:linear-gradient(135deg,#061b38,#083b78);
+ color:white;
+ margin-top:40px;
+ padding:35px 20px 15px;
+}
+.footer-inner{
+ max-width:1100px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:30px;
+}
+.footer-brand h2{
+ margin:0 0 8px;
+ font-size:23px;
+}
+.footer-brand span{
+ color:#80baff;
+ font-size:12px;
+}
+.footer-brand p{
+ color:#d5e4f7;
+ line-height:1.7;
+ font-size:13px;
+}
+.footer-links h3,
+.footer-referral h3{
+ font-size:14px;
+ margin-bottom:15px;
+}
+.footer-links a{
+ display:block;
+ color:#d5e4f7;
+ text-decoration:none;
+ margin:10px 0;
+ font-size:13px;
+}
+.footer-links a:hover{
+ color:#fff;
+}
+.footer-referral p{
+ color:#d5e4f7;
+ font-size:13px;
+}
+.footer-referral strong{
+ display:inline-block;
+ background:#fff;
+ color:#0756a5;
+ padding:8px 18px;
+ border-radius:8px;
+ letter-spacing:2px;
+}
+.footer-referral button{
+ display:block;
+ margin-top:15px;
+ padding:12px 16px;
+ border:0;
+ border-radius:8px;
+ background:#1684e8;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+.footer-bottom{
+ max-width:1100px;
+ margin:30px auto 0;
+ padding-top:15px;
+ border-top:1px solid #315477;
+ text-align:center;
+ color:#b9cce2;
+ font-size:12px;
+}
+@media(max-width:650px){
+ .footer-inner{
+  grid-template-columns:1fr;
+  gap:18px;
+ }
+ .footer-radar{
+  padding-top:28px;
+ }
+}
  
  
 </style>
@@ -1175,11 +1259,33 @@ footer p{color:#c8d9ef;font-size:13px}
 
 <a class="wa" href="https://wa.me/628977089749" target="_blank" rel="noopener">☏ WhatsApp Admin</a>
 
-<footer>
+<footer class="footer-radar">
  <div class="footer-inner">
-  <h3>RADAR PULSA CS123</h3>
-  <p>Layanan informasi harga dan pendaftaran agen pulsa.</p>
-  <p>© 2026 Radar Pulsa. Seluruh hak cipta dilindungi.</p>
+  <div class="footer-brand">
+   <h2>📡 RADAR PULSA</h2>
+   <span>Dashboard Agen Referral CS123</span>
+   <p>Layanan informasi harga pulsa, paket data, PPOB, dan pendaftaran agen. Mudah, aman, dan nyaman.</p>
+  </div>
+
+  <div class="footer-links">
+   <h3>MENU CEPAT</h3>
+   <a href="#" onclick="tampil('home');return false;">Beranda</a>
+   <a href="#" onclick="tampil('harga');return false;">Daftar Harga</a>
+   <a href="#" onclick="tampil('daftar');return false;">Daftar Agen</a>
+   <a href="#" onclick="tampil('kontak');return false;">Kontak Kami</a>
+  </div>
+
+  <div class="footer-referral">
+   <h3>GABUNG SEKARANG</h3>
+   <p>Kode Referral:</p>
+   <strong>CS123</strong>
+   <button onclick="tampil('daftar')">DAFTAR SEKARANG →</button>
+  </div>
+ </div>
+
+ <div class="footer-bottom">
+  <p>© 2026 Radar Pulsa CS123. Seluruh hak cipta dilindungi.</p>
+  <p>Transaksi mudah, aman, dan nyaman.</p>
  </div>
 </footer>
 

@@ -612,7 +612,121 @@ footer p{color:#c8d9ef;font-size:13px}
   padding:15px;
  }
 }
- 
+
+/* HALAMAN DAFTAR HARGA */
+#harga{
+ max-width:1160px;
+ margin:0 auto;
+}
+
+#harga h3{
+ color:#083b78;
+ font-size:24px;
+ margin-bottom:8px;
+}
+
+#harga .info{
+ color:#718198;
+ font-size:13px;
+ line-height:1.6;
+}
+
+#filterOperator,
+#cariHarga{
+ width:100%;
+ min-height:47px;
+ padding:12px 15px;
+ margin:8px 0;
+ border:1px solid #d5e3f2;
+ border-radius:11px;
+ background:#fff;
+ color:#17375e;
+ outline:none;
+ font-size:14px;
+}
+
+#filterOperator:focus,
+#cariHarga:focus{
+ border-color:#1683dc;
+ box-shadow:0 0 0 3px rgba(22,131,220,.10);
+}
+
+#harga .action-button{
+ min-height:47px;
+ margin:10px 0;
+ border:0;
+ border-radius:11px;
+ background:linear-gradient(120deg,#0756a5,#087ed0);
+ color:white;
+ font-weight:800;
+ cursor:pointer;
+}
+
+#harga .action-button:hover{
+ background:#082b59;
+}
+
+.table-wrap{
+ width:100%;
+ overflow-x:auto;
+ margin-top:15px;
+ background:white;
+ border:1px solid #dce8f5;
+ border-radius:14px;
+ box-shadow:0 5px 18px rgba(8,43,89,.06);
+}
+
+.table-wrap table{
+ width:100%;
+ min-width:570px;
+ border-collapse:collapse;
+}
+
+.table-wrap th{
+ padding:15px 13px;
+ background:#083b78;
+ color:white;
+ text-align:left;
+ font-size:13px;
+}
+
+.table-wrap td{
+ padding:14px 13px;
+ border-bottom:1px solid #edf1f6;
+ color:#344963;
+ font-size:13px;
+}
+
+.table-wrap tbody tr:hover{
+ background:#f0f7ff;
+}
+
+.table-wrap tbody tr:last-child td{
+ border-bottom:0;
+}
+
+.table-wrap .status-open{
+ color:#087d43;
+ background:#e5f8ee;
+ font-weight:bold;
+ border-radius:6px;
+}
+
+.table-wrap .status-kosong{
+ color:#c0392b;
+ background:#fff0ee;
+ font-weight:bold;
+ border-radius:6px;
+}
+
+@media(max-width:600px){
+ #harga h3{
+  font-size:21px;
+ }
+ #harga .info{
+  font-size:12px;
+ }
+}
  
 </style>
 </head>

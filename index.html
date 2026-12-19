@@ -727,6 +727,123 @@ footer p{color:#c8d9ef;font-size:13px}
   font-size:12px;
  }
 }
+
+/* HALAMAN PENDAFTARAN AGEN */
+.daftar-banner{
+ background:linear-gradient(120deg,#082b59,#0756a5);
+ color:white;
+ padding:30px;
+ border-radius:20px;
+ margin-bottom:25px;
+ box-shadow:0 10px 25px rgba(8,43,89,.13);
+}
+
+.daftar-label{
+ display:inline-block;
+ padding:8px 13px;
+ background:rgba(255,255,255,.15);
+ border-radius:30px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.daftar-banner h2{
+ font-size:28px;
+ margin:18px 0 10px;
+}
+
+.daftar-banner p{
+ color:#e0efff;
+ line-height:1.7;
+}
+
+.daftar-referral{
+ display:inline-flex;
+ flex-direction:column;
+ gap:5px;
+ padding:13px 22px;
+ margin:10px 0;
+ background:rgba(255,255,255,.13);
+ border:1px solid rgba(255,255,255,.3);
+ border-radius:12px;
+}
+
+.daftar-referral small{
+ font-size:10px;
+}
+
+.daftar-referral strong{
+ font-size:30px;
+ letter-spacing:4px;
+}
+
+.daftar-keunggulan{
+ display:flex;
+ flex-wrap:wrap;
+ gap:18px;
+ margin-top:15px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.form-daftar-heading h3{
+ color:#083b78;
+ margin-bottom:5px;
+}
+
+.form-daftar-box{
+ width:100%;
+ overflow:hidden;
+ background:white;
+ border:1px solid #dce8f5;
+ border-radius:15px;
+ box-shadow:0 5px 18px rgba(8,43,89,.07);
+}
+
+.form-daftar-box iframe{
+ display:block;
+ width:100%;
+ min-height:750px;
+ border:0;
+}
+
+.bantuan-daftar{
+ text-align:center;
+ padding:22px 10px;
+}
+
+.bantuan-daftar p{
+ color:#61748c;
+ font-weight:bold;
+}
+
+.bantuan-daftar a{
+ display:inline-block;
+ padding:13px 20px;
+ background:#087d43;
+ color:white;
+ text-decoration:none;
+ border-radius:10px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+@media(max-width:600px){
+ .daftar-banner{
+  padding:23px 18px;
+ }
+ .daftar-banner h2{
+  font-size:23px;
+ }
+ .daftar-keunggulan{
+  flex-direction:column;
+  gap:9px;
+ }
+ .form-daftar-box iframe{
+  min-height:850px;
+ }
+}
+
  
 </style>
 </head>
@@ -845,12 +962,48 @@ footer p{color:#c8d9ef;font-size:13px}
 </section>
 
 <div id="daftar" class="panel hidden">
- <h3>📝 Formulir Pendaftaran Agen</h3>
- <p class="info">Silakan isi formulir pendaftaran agen melalui layanan resmi Radar Pulsa.</p>
- <iframe
-  src="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739"
-  title="Formulir pendaftaran agen">
- </iframe>
+
+ <div class="daftar-banner">
+  <div class="daftar-label">🤝 GABUNG BERSAMA RADAR PULSA</div>
+  <h2>Mulai Bisnis Pulsa Anda Sekarang!</h2>
+  <p>
+   Daftar menjadi agen Radar Pulsa dan nikmati kemudahan
+   transaksi pulsa, paket data, dan berbagai layanan PPOB.
+  </p>
+
+  <div class="daftar-referral">
+   <small>KODE REFERRAL PENDAFTARAN</small>
+   <strong>CS123</strong>
+  </div>
+
+  <div class="daftar-keunggulan">
+   <span>✓ Harga bersaing</span>
+   <span>✓ Transaksi mudah</span>
+   <span>✓ Layanan PPOB</span>
+  </div>
+ </div>
+
+ <div class="form-daftar-heading">
+  <h3>📝 Formulir Pendaftaran Agen</h3>
+  <p class="info">
+   Isi formulir berikut melalui layanan resmi Radar Pulsa.
+  </p>
+ </div>
+
+ <div class="form-daftar-box">
+  <iframe
+   src="https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739"
+   title="Formulir pendaftaran agen">
+  </iframe>
+ </div>
+
+ <div class="bantuan-daftar">
+  <p>Butuh bantuan pendaftaran?</p>
+  <a href="https://wa.me/628977089749" target="_blank" rel="noopener">
+   💬 HUBUNGI ADMIN WHATSAPP
+  </a>
+ </div>
+
 </div>
 
 <div id="harga" class="panel hidden">

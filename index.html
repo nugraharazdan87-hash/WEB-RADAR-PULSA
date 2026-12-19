@@ -1584,7 +1584,7 @@ catatKunjungan();
 muatStatistik();
 setInterval(muatStatistik, 30000);
 
- async function bagikan(){
+ function bagikan(){
  const linkDaftar = "https://radarpulsa.webreport.info/formagen.php?id=674c59def3ff08e2560d4ef7c6de26986c4d495b716b77aa2e2e9bcf5e774b428dabed7062a6a2c54be316ab4d4a7e082ca1-739";
 
  const pesan =
@@ -1594,33 +1594,15 @@ Nikmati kemudahan transaksi pulsa, paket data dan PPOB dengan harga bersaing.
 
 Kode Referral: CS123
 
-Daftar sekarang melalui link resmi:
+Daftar sekarang:
 ${linkDaftar}
 
 Yuk bergabung bersama Radar Pulsa!`;
 
- if(navigator.share){
-  try{
-   await navigator.share({
-    title:"Daftar Agen Radar Pulsa CS123",
-    text:pesan
-   });
-  }catch(error){
-   if(error.name!=="AbortError"){
-    alert("Gagal membagikan. Silakan coba kembali.");
-   }
-  }
- }else{
-  try{
-   await navigator.clipboard.writeText(pesan);
-   alert("Pesan referral berhasil disalin. Silakan bagikan melalui WhatsApp.");
-  }catch(error){
-   window.open(
-    "https://wa.me/?text="+encodeURIComponent(pesan),
-    "_blank"
-   );
-  }
- }
+ const urlWhatsApp =
+ "https://api.whatsapp.com/send?text="+encodeURIComponent(pesan);
+
+ window.open(urlWhatsApp,"_blank");
 }
  
 </script>

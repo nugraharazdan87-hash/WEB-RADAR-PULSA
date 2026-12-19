@@ -650,20 +650,45 @@ async function muatHarga(){
 function filterHarga(){
  const operator=document.getElementById("filterOperator").value;
  const cari=document.getElementById("cariHarga").value.toLowerCase();
+ const tabel=document.getElementById("tabelHarga");
+ const info=document.getElementById("infoHarga");
+
+ function aman(teks){
+  return String(teks??"").replace(/[&<>"']/g,c=>({
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[c]));
+ }
+
  const hasil=semuaHarga.filter(p=>{
   const cocokOperator=operator==="Semua"||p.operator===operator;
   const cocokCari=(String(p.kode||"")+" "+String(p.nama||"")).toLowerCase().includes(cari);
   return cocokOperator&&cocokCari;
  });
- const tabel=document.getElementById("tabelHarga");
- document.getElementById("infoHarga").textContent="Menampilkan "+hasil.length+" dari "+semuaHarga.length+" produk.";
- if(!hasil.length){tabel.innerHTML='<tr><td colspan="4">Produk tidak ditemukan.</td></tr>';return;}
+
+ info.textContent="Menampilkan "+hasil.length+" dari "+semuaHarga.length+" produk.";
+
+ if(!hasil.length){
+  tabel.innerHTML='<tr><td colspan="4">Produk tidak ditemukan.</td></tr>';
+  return;
+ }
+
  tabel.innerHTML=hasil.map(p=>{
   const status=String(p.status||"");
   let kelas="status-lain";
+
   if(status.toLowerCase()==="open")kelas="status-open";
   else if(status.toLowerCase()==="kosong")kelas="status-kosong";
-  return `<tr><td>${aman(p.kode)}</td><td>${aman(p.nama)}</td><td>Rp ${aman(p.harga)}</td><td class="${kelas}">${aman(status)}</td></tr>`;
+
+  return `<tr>
+   <td>${aman(p.kode)}</td>
+   <td>${aman(p.nama)}</td>
+   <td>Rp ${aman(p.harga)}</td>
+   <td class="${kelas}">${aman(status)}</td>
+  </tr>`;
  }).join("");
 }
 

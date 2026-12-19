@@ -637,6 +637,15 @@ async function muatHarga(){
   tabel.innerHTML='<tr><td colspan="4">Harga belum dapat dimuat. Coba perbarui kembali.</td></tr>';
  }finally{hargaSedangDimuat=false;}
 }
+ function aman(teks){
+ return String(teks??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
 
 function filterHarga(){
  const operator=document.getElementById("filterOperator").value;

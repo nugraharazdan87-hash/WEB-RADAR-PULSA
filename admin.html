@@ -216,7 +216,37 @@ Tampilkan video di website
 <h3>Daftar Video</h3>
 <div id="daftarVideo">Memuat video...</div>
 </div>
+<!-- KELOLA TESTIMONI AGEN -->
+<div class="section">
+ <h3>⭐ Kelola Testimoni Agen</h3>
+ <p class="status">Tambah dan kelola ulasan agen Radar Pulsa.</p>
 
+ <input id="testimoniNama" type="text"
+  placeholder="Nama agen">
+
+ <input id="testimoniKota" type="text"
+  placeholder="Kota asal agen">
+
+ <select id="testimoniBintang">
+  <option value="5">⭐⭐⭐⭐⭐ (5 Bintang)</option>
+  <option value="4">⭐⭐⭐⭐ (4 Bintang)</option>
+  <option value="3">⭐⭐⭐ (3 Bintang)</option>
+ </select>
+
+ <textarea id="testimoniIsi"
+  placeholder="Tulis pengalaman atau ulasan agen..."></textarea>
+
+ <button id="simpanTestimoniBtn">SIMPAN TESTIMONI</button>
+ <button id="batalTestimoniBtn" class="gray hidden">
+  BATAL EDIT TESTIMONI
+ </button>
+
+ <hr>
+
+ <h3>Daftar Testimoni</h3>
+ <div id="daftarTestimoni">Memuat testimoni...</div>
+</div>
+ 
 </section>
 </div>
 
@@ -249,6 +279,7 @@ const db=firebase.firestore();
 const products=db.collection("produk_hot");
 const iklanRef=db.collection("iklan");
 const videoRef=db.collection("video_radar");
+const testimoniRef=db.collection("testimoni");
 
 const statistikRef=db.collection("statistik").doc("website");
 const statistikIklanRef=db.collection("statistik_iklan");
@@ -263,12 +294,14 @@ const $=id=>document.getElementById(id);
 let editingId=null;
 let editIklanId=null;
 let editVideoId=null;
+let editTestimoniId=null;
 
 let unsubscribeProduk=null;
 let unsubscribeIklan=null;
 let unsubscribeStatistik=null;
 let unsubscribeStatistikIklan=null;
 let unsubscribeVideo=null;
+let unsubscribeTestimoni=null;
 
 // ==================================
 // LOGIN ADMIN
@@ -320,6 +353,7 @@ auth.onAuthStateChanged(async user=>{
   loadAds();
   loadStatistics();
   loadVideos();
+  loadTestimoni();
 
  }else{
   if(user) await auth.signOut();
@@ -341,8 +375,9 @@ function stopListeners(){
   unsubscribeIklan,
   unsubscribeStatistik,
   unsubscribeStatistikIklan,
-  unsubscribeVideo
- ].forEach(fn=>{
+  unsubscribeVideo,
+  unsubscribeTestimoni
+].forEach(fn=>{
   if(fn) fn();
  });
 
@@ -351,6 +386,7 @@ function stopListeners(){
  unsubscribeStatistik=null;
  unsubscribeStatistikIklan=null;
  unsubscribeVideo=null;
+ unsubscribeTestimoni=null;
 }
 
 // ==================================
@@ -1006,6 +1042,217 @@ async function hapusVideo(id){
 
  }catch(error){
   alert("Gagal menghapus video: "+error.message);
+ }
+}
+
+// ==================================
+// MANAJEMEN TESTIMONI AGEN
+// ==================================
+
+function resetTestimoniForm(){
+
+ editTestimoniId=null;
+
+ $("testimoniNama").value="";
+ $("testimoniKota").value="";
+ $("testimoniBintang").value="5";
+ $("testimoniIsi").value="";
+
+ $("simpanTestimoniBtn").textContent="SIMPAN TESTIMONI";
+ $("batalTestimoniBtn").classList.add("hidden");
+}
+
+$("batalTestimoniBtn").onclick=resetTestimoniForm;
+
+$("simpanTestimoniBtn").onclick=async()=>{
+
+ const nama=$("testimoniNama").value.trim();
+ const kota=$("testimoniKota").value.trim();
+ const bintang=Number($("testimoniBintang").value);
+ const isi=$("testimoniIsi").value.trim();
+
+ if(!nama||!kota||!isi){
+  alert("Lengkapi nama, kota, dan isi testimoni.");
+  return;
+ }
+
+ if(![3,4,5].includes(bintang)){
+  alert("Pilih jumlah bintang yang valid.");
+  return;
+ }
+
+ const data={
+  nama,
+  kota,
+  bintang,
+  isi,
+  diperbarui:firebase.firestore.FieldValue.serverTimestamp()
+ };
+
+ $("simpanTestimoniBtn").disabled=true;
+
+ try{
+
+  if(editTestimoniId){
+
+   await testimoniRef.doc(editTestimoniId).update(data);
+
+   alert("Testimoni berhasil diperbarui.");
+
+  }else{
+
+   data.aktif=true;
+   data.dibuat=firebase.firestore.FieldValue.serverTimestamp();
+
+   await testimoniRef.add(data);
+
+   alert("Testimoni berhasil ditambahkan.");
+  }
+
+  resetTestimoniForm();
+
+ }catch(error){
+
+  alert("Gagal menyimpan testimoni: "+error.message);
+
+ }finally{
+
+  $("simpanTestimoniBtn").disabled=false;
+ }
+};
+
+function loadTestimoni(){
+
+ $("daftarTestimoni").textContent="Memuat testimoni...";
+
+ if(unsubscribeTestimoni){
+  unsubscribeTestimoni();
+  unsubscribeTestimoni=null;
+ }
+
+ unsubscribeTestimoni=testimoniRef.onSnapshot(snapshot=>{
+
+  const area=$("daftarTestimoni");
+  area.replaceChildren();
+
+  if(snapshot.empty){
+   area.textContent="Belum ada testimoni.";
+   return;
+  }
+
+  const daftar=snapshot.docs.map(doc=>({
+   id:doc.id,
+   ...doc.data()
+  }));
+
+  daftar.forEach(testimoni=>{
+
+   const card=document.createElement("div");
+   card.className="card";
+
+   const nama=document.createElement("strong");
+   nama.textContent=testimoni.nama||"Tanpa nama";
+
+   const kota=document.createElement("p");
+   kota.className="status";
+   kota.textContent="Kota: "+(testimoni.kota||"-");
+
+   const bintang=document.createElement("p");
+   bintang.textContent="⭐".repeat(
+    Math.max(0,Math.min(5,Number(testimoni.bintang)||0))
+   );
+
+   const isi=document.createElement("p");
+   isi.textContent=testimoni.isi||"";
+
+   const status=document.createElement("span");
+   status.className="tag";
+   status.textContent=testimoni.aktif?"Aktif":"Nonaktif";
+
+   const actions=document.createElement("div");
+   actions.className="actions";
+
+   const edit=document.createElement("button");
+   edit.className="small";
+   edit.textContent="Edit";
+   edit.onclick=()=>editTestimoni(testimoni);
+
+   const toggle=document.createElement("button");
+   toggle.className="small gray";
+   toggle.textContent=testimoni.aktif?"Nonaktifkan":"Aktifkan";
+   toggle.onclick=()=>toggleTestimoni(
+    testimoni.id,testimoni.aktif
+   );
+
+   const hapus=document.createElement("button");
+   hapus.className="small danger";
+   hapus.textContent="Hapus";
+   hapus.onclick=()=>hapusTestimoni(testimoni.id);
+
+   actions.append(edit,toggle,hapus);
+
+   card.append(
+    nama,kota,bintang,isi,status,actions
+   );
+
+   area.append(card);
+  });
+
+ },error=>{
+
+  $("daftarTestimoni").textContent=
+   "Gagal memuat testimoni: "+error.message;
+
+ });
+}
+
+function editTestimoni(testimoni){
+
+ editTestimoniId=testimoni.id;
+
+ $("testimoniNama").value=testimoni.nama||"";
+ $("testimoniKota").value=testimoni.kota||"";
+ $("testimoniBintang").value=String(testimoni.bintang||5);
+ $("testimoniIsi").value=testimoni.isi||"";
+
+ $("simpanTestimoniBtn").textContent="SIMPAN PERUBAHAN";
+ $("batalTestimoniBtn").classList.remove("hidden");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function toggleTestimoni(id,current){
+
+ try{
+
+  await testimoniRef.doc(id).update({
+   aktif:!current,
+   diperbarui:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+ }catch(error){
+
+  alert("Gagal mengubah status testimoni: "+error.message);
+ }
+}
+
+async function hapusTestimoni(id){
+
+ if(!confirm("Yakin ingin menghapus testimoni ini?"))return;
+
+ try{
+
+  await testimoniRef.doc(id).delete();
+
+  if(editTestimoniId===id){
+   resetTestimoniForm();
+  }
+
+  alert("Testimoni berhasil dihapus.");
+
+ }catch(error){
+
+  alert("Gagal menghapus testimoni: "+error.message);
  }
 }
 

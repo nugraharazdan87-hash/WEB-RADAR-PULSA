@@ -1355,6 +1355,8 @@ footer.footer-radar{
    <button class="active" onclick="tampil('home')">⌂ Beranda</button>
    <button onclick="tampil('harga')">▤ Daftar Harga</button>
    <button onclick="tampil('daftar')">♙ Daftar Agen</button>
+   <button onclick="tampil('videoRadar')">🎬 Video Radar</button>
+   <button onclick="tampil('testimoniRadar')">⭐ Testimoni Agen</button>
    <button onclick="tampil('kontak')">☎ Kontak Kami</button>
    <button onclick="bagikan()">↗ Bagikan Referral</button>
    <button class="register" onclick="tampil('daftar')">Daftar Sekarang →</button>
@@ -1364,7 +1366,8 @@ footer.footer-radar{
 
 <main class="container">
 
-<section class="hero">
+<section class="stats-grid">
+<section class="hero-radar">
  <div class="hero-content">
   <span class="hero-label">● LAYANAN AGEN RADAR PULSA</span>
   <h1>Solusi Pulsa & PPOB<br>Lebih Mudah dan Praktis</h1>
@@ -1659,11 +1662,7 @@ let daftarIklan=[];
 let indeksIklan=0;
 let timerIklan=null;
 
-async function muatStatistik(){
- const pengunjung = document.getElementById("totalPengunjung");
- const klik = document.getElementById("totalKlikIklan");
-
- function toggleMenu(){
+function toggleMenu(){
  const nav = document.getElementById("navlinks");
 
  if(nav){
@@ -1671,11 +1670,10 @@ async function muatStatistik(){
  }
 }
 
-// LETAKKAN FUNGSI muatStatistik() DI SINI
+async function muatStatistik(){
+ const pengunjung = document.getElementById("totalPengunjung");
+ const klik = document.getElementById("totalKlikIklan");
 
-function tampil(id){
- // kode navigasi kamu
-}
  try{
   const response = await fetch(
    WORKER_URL + "/statistik",
@@ -1721,12 +1719,14 @@ function tampil(id){
 const videoPanel = document.getElementById("videoRadar");
 const areaVideo = document.getElementById("daftarVideoPublik");
 
-if(videoPanel){
-  if(id === "home" && areaVideo && areaVideo.children.length > 0){
-    videoPanel.classList.remove("hidden");
-  }else{
-    videoPanel.classList.add("hidden");
-  }
+if(
+ (id === "home" || id === "videoRadar") &&
+ areaVideo &&
+ areaVideo.children.length > 0
+){
+ videoPanel.classList.remove("hidden");
+}else{
+ videoPanel.classList.add("hidden");
 }
 
  // Tutup menu navigasi HP

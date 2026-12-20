@@ -1333,7 +1333,234 @@ footer.footer-radar{
   padding:15px;
  }
 }
- 
+
+.dashboard-heading{
+ margin:0 0 22px;
+}
+
+.dashboard-heading h2{
+ margin:0 0 7px;
+ color:#17375e;
+ font-size:25px;
+ font-weight:700;
+}
+
+.dashboard-heading p{
+ margin:0;
+ color:#718096;
+ font-size:14px;
+}
+
+.stats-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;
+ max-width:none;
+ padding:0;
+ margin:20px 0;
+}
+
+.stat-card{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding:22px;
+ min-height:105px;
+ background:#fff;
+ border:1px solid #e1e8f0;
+ border-radius:16px;
+ box-shadow:0 4px 14px rgba(16,43,89,.06);
+ transition:transform .2s,box-shadow .2s;
+}
+
+.stat-card:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 20px rgba(16,43,89,.10);
+}
+
+.stat-icon{
+ width:48px;
+ height:48px;
+ flex-shrink:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#eaf3ff;
+ border-radius:13px;
+ font-size:23px;
+}
+
+.stat-card strong{
+ display:block;
+ color:#0756a5;
+ font-size:23px;
+ font-weight:800;
+}
+
+.stat-card small{
+ display:block;
+ margin-top:5px;
+ color:#718096;
+ font-size:13px;
+}
+
+@media(max-width:850px){
+ .stats-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+
+@media(max-width:480px){
+ .stats-grid{
+  grid-template-columns:1fr;
+ }
+}
+
+/* BANNER UTAMA RADAR PULSA */
+.hero-radar{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(120deg,#0756a5 0%,#0b3974 55%,#082b59 100%);
+ color:#fff;
+ padding:35px;
+ border-radius:20px;
+ box-shadow:0 10px 28px rgba(7,86,165,.16);
+}
+
+.hero-radar h1{
+ color:#fff;
+ font-size:clamp(25px,3vw,36px);
+ line-height:1.25;
+ margin:15px 0;
+}
+
+.hero-radar p{
+ color:#e1edff;
+ line-height:1.7;
+ max-width:620px;
+}
+
+.hero-radar .hero-label{
+ display:inline-block;
+ color:#d7e9ff;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+
+.hero-radar .hero-code{
+ background:rgba(255,255,255,.13);
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:16px;
+ padding:22px;
+ color:#fff;
+}
+
+.hero-radar .hero-code strong{
+ color:#fff;
+ font-size:34px;
+}
+
+@media(max-width:600px){
+ .hero-radar{
+  padding:23px 18px;
+ }
+ .hero-radar h1{
+  font-size:25px;
+ }
+}
+
+/* TOMBOL BANNER RADAR PULSA */
+.hero-radar .hero-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:22px;
+}
+
+.hero-radar .btn-primary{
+ background:#fff;
+ color:#0756a5;
+ border:0;
+ border-radius:10px;
+ padding:13px 20px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.hero-radar .btn-light{
+ background:rgba(255,255,255,.15);
+ color:#fff;
+ border:1px solid rgba(255,255,255,.4);
+ border-radius:10px;
+ padding:13px 20px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.hero-radar .btn-primary:hover,
+.hero-radar .btn-light:hover{
+ transform:translateY(-2px);
+ opacity:.9;
+}
+
+@media(max-width:480px){
+ .hero-radar .hero-actions{
+  flex-direction:column;
+ }
+ .hero-radar .hero-actions button{
+  width:100%;
+ }
+}
+
+/* KOTAK REFERRAL CS123 */
+.hero-radar .hero-code{
+ min-width:210px;
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+}
+
+.hero-radar .hero-code small{
+ color:#dceaff;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+
+.hero-radar .hero-code strong{
+ display:block;
+ font-size:38px;
+ letter-spacing:3px;
+}
+
+.hero-radar .hero-code button{
+ background:#fff;
+ color:#0756a5;
+ border:0;
+ border-radius:9px;
+ padding:11px 16px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.hero-radar .hero-code button:hover{
+ transform:translateY(-2px);
+ opacity:.9;
+}
+
+@media(max-width:700px){
+ .hero-radar .hero-code{
+  width:100%;
+  min-width:0;
+  margin-top:20px;
+ }
+}
+
+
 </style>
 </head>
 
@@ -1366,7 +1593,11 @@ footer.footer-radar{
 
 <main class="container">
 
-<section class="stats-grid">
+<div class="dashboard-heading">
+ <h2>Dashboard Radar Pulsa</h2>
+ <p>Selamat datang di layanan Radar Pulsa CS123.</p>
+</div>
+
 <section class="hero-radar">
  <div class="hero-content">
   <span class="hero-label">● LAYANAN AGEN RADAR PULSA</span>

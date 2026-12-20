@@ -1560,6 +1560,265 @@ footer.footer-radar{
  }
 }
 
+/* ANIMASI KARTU STATISTIK */
+.stat-card{
+ position:relative;
+ overflow:hidden;
+ transition:all .25s ease;
+}
+
+.stat-card::before{
+ content:"";
+ position:absolute;
+ left:0;
+ top:0;
+ width:4px;
+ height:100%;
+ background:linear-gradient(180deg,#0878df,#0756a5);
+}
+
+.stat-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 10px 25px rgba(7,86,165,.12);
+}
+
+.stat-icon{
+ transition:transform .25s ease;
+}
+
+.stat-card:hover .stat-icon{
+ transform:scale(1.1);
+}
+
+/* PANEL KONTEN RADAR PULSA */
+.panel{
+ background:#fff;
+ border:1px solid #e1e8f0;
+ border-radius:16px;
+ padding:24px;
+ margin-bottom:22px;
+ box-shadow:0 5px 18px rgba(16,43,89,.05);
+}
+
+.panel h3{
+ color:#0756a5;
+ font-size:20px;
+ font-weight:700;
+ margin-top:0;
+ margin-bottom:15px;
+}
+
+.panel .info{
+ color:#718096;
+ line-height:1.7;
+}
+
+.panel button{
+ border-radius:9px;
+ cursor:pointer;
+}
+
+@media(max-width:600px){
+ .panel{
+  padding:16px;
+  border-radius:13px;
+ }
+ .panel h3{
+  font-size:18px;
+ }
+}
+
+/* SIDEBAR MENU MODERN */
+.navlinks button{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ min-height:46px;
+ transition:all .2s ease;
+}
+
+.navlinks button:hover{
+ transform:translateX(4px);
+ background:rgba(255,255,255,.16);
+}
+
+.navlinks button.active{
+ background:rgba(255,255,255,.23);
+ color:#fff;
+ font-weight:700;
+ box-shadow:inset 3px 0 0 #fff;
+}
+
+.navlinks button.register{
+ background:#fff;
+ color:#0756a5;
+ font-weight:700;
+ box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+
+.navlinks button.register:hover{
+ background:#eaf3ff;
+ transform:translateY(-2px);
+}
+
+/* FOOTER RADAR PULSA */
+footer.footer-radar{
+ background:linear-gradient(120deg,#082b59,#0756a5);
+ color:#fff;
+ padding:28px 22px;
+ border-radius:16px;
+ margin-top:30px;
+ box-shadow:0 5px 18px rgba(7,86,165,.12);
+}
+
+footer.footer-radar p{
+ color:#dceaff;
+ line-height:1.7;
+ margin:6px 0;
+}
+
+footer.footer-radar a{
+ color:#fff;
+ text-decoration:none;
+ font-weight:600;
+}
+
+footer.footer-radar a:hover{
+ text-decoration:underline;
+}
+
+@media(max-width:850px){
+ footer.footer-radar{
+  margin-left:0;
+  border-radius:12px;
+ }
+}
+
+/* OPTIMASI MOBILE RADAR PULSA */
+@media(max-width:600px){
+
+ body{
+  overflow-x:hidden;
+ }
+
+ main.container{
+  width:100%;
+  padding:14px;
+  margin-left:0;
+ }
+
+ .nav{
+  width:100%;
+ }
+
+ .brand h2{
+  font-size:16px;
+ }
+
+ .hero-radar{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+ }
+
+ .hero-content{
+  width:100%;
+ }
+
+ .hero-radar .hero-code{
+  width:100%;
+ }
+
+ .stats-grid{
+  grid-template-columns:1fr;
+  gap:12px;
+ }
+
+ .stat-card{
+  width:100%;
+ }
+
+ footer.footer-radar{
+  width:100%;
+  margin-left:0;
+ }
+}
+
+/* EFEK INTERAKSI DASHBOARD */
+.stat-card,
+.panel,
+.hero-radar{
+ animation:radarFadeIn .5s ease both;
+}
+
+@keyframes radarFadeIn{
+ from{
+  opacity:0;
+  transform:translateY(10px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+button{
+ transition:all .2s ease;
+}
+
+button:active{
+ transform:scale(.97);
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
+/* TRANSISI MENU SIDEBAR */
+.navlinks{
+ transition:all .25s ease;
+}
+
+.navlinks button{
+ position:relative;
+ overflow:hidden;
+}
+
+.navlinks button::after{
+ content:"";
+ position:absolute;
+ left:0;
+ bottom:0;
+ width:0;
+ height:2px;
+ background:#fff;
+ transition:width .25s ease;
+}
+
+.navlinks button:hover::after{
+ width:100%;
+}
+
+.navlinks button.active::after{
+ width:100%;
+}
+
+@media(max-width:850px){
+ .navlinks.show{
+  animation:menuRadar .25s ease;
+ }
+
+ @keyframes menuRadar{
+  from{
+   opacity:0;
+   transform:translateY(-8px);
+  }
+  to{
+   opacity:1;
+   transform:translateY(0);
+  }
+ }
+}
 
 </style>
 </head>

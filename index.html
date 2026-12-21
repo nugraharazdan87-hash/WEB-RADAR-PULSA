@@ -2069,22 +2069,10 @@ html{
 </div>
 </section>
 
-<!-- PROMO RADAR PULSA -->
-<section class="promo-radar">
- <div class="promo-content">
-  <span class="promo-label">✨ INFORMASI AGEN</span>
-  <h3>Gabung Menjadi Agen Radar Pulsa</h3>
-  <p>
-   Gunakan kode referral CS123 saat melakukan pendaftaran.
-   Nikmati kemudahan mendapatkan informasi produk dan harga
-   melalui layanan Radar Pulsa.
-  </p>
-  <button onclick="tampil('daftar')">
-   Daftar Sekarang →
-  </button>
- </div>
- <div class="promo-icon">🚀</div>
-</section>
+<!-- PROMO OTOMATIS DARI ADMIN -->
+<div id="daftarPromoPublik">
+ Memuat promo...
+</div>
  
  <div class="stat-card">
   <div class="stat-icon">👥</div>
@@ -2353,6 +2341,7 @@ const produkRef=db.collection("produk_hot");
 const iklanRef=db.collection("iklan");
 const videoRef=db.collection("video_radar");
 const testimoniRef=db.collection("testimoni");
+const promoRef=db.collection("promo_radar");
 const WORKER_URL="https://radar-pulsa-harga.indexrprojeck.workers.dev";
 
 let semuaProduk=[];
@@ -2866,6 +2855,7 @@ muatProduk();
 muatIklanRadar();
 muatVideoRadar();
 muatTestimoniPublik();
+muatPromoPublik();
 catatKunjungan();
 muatStatistik();
 setInterval(muatStatistik, 30000);
@@ -3053,6 +3043,83 @@ function muatTestimoniPublik(){
   console.error("Testimoni:",error);
   area.textContent="Testimoni belum dapat dimuat.";
 
+ });
+}
+
+// MEMUAT PROMO AKTIF DARI FIREBASE
+function muatPromoPublik(){
+ const tempat = document.getElementById("daftarPromoPublik");
+
+ if(!tempat) return;
+
+ promoRef
+ .where("aktif","==",true)
+ .onSnapshot(snapshot => {
+
+  tempat.innerHTML = "";
+
+  if(snapshot.empty){
+   tempat.style.display = "none";
+   return;
+  }
+
+  tempat.style.display = "block";
+
+  snapshot.forEach(doc => {
+   const promo = doc.data();
+
+   const kartu = document.createElement("section");
+   kartu.className = "promo-radar";
+
+   const konten = document.createElement("div");
+   konten.className = "promo-content";
+
+   const label = document.createElement("span");
+   label.className = "promo-label";
+   label.textContent = "✨ PROMO RADAR PULSA";
+
+   const judul = document.createElement("h3");
+   judul.textContent = promo.judul || "Informasi Promo";
+
+   const isi = document.createElement("p");
+   isi.textContent = promo.isi || "";
+
+   konten.appendChild(label);
+   konten.appendChild(judul);
+   konten.appendChild(isi);
+
+   if(promo.link){
+    try{
+     const url = new URL(promo.link);
+
+     if(url.protocol === "https:" || url.protocol === "http:"){
+      const tombol = document.createElement("button");
+      tombol.textContent = "Lihat Selengkapnya →";
+
+      tombol.addEventListener("click", () => {
+       window.open(url.href,"_blank","noopener,noreferrer");
+      });
+
+      konten.appendChild(tombol);
+     }
+    }catch(error){
+     console.warn("Link promo tidak valid:",error);
+    }
+   }
+
+   const ikon = document.createElement("div");
+   ikon.className = "promo-icon";
+   ikon.textContent = "🎉";
+
+   kartu.appendChild(konten);
+   kartu.appendChild(ikon);
+
+   tempat.appendChild(kartu);
+  });
+
+ }, error => {
+  console.error("Gagal memuat promo:",error);
+  tempat.textContent = "Promo belum dapat dimuat.";
  });
 }
  

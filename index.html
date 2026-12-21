@@ -1990,6 +1990,32 @@ html{
   padding:12px 16px;
  }
 }
+
+/* JUDUL SELAMAT DATANG */
+.welcome-title{
+ font-size:22px;
+ font-weight:bold;
+ line-height:1.5;
+ margin-bottom:18px;
+ color:white;
+}
+
+.welcome-title span{
+ display:block;
+ font-size:36px;
+ color:#8fd1ff;
+ letter-spacing:1px;
+}
+
+@media(max-width:600px){
+ .welcome-title{
+  font-size:18px;
+ }
+
+ .welcome-title span{
+  font-size:30px;
+ }
+}
  
 </style>
 </head>
@@ -2030,14 +2056,39 @@ html{
 
 <section class="hero-radar">
  <div class="hero-content">
-  <span class="hero-label">● LAYANAN AGEN RADAR PULSA</span>
-  <h1>Solusi Pulsa & PPOB<br>Lebih Mudah dan Praktis</h1>
-  <p>Bergabung menjadi agen Radar Pulsa. Nikmati kemudahan melihat daftar harga dan melakukan pendaftaran melalui sistem resmi.</p>
-  <div class="hero-actions">
-   <button class="btn-primary" onclick="tampil('daftar')">Daftar Jadi Agen →</button>
-   <button class="btn-light" onclick="tampil('harga')">Lihat Daftar Harga</button>
+
+  <div class="welcome-title">
+   SELAMAT DATANG DI
+   <span>RADAR PULSA</span>
   </div>
+
+  <span class="hero-label">
+   ● LAYANAN AGEN RADAR PULSA
+  </span>
+
+  <h1>
+   Solusi Pulsa & PPOB<br>
+   Lebih Mudah dan Praktis
+  </h1>
+
+  <p>
+   Bergabung menjadi agen Radar Pulsa.
+   Nikmati kemudahan melihat daftar harga
+   dan melakukan pendaftaran melalui sistem resmi.
+  </p>
+
+  <div class="hero-actions">
+   <button class="btn-primary" onclick="tampil('daftar')">
+    Daftar Jadi Agen →
+   </button>
+
+   <button class="btn-light" onclick="tampil('harga')">
+    Lihat Daftar Harga
+   </button>
+  </div>
+
  </div>
+
  <div class="hero-code">
   <small>KODE REFERRAL AGEN</small>
   <strong>CS123</strong>

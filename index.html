@@ -1820,6 +1820,198 @@ html{
  }
 }
 
+/* LAYANAN RADAR PULSA */
+.layanan-radar{
+ margin:25px 0;
+ padding:24px;
+ background:#fff;
+ border:1px solid #e1e8f0;
+ border-radius:18px;
+ box-shadow:0 5px 18px rgba(16,43,89,.05);
+}
+
+.layanan-heading h3{
+ margin:0 0 8px;
+ color:#0756a5;
+ font-size:21px;
+}
+
+.layanan-heading p{
+ margin:0 0 20px;
+ color:#718096;
+ line-height:1.6;
+}
+
+.layanan-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:16px;
+}
+
+.layanan-card{
+ padding:20px;
+ background:linear-gradient(145deg,#fff,#f0f6ff);
+ border:1px solid #dce8f5;
+ border-radius:14px;
+ transition:all .25s ease;
+}
+
+.layanan-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 9px 20px rgba(7,86,165,.10);
+}
+
+.layanan-icon{
+ width:48px;
+ height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#e2efff;
+ border-radius:13px;
+ font-size:24px;
+ margin-bottom:14px;
+}
+
+.layanan-card h4{
+ margin:0 0 9px;
+ color:#0756a5;
+ font-size:16px;
+}
+
+.layanan-card p{
+ margin:0;
+ color:#64748b;
+ font-size:13px;
+ line-height:1.6;
+}
+
+@media(max-width:850px){
+ .layanan-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+
+@media(max-width:480px){
+ .layanan-radar{
+  padding:16px;
+ }
+ .layanan-grid{
+  grid-template-columns:1fr;
+ }
+}
+
+/* PROMO RADAR PULSA */
+.promo-radar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+ margin:25px 0;
+ padding:30px;
+ background:linear-gradient(120deg,#0756a5,#082b59);
+ color:#fff;
+ border-radius:18px;
+ box-shadow:0 8px 22px rgba(7,86,165,.15);
+}
+
+.promo-content{
+ flex:1;
+}
+
+.promo-label{
+ display:inline-block;
+ color:#dceaff;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+
+.promo-radar h3{
+ color:#fff;
+ font-size:24px;
+ margin:12px 0;
+}
+
+.promo-radar p{
+ color:#e1edff;
+ line-height:1.7;
+ max-width:650px;
+}
+
+.promo-radar button{
+ background:#fff;
+ color:#0756a5;
+ border:0;
+ border-radius:10px;
+ padding:13px 22px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.promo-radar button:hover{
+ transform:translateY(-2px);
+}
+
+.promo-icon{
+ font-size:65px;
+}
+
+@media(max-width:600px){
+ .promo-radar{
+  padding:22px;
+  flex-direction:column;
+  align-items:flex-start;
+ }
+ .promo-icon{
+  display:none;
+ }
+ .promo-radar h3{
+  font-size:21px;
+ }
+ .promo-radar button{
+  width:100%;
+ }
+}
+
+/* WHATSAPP FLOATING RADAR PULSA */
+.wa-floating{
+ position:fixed;
+ right:22px;
+ bottom:22px;
+ z-index:9999;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:13px 19px;
+ background:#16a34a;
+ color:#fff;
+ text-decoration:none;
+ border-radius:50px;
+ box-shadow:0 5px 18px rgba(0,0,0,.2);
+ font-size:14px;
+ font-weight:700;
+ transition:all .25s ease;
+}
+
+.wa-floating span{
+ font-size:21px;
+}
+
+.wa-floating:hover{
+ background:#12843d;
+ transform:translateY(-4px);
+ box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+
+@media(max-width:480px){
+ .wa-floating{
+  right:14px;
+  bottom:14px;
+  padding:12px 16px;
+ }
+}
+ 
 </style>
 </head>
 
@@ -1874,8 +2066,26 @@ html{
  </div>
 </section>
 
-<section class="stats-grid">
+</div>
+</section>
 
+<!-- PROMO RADAR PULSA -->
+<section class="promo-radar">
+ <div class="promo-content">
+  <span class="promo-label">✨ INFORMASI AGEN</span>
+  <h3>Gabung Menjadi Agen Radar Pulsa</h3>
+  <p>
+   Gunakan kode referral CS123 saat melakukan pendaftaran.
+   Nikmati kemudahan mendapatkan informasi produk dan harga
+   melalui layanan Radar Pulsa.
+  </p>
+  <button onclick="tampil('daftar')">
+   Daftar Sekarang →
+  </button>
+ </div>
+ <div class="promo-icon">🚀</div>
+</section>
+ 
  <div class="stat-card">
   <div class="stat-icon">👥</div>
   <div>
@@ -2847,5 +3057,17 @@ function muatTestimoniPublik(){
 }
  
 </script>
+ 
+ <!-- TOMBOL WHATSAPP CUSTOMER SERVICE -->
+<a
+ href="https://wa.me/6289524546074"
+ class="wa-floating"
+ target="_blank"
+ rel="noopener noreferrer"
+ aria-label="Hubungi Customer Service Radar Pulsa">
+ <span>💬</span>
+ <strong>Hubungi CS</strong>
+</a>
+ 
 </body>
 </html>

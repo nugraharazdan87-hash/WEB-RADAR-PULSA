@@ -2615,6 +2615,45 @@ html{
   box-sizing:border-box;
  }
 }
+
+/* TOMBOL DOWNLOAD APK */
+.download-apk{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ padding:11px 17px;
+ background:#ffffff;
+ color:#0870c9;
+ border:2px solid #ffffff;
+ border-radius:10px;
+ font-size:13px;
+ font-weight:800;
+ text-decoration:none;
+ transition:all .3s ease;
+}
+
+.download-apk:hover{
+ background:#dceeff;
+ color:#083b78;
+ transform:translateY(-2px);
+}
+
+/* TOMBOL DOWNLOAD DI MENU HP */
+.download-apk{
+ display:flex;
+ width:100%;
+ box-sizing:border-box;
+ margin-top:8px;
+ text-align:center;
+}
+
+@media(min-width:761px){
+ .download-apk{
+  width:auto;
+  margin-left:8px;
+ }
+}
  
 </style>
 </head>
@@ -2642,6 +2681,13 @@ html{
    <button onclick="tampil('kontak')">☎ Kontak Kami</button>
    <button onclick="bagikan()">↗ Bagikan Referral</button>
    <button class="register" onclick="tampil('daftar')">Daftar Sekarang →</button>
+   <a
+ class="download-apk"
+ href="https://play.google.com/store/search?q=kenzie+komunika+-+pulsa&c=apps&hl=id"
+ target="_blank"
+ rel="noopener noreferrer">
+ ▶ DOWNLOAD APK
+</a>
   </nav>
  </div>
 </header>

@@ -2262,6 +2262,92 @@ html{
   font-size:19px;
  }
 }
+
+/* KEUNGGULAN RADAR PULSA */
+.keunggulan-radar{
+ margin:25px 0;
+ padding:25px;
+ background:#fff;
+ border:1px solid #e1e8f0;
+ border-radius:18px;
+ box-shadow:0 5px 18px rgba(16,43,89,.05);
+}
+
+.keunggulan-heading{
+ text-align:center;
+ margin-bottom:25px;
+}
+
+.keunggulan-heading h3{
+ margin:0 0 10px;
+ color:#0756a5;
+ font-size:22px;
+}
+
+.keunggulan-heading p{
+ margin:0;
+ color:#718096;
+ line-height:1.6;
+}
+
+.keunggulan-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:16px;
+}
+
+.keunggulan-card{
+ padding:22px 18px;
+ background:linear-gradient(145deg,#fff,#f0f6ff);
+ border:1px solid #dce8f5;
+ border-radius:14px;
+ transition:all .3s ease;
+}
+
+.keunggulan-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 10px 22px rgba(7,86,165,.12);
+}
+
+.keunggulan-icon{
+ width:48px;
+ height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#e2efff;
+ border-radius:13px;
+ font-size:24px;
+ margin-bottom:14px;
+}
+
+.keunggulan-card h4{
+ margin:0 0 9px;
+ color:#0756a5;
+ font-size:16px;
+}
+
+.keunggulan-card p{
+ margin:0;
+ color:#64748b;
+ font-size:13px;
+ line-height:1.6;
+}
+
+@media(max-width:850px){
+ .keunggulan-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+
+@media(max-width:480px){
+ .keunggulan-radar{
+  padding:16px;
+ }
+ .keunggulan-grid{
+  grid-template-columns:1fr;
+ }
+}
  
 </style>
 </head>
@@ -2343,6 +2429,45 @@ html{
 </section>
 
 </div>
+</section>
+
+ <!-- KEUNGGULAN RADAR PULSA -->
+<section class="keunggulan-radar">
+
+ <div class="keunggulan-heading">
+  <h3>⭐ Mengapa Memilih Radar Pulsa?</h3>
+  <p>
+   Partner transaksi digital untuk membantu mengembangkan usaha Anda.
+  </p>
+ </div>
+
+ <div class="keunggulan-grid">
+
+  <div class="keunggulan-card">
+   <div class="keunggulan-icon">💰</div>
+   <h4>Harga Bersaing</h4>
+   <p>Harga produk kompetitif untuk mendukung keuntungan agen.</p>
+  </div>
+
+  <div class="keunggulan-card">
+   <div class="keunggulan-icon">⚡</div>
+   <h4>Transaksi Praktis</h4>
+   <p>Memudahkan berbagai kebutuhan transaksi digital dalam satu aplikasi.</p>
+  </div>
+
+  <div class="keunggulan-card">
+   <div class="keunggulan-icon">🤝</div>
+   <h4>Layanan CS</h4>
+   <p>Hubungi customer service ketika membutuhkan bantuan.</p>
+  </div>
+
+  <div class="keunggulan-card">
+   <div class="keunggulan-icon">🏪</div>
+   <h4>Peluang Usaha</h4>
+   <p>Kembangkan usaha konter dengan berbagai pilihan produk digital.</p>
+  </div>
+
+ </div>
 </section>
 
  <!-- LAYANAN RADAR PULSA -->

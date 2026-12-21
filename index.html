@@ -2171,6 +2171,35 @@ html{
   width:100%;
  }
 }
+
+/* EFEK CAHAYA BANNER BERANDA */
+.hero-radar::before{
+ content:"";
+ position:absolute;
+ width:280px;
+ height:280px;
+ top:-120px;
+ right:15%;
+ border-radius:50%;
+ background:rgba(91,184,255,.18);
+ filter:blur(10px);
+ pointer-events:none;
+ z-index:0;
+}
+
+.hero-radar::after{
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ bottom:-130px;
+ right:-50px;
+ border-radius:50%;
+ background:rgba(255,255,255,.10);
+ filter:blur(8px);
+ pointer-events:none;
+ z-index:0;
+}
  
 </style>
 </head>
@@ -2252,6 +2281,70 @@ html{
 </section>
 
 </div>
+</section>
+
+ <!-- LAYANAN RADAR PULSA -->
+<section class="layanan-radar">
+
+ <div class="layanan-heading">
+  <h3>⚡ Layanan Radar Pulsa</h3>
+  <p>
+   Berbagai kebutuhan transaksi digital dalam satu aplikasi.
+   Praktis, mudah, dan nyaman untuk agen.
+  </p>
+ </div>
+
+ <div class="layanan-grid">
+
+  <div class="layanan-card">
+   <div class="layanan-icon">📱</div>
+   <h4>Pulsa Reguler</h4>
+   <p>Isi pulsa berbagai operator dengan proses transaksi praktis.</p>
+  </div>
+
+  <div class="layanan-card">
+   <div class="layanan-icon">🌐</div>
+   <h4>Paket Data</h4>
+   <p>Penuhi kebutuhan internet pelanggan dengan pilihan paket data.</p>
+  </div>
+
+  <div class="layanan-card">
+   <div class="layanan-icon">⚡</div>
+   <h4>Token PLN</h4>
+   <p>Layanan pembelian token listrik dengan mudah.</p>
+  </div>
+
+  <div class="layanan-card">
+   <div class="layanan-icon">💳</div>
+   <h4>E-Money</h4>
+   <p>Melayani kebutuhan saldo uang elektronik pelanggan.</p>
+  </div>
+
+  <div class="layanan-card">
+   <div class="layanan-icon">🎮</div>
+   <h4>Voucher Game</h4>
+   <p>Berbagai kebutuhan voucher dan top up game.</p>
+  </div>
+
+  <div class="layanan-card">
+   <div class="layanan-icon">🧾</div>
+   <h4>Pembayaran Tagihan</h4>
+   <p>Membantu pembayaran berbagai tagihan pelanggan.</p>
+  </div>
+
+  <div class="layanan-card">
+   <div class="layanan-icon">🛣️</div>
+   <h4>E-Toll</h4>
+   <p>Memudahkan pengisian saldo kartu uang elektronik.</p>
+  </div>
+
+  <div class="layanan-card">
+   <div class="layanan-icon">🏪</div>
+   <h4>Peluang Agen</h4>
+   <p>Kembangkan usaha konter dengan layanan transaksi digital.</p>
+  </div>
+
+ </div>
 </section>
 
 <!-- PROMO OTOMATIS DARI ADMIN -->

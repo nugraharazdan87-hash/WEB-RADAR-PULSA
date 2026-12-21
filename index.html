@@ -2396,6 +2396,47 @@ html{
   line-height:1.4;
  }
 }
+
+/* STATISTIK RADAR PULSA */
+.stat-container{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+ margin:20px 0;
+}
+
+.stat-container .stat-card{
+ min-width:0;
+}
+
+/* TAMPILAN HP */
+@media(max-width:480px){
+ .stat-container{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+ }
+
+ .stat-container .stat-card{
+  padding:10px 5px;
+  flex-direction:column;
+  text-align:center;
+ }
+
+ .stat-container .stat-icon{
+  width:36px;
+  height:36px;
+  font-size:20px;
+ }
+
+ .stat-container .stat-card strong{
+  font-size:13px;
+ }
+
+ .stat-container .stat-card small{
+  font-size:10px;
+  line-height:1.3;
+ }
+}
  
 </style>
 </head>
@@ -2596,7 +2637,10 @@ html{
 <div id="daftarPromoPublik">
  Memuat promo...
 </div>
- 
+
+<!-- STATISTIK RADAR PULSA -->
+<div class="stat-container">
+
  <div class="stat-card">
   <div class="stat-icon">👥</div>
   <div>
@@ -2620,6 +2664,8 @@ html{
    <small>Kode Referral Agen</small>
   </div>
  </div>
+
+</div>
  
  <div id="home" class="panel">
  <h3>🔥 Produk Hot Pilihan Admin</h3>

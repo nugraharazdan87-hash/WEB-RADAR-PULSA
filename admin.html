@@ -40,6 +40,32 @@ button.small{padding:8px 12px}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
 .actions button{flex:1}
 .hidden{display:none!important}
+ /* POSISI LOGOUT ADMIN */
+.admin-topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:15px;
+}
+
+.admin-topbar .status{
+ margin:0;
+ flex:1;
+}
+
+.admin-topbar button{
+ width:auto;
+ margin:0;
+ padding:9px 15px;
+ border-radius:9px;
+}
+
+@media(max-width:550px){
+ .admin-topbar{
+  align-items:flex-start;
+ }
+}
  /* MENU TAB ADMIN */
 .admin-menu{
  display:grid;
@@ -145,8 +171,10 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 <!-- PANEL ADMIN -->
 <section id="adminBox" class="hidden">
 
-<p id="welcome" class="status"></p>
-<button id="logoutBtn" class="gray">LOGOUT</button>
+<div class="admin-topbar">
+ <p id="welcome" class="status"></p>
+ <button id="logoutBtn" class="gray">LOGOUT ↗</button>
+</div>
  <!-- MENU NAVIGASI ADMIN -->
 <div class="admin-menu">
 

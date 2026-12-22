@@ -2966,6 +2966,20 @@ html{
 @keyframes livePulse{
  50%{opacity:.65}
 }
+
+/* STATUS TIKTOK TIDAK LIVE */
+.tiktok-live-badge.offline{
+ background:#64748b;
+ animation:none;
+}
+
+#tombolTiktokLive.offline{
+ background:#0756a5;
+}
+
+#tombolTiktokLive.offline:hover{
+ background:#083b78;
+}
  
 </style>
 </head>
@@ -4252,29 +4266,53 @@ function muatTiktokLivePublik(){
 
  if(!area || !tombol) return;
 
+ const badge=area.querySelector(".tiktok-live-badge");
+ const judul=area.querySelector("h3");
+ const deskripsi=area.querySelector(".tiktok-live-header p");
+ const nama=area.querySelector(".tiktok-live-cover strong");
+ const keterangan=area.querySelector(".tiktok-live-cover span");
+
  tiktokLiveRef.doc("pengaturan").onSnapshot(doc=>{
 
-  if(!doc.exists){
-   area.classList.add("hidden");
-   return;
-  }
+  const data=doc.exists ? doc.data() : {};
+  const aktif=data.aktif===true && !!data.link;
 
-  const data=doc.data();
+  area.classList.remove("hidden");
 
-  if(data.aktif===true && data.link){
+  if(aktif){
 
-   area.classList.remove("hidden");
+   badge.textContent="● LIVE SEKARANG";
+   badge.classList.remove("offline");
+
+   judul.textContent="🎵 RADAR PULSA SEDANG LIVE";
+   deskripsi.textContent="Saksikan siaran LIVE Radar Pulsa sekarang.";
+
+   nama.textContent="RADAR PULSA OFFICIAL";
+   keterangan.textContent="Siaran sedang berlangsung";
+
    tombol.href=data.link;
+   tombol.textContent="▶ TONTON LIVE SEKARANG";
+   tombol.classList.remove("offline");
 
   }else{
 
-   area.classList.add("hidden");
+   badge.textContent="○ SEDANG TIDAK LIVE";
+   badge.classList.add("offline");
+
+   judul.textContent="🎵 RADAR PULSA DI TIKTOK";
+   deskripsi.textContent="Saat ini belum ada siaran LIVE. Nantikan jadwal siaran berikutnya.";
+
+   nama.textContent="RADAR PULSA OFFICIAL";
+   keterangan.textContent="Saat ini belum ada siaran LIVE";
+
+   tombol.href="https://www.tiktok.com/@radarpulsa.official";
+   tombol.textContent="♪ KUNJUNGI TIKTOK RADAR PULSA";
+   tombol.classList.add("offline");
 
   }
 
  },error=>{
   console.error("Gagal memuat TikTok LIVE:",error);
-  area.classList.add("hidden");
  });
 }
  

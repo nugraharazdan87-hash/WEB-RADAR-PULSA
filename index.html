@@ -2879,6 +2879,93 @@ html{
 .kontak-card .kontak-call:hover{
  background:#083b78;
 }
+
+/* TIKTOK LIVE RADAR PULSA */
+.tiktok-live-header{
+ text-align:center;
+ margin-bottom:20px;
+}
+
+.tiktok-live-header h3{
+ color:#083b78;
+ font-size:21px;
+ margin:14px 0 8px;
+}
+
+.tiktok-live-header p{
+ color:#64748b;
+ font-size:13px;
+}
+
+.tiktok-live-badge{
+ display:inline-block;
+ background:#e92845;
+ color:white;
+ padding:7px 15px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ animation:livePulse 1.5s infinite;
+}
+
+.tiktok-live-content{
+ max-width:500px;
+ margin:auto;
+ text-align:center;
+ background:#f1f6fc;
+ padding:18px;
+ border-radius:16px;
+ border:1px solid #dce8f5;
+}
+
+.tiktok-live-cover{
+ min-height:190px;
+ background:linear-gradient(135deg,#071b35,#0756a5);
+ color:white;
+ border-radius:13px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+}
+
+.tiktok-live-icon{
+ font-size:55px;
+ font-weight:bold;
+ color:#fff;
+}
+
+.tiktok-live-cover strong{
+ font-size:19px;
+ letter-spacing:1px;
+}
+
+.tiktok-live-cover span{
+ color:#d8eaff;
+ font-size:13px;
+}
+
+#tombolTiktokLive{
+ display:block;
+ margin-top:16px;
+ padding:14px;
+ background:#e92845;
+ color:white;
+ text-decoration:none;
+ border-radius:10px;
+ font-weight:bold;
+ transition:.3s;
+}
+
+#tombolTiktokLive:hover{
+ background:#c91d38;
+ transform:translateY(-3px);
+}
+
+@keyframes livePulse{
+ 50%{opacity:.65}
+}
  
 </style>
 </head>
@@ -3145,6 +3232,28 @@ html{
  <p class="info">Informasi dan video terbaru Radar Pulsa.</p>
  <div id="daftarVideoPublik">
   Memuat video...
+ </div>
+ <!-- TIKTOK LIVE RADAR PULSA -->
+<section id="tiktokLivePublik" class="panel hidden">
+ <div class="tiktok-live-header">
+  <span class="tiktok-live-badge">● LIVE</span>
+  <h3>🎵 RADAR PULSA DI TIKTOK</h3>
+  <p>Saksikan informasi dan siaran LIVE Radar Pulsa.</p>
+ </div>
+
+ <div class="tiktok-live-content">
+  <div class="tiktok-live-cover">
+   <div class="tiktok-live-icon">♪</div>
+   <strong>RADAR PULSA OFFICIAL</strong>
+   <span>Siaran LIVE TikTok</span>
+  </div>
+
+  <a id="tombolTiktokLive"
+     href="https://www.tiktok.com/@radarpulsa.official"
+     target="_blank"
+     rel="noopener noreferrer">
+   ▶ TONTON LIVE SEKARANG
+  </a>
  </div>
 </section>
 
@@ -4134,6 +4243,43 @@ function muatPromoPublik(){
   tempat.textContent = "Promo belum dapat dimuat.";
  });
 }
+
+// MEMANTAU STATUS TIKTOK LIVE DARI FIREBASE
+function muatTiktokLivePublik(){
+
+ const area=document.getElementById("tiktokLivePublik");
+ const tombol=document.getElementById("tombolTiktokLive");
+
+ if(!area || !tombol) return;
+
+ tiktokLiveRef.doc("pengaturan").onSnapshot(doc=>{
+
+  if(!doc.exists){
+   area.classList.add("hidden");
+   return;
+  }
+
+  const data=doc.data();
+
+  if(data.aktif===true && data.link){
+
+   area.classList.remove("hidden");
+   tombol.href=data.link;
+
+  }else{
+
+   area.classList.add("hidden");
+
+  }
+
+ },error=>{
+  console.error("Gagal memuat TikTok LIVE:",error);
+  area.classList.add("hidden");
+ });
+}
+ 
+ // MENJALANKAN PEMANTAU TIKTOK LIVE
+muatTiktokLivePublik();
 
 </script> 
 </body>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nugraharazdan87-hash.github.io/WEB-RADAR-PULSA/sitemap.xml

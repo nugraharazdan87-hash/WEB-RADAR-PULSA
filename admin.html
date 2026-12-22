@@ -133,6 +133,32 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
   <li>Menunggu data klik iklan...</li>
  </ul>
 </div>
+ <!-- PENGELOLAAN TIKTOK LIVE -->
+<div class="section">
+ <h3>🎵 Pengaturan TikTok LIVE</h3>
+
+ <p class="status">
+  Kelola informasi siaran LIVE TikTok yang ditampilkan di website.
+ </p>
+
+ <label>
+  <input type="checkbox" id="tiktokLiveAktif">
+  Aktifkan tampilan TikTok LIVE
+ </label>
+
+ <br><br>
+
+ <input
+  type="url"
+  id="tiktokLiveLink"
+  placeholder="Masukkan link TikTok LIVE">
+
+ <button id="simpanTiktokLive">
+  SIMPAN PENGATURAN LIVE
+ </button>
+
+ <p id="tiktokLiveStatus" class="status"></p>
+</div>
 
 <!-- PRODUK HOT -->
 <div class="section">
@@ -364,6 +390,7 @@ auth.onAuthStateChanged(async user=>{
   loadVideos();
   loadTestimoni();
   loadPromo();
+  loadTikTokLive();
 
  }else{
 
@@ -1386,6 +1413,80 @@ function loadPromo(){
   $("daftarPromo").textContent="Gagal memuat promo: "+error.message;
  });
 }
+
+ // MEMUAT PENGATURAN TIKTOK LIVE
+async function loadTikTokLive(){
+
+ try{
+  const doc = await tiktokLiveRef.doc("pengaturan").get();
+
+  if(doc.exists){
+   const data = doc.data();
+
+   $("tiktokLiveAktif").checked = data.aktif === true;
+   $("tiktokLiveLink").value = data.link || "";
+
+   $("tiktokLiveStatus").textContent =
+    "Pengaturan TikTok LIVE berhasil dimuat.";
+
+  }else{
+   $("tiktokLiveAktif").checked = false;
+   $("tiktokLiveLink").value = "";
+
+   $("tiktokLiveStatus").textContent =
+    "Belum ada pengaturan TikTok LIVE.";
+  }
+
+ }catch(error){
+  console.error("Gagal memuat TikTok LIVE:",error);
+
+  $("tiktokLiveStatus").textContent =
+   "Gagal memuat pengaturan LIVE.";
+ }
+}
+ // MENYIMPAN PENGATURAN TIKTOK LIVE
+$("simpanTiktokLive").addEventListener("click",async()=>{
+
+ const aktif=$("tiktokLiveAktif").checked;
+ const link=$("tiktokLiveLink").value.trim();
+
+ if(aktif && !link){
+  $("tiktokLiveStatus").textContent=
+   "Masukkan link TikTok LIVE terlebih dahulu.";
+  return;
+ }
+
+ if(link){
+  try{
+   const url=new URL(link);
+
+   if(url.protocol!=="https:" ||
+      !["www.tiktok.com","tiktok.com","m.tiktok.com"].includes(url.hostname)){
+    throw new Error("Link TikTok tidak valid");
+   }
+  }catch(error){
+   $("tiktokLiveStatus").textContent=
+    "Link TikTok tidak valid. Periksa kembali.";
+   return;
+  }
+ }
+
+ try{
+  await tiktokLiveRef.doc("pengaturan").set({
+   aktif:aktif,
+   link:link,
+   diperbarui:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  $("tiktokLiveStatus").textContent=
+   "Pengaturan TikTok LIVE berhasil disimpan.";
+
+ }catch(error){
+  console.error(error);
+  $("tiktokLiveStatus").textContent=
+   "Gagal menyimpan: "+error.message;
+ }
+});
 
 function editPromo(promo){
 

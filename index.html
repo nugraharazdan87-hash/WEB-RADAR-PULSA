@@ -2672,6 +2672,53 @@ html{
   height:45px;
  }
 }
+
+/* HEADER BRAND RADAR PULSA */
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:5px 0;
+}
+
+.brand-logo{
+ width:55px;
+ height:55px;
+ object-fit:contain;
+ flex-shrink:0;
+ border-radius:12px;
+}
+
+.brand-text h2{
+ margin:0;
+ font-size:20px;
+ font-weight:800;
+ letter-spacing:1px;
+ color:#fff;
+}
+
+.brand-text small{
+ display:block;
+ margin-top:4px;
+ font-size:11px;
+ color:#d8eaff;
+}
+
+/* HEADER DI HP */
+@media(max-width:600px){
+ .brand-logo{
+  width:45px;
+  height:45px;
+ }
+
+ .brand-text h2{
+  font-size:17px;
+ }
+
+ .brand-text small{
+  font-size:10px;
+ }
+}
  
 </style>
 </head>

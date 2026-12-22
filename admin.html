@@ -40,6 +40,45 @@ button.small{padding:8px 12px}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
 .actions button{flex:1}
 .hidden{display:none!important}
+ /* MENU TAB ADMIN */
+.admin-menu{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:18px 0;
+}
+
+.admin-menu button{
+ width:100%;
+ min-height:75px;
+ margin:0;
+ padding:12px 6px;
+ background:#eef4fb;
+ color:#0755a5;
+ border:1px solid #dce6f1;
+ border-radius:12px;
+ font-size:13px;
+}
+
+.admin-menu button.active{
+ background:#0755a5;
+ color:white;
+ border-color:#0755a5;
+}
+
+.tab-panel{
+ display:none;
+}
+
+.tab-panel.active{
+ display:block;
+}
+
+@media(max-width:550px){
+ .admin-menu{
+  grid-template-columns:repeat(2,1fr);
+ }
+}
 .status{font-size:13px;color:#64748b}
 hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 .section{
@@ -108,9 +147,41 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 
 <p id="welcome" class="status"></p>
 <button id="logoutBtn" class="gray">LOGOUT</button>
+ <!-- MENU NAVIGASI ADMIN -->
+<div class="admin-menu">
+
+ <button class="active" onclick="bukaTab('dashboard',this)">
+  📊<br>Dashboard
+ </button>
+
+ <button onclick="bukaTab('produk',this)">
+  📦<br>Produk
+ </button>
+
+ <button onclick="bukaTab('iklan',this)">
+  📢<br>Iklan
+ </button>
+
+ <button onclick="bukaTab('video',this)">
+  🎬<br>Video
+ </button>
+
+ <button onclick="bukaTab('testimoni',this)">
+  ⭐<br>Testimoni
+ </button>
+
+ <button onclick="bukaTab('promo',this)">
+  🎟️<br>Promo
+ </button>
+
+ <button onclick="bukaTab('tiktok',this)">
+  🎵<br>TikTok LIVE
+ </button>
+
+</div>
 
 <!-- DASHBOARD STATISTIK -->
-<div class="section">
+<div class="section tab-panel active" id="tab-dashboard">
  <h3>📊 Dashboard Statistik Radar Pulsa</h3>
  <p class="status">Data statistik yang tercatat di Firebase.</p>
 
@@ -134,7 +205,7 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
  </ul>
 </div>
  <!-- PENGELOLAAN TIKTOK LIVE -->
-<div class="section">
+<div class="section tab-panel" id="tab-tiktok">
  <h3>🎵 Pengaturan TikTok LIVE</h3>
 
  <p class="status">
@@ -161,7 +232,7 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 </div>
 
 <!-- PRODUK HOT -->
-<div class="section">
+<div class="section tab-panel" id="tab-produk">
  <h3 id="formTitle">Tambah Produk Hot</h3>
 
  <input id="nama" placeholder="Nama produk">
@@ -177,7 +248,7 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 </div>
 
 <!-- MANAJEMEN IKLAN -->
-<div class="section">
+<div class="section tab-panel" id="tab-iklan">
  <h3 id="iklanFormTitle">📢 Tambah Iklan Baru</h3>
 
  <input id="iklanJudul" placeholder="Judul iklan">
@@ -199,7 +270,7 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 </div>
 
 <!-- MANAJEMEN VIDEO -->
-<div class="section">
+<div class="section tab-panel" id="tab-video">
  <h3>🎬 Manajemen Video Radar Pulsa</h3>
  <p class="status">
   Tambahkan video YouTube atau video MP4 dari hosting luar.
@@ -231,7 +302,7 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 </div>
 
 <!-- KELOLA TESTIMONI -->
-<div class="section">
+<div class="section tab-panel" id="tab-testimoni">
  <h3>⭐ Kelola Testimoni Agen</h3>
  <p class="status">Tambah dan kelola ulasan agen Radar Pulsa.</p>
 
@@ -255,7 +326,7 @@ hr{border:0;border-top:1px solid #e1e7ef;margin:22px 0}
 </div>
 
 <!-- KELOLA PROMO DAN PENGUMUMAN -->
-<div class="section">
+<div class="section tab-panel" id="tab-promo">
  <h3>📢 Kelola Promo dan Pengumuman</h3>
  <p class="status">
   Tambah dan kelola informasi promo Radar Pulsa.
@@ -1539,6 +1610,26 @@ async function hapusPromo(id){
 
   alert("Gagal menghapus promo: "+error.message);
  }
+}
+
+// NAVIGASI MENU ADMIN
+function bukaTab(nama,tombol){
+
+ document.querySelectorAll(".tab-panel").forEach(panel=>{
+  panel.classList.remove("active");
+ });
+
+ const tujuan=document.getElementById("tab-"+nama);
+
+ if(tujuan){
+  tujuan.classList.add("active");
+ }
+
+ document.querySelectorAll(".admin-menu button").forEach(btn=>{
+  btn.classList.remove("active");
+ });
+
+ tombol.classList.add("active");
 }
 
 </script>

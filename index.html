@@ -2980,6 +2980,30 @@ html{
 #tombolTiktokLive.offline:hover{
  background:#083b78;
 }
+
+/* TOTAL KLIK TIKTOK */
+.tiktok-total-klik{
+ margin-top:14px;
+ padding:12px;
+ background:#fff;
+ border:1px solid #dce8f5;
+ border-radius:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+}
+
+.tiktok-total-klik strong{
+ color:#0756a5;
+ font-size:24px;
+ font-weight:800;
+}
+
+.tiktok-total-klik span{
+ color:#64748b;
+ font-size:12px;
+}
  
 </style>
 </head>
@@ -3267,6 +3291,13 @@ html{
      target="_blank"
      rel="noopener noreferrer">
    ▶ TONTON LIVE SEKARANG
+
+   <!-- TOTAL KLIK TIKTOK -->
+ <div class="tiktok-total-klik">
+  <strong id="totalKlikTiktok">0</strong>
+  <span>Total klik Tonton TikTok</span>
+ </div>
+   
   </a>
  </div>
 </section>
@@ -3477,6 +3508,7 @@ const videoRef=db.collection("video_radar");
 const testimoniRef=db.collection("testimoni");
 const promoRef=db.collection("promo_radar");
 const tiktokLiveRef=db.collection("tiktok_live_radar");
+const tiktokKlikRef=db.collection("statistik_tiktok_live");
 const WORKER_URL="https://radar-pulsa-harga.indexrprojeck.workers.dev";
 
 let semuaProduk=[];
@@ -4260,11 +4292,38 @@ function muatPromoPublik(){
 
 // MEMANTAU STATUS TIKTOK LIVE DARI FIREBASE
 function muatTiktokLivePublik(){
+ // MEMBACA TOTAL KLIK TIKTOK
+tiktokKlikRef.onSnapshot(snapshot=>{
+
+ const total=document.getElementById("totalKlikTiktok");
+
+ if(total){
+  total.textContent=snapshot.size.toLocaleString("id-ID");
+ }
+
+},error=>{
+ console.error("Gagal membaca statistik TikTok:",error);
+});
 
  const area=document.getElementById("tiktokLivePublik");
  const tombol=document.getElementById("tombolTiktokLive");
 
  if(!area || !tombol) return;
+ // MENCATAT KLIK TOMBOL TIKTOK LIVE
+if(!tombol.dataset.pencatatKlik){
+
+ tombol.dataset.pencatatKlik="aktif";
+
+ tombol.addEventListener("click",()=>{
+
+  tiktokKlikRef.add({
+   waktu:firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(error=>{
+   console.error("Gagal mencatat klik TikTok:",error);
+  });
+
+ });
+}
 
  const badge=area.querySelector(".tiktok-live-badge");
  const judul=area.querySelector("h3");

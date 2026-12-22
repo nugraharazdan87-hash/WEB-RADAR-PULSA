@@ -2719,6 +2719,74 @@ html{
   font-size:10px;
  }
 }
+
+/* PENYEMPURNAAN FOOTER RADAR PULSA */
+.footer-radar{
+ position:relative;
+ overflow:hidden;
+ border-top:4px solid #1684e8;
+}
+
+.footer-brand h2{
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.footer-links a{
+ transition:all .25s ease;
+ width:fit-content;
+}
+
+.footer-links a:hover{
+ color:#70bdff;
+ transform:translateX(5px);
+}
+
+.footer-referral strong{
+ font-size:18px;
+ box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.footer-referral button{
+ transition:all .3s ease;
+}
+
+.footer-referral button:hover{
+ background:#fff;
+ color:#0756a5;
+ transform:translateY(-3px);
+ box-shadow:0 6px 15px rgba(0,0,0,.2);
+}
+
+.footer-bottom p{
+ margin:7px 0;
+}
+
+/* RESPONSIVE FOOTER HP */
+@media(max-width:700px){
+ .footer-radar{
+  padding:28px 18px 15px;
+ }
+
+ .footer-inner{
+  grid-template-columns:1fr;
+  gap:22px;
+ }
+
+ .footer-brand h2{
+  font-size:21px;
+ }
+
+ .footer-links h3,
+ .footer-referral h3{
+  margin-bottom:10px;
+ }
+
+ .footer-bottom{
+  margin-top:22px;
+  line-height:1.6;
+ }
+}
  
 </style>
 </head>

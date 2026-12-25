@@ -3121,6 +3121,10 @@ html{
    <button class="btn-light" onclick="tampil('harga')">
     Lihat Daftar Harga
    </button>
+
+   <button class="btn-light" onclick="tampil('cekGame')">
+ 🎮 Cek ID Game
+</button>
   </div>
 
  </div>
@@ -3418,6 +3422,42 @@ html{
    <tbody id="tabelHarga"><tr><td colspan="4">Silakan buka menu Daftar Harga.</td></tr></tbody>
   </table>
  </div>
+ <!-- CEK ID GAME RADAR PULSA -->
+<div id="cekGame" class="panel hidden">
+ <h3>🎮 CEK ID GAME</h3>
+ <p class="info">
+  Periksa ID akun game sebelum melakukan transaksi top up.
+ </p>
+
+ <label for="pilihGame">Pilih Game</label>
+ <select id="pilihGame" class="filter">
+  <option value="mobile-legends">Mobile Legends</option>
+ </select>
+
+ <label for="userIdGame">Masukkan User ID</label>
+ <input
+  id="userIdGame"
+  class="search"
+  type="text"
+  placeholder="Contoh: 123456789"
+ >
+
+ <label for="zoneIdGame">Masukkan Zone ID</label>
+ <input
+  id="zoneIdGame"
+  class="search"
+  type="text"
+  placeholder="Contoh: 1234"
+ >
+
+ <button class="action-button" style="width:100%" onclick="cekIdGame()">
+  🔍 CEK ID GAME
+ </button>
+
+ <p id="hasilCekGame" class="info">
+  Hasil pengecekan akan tampil di sini.
+ </p>
+</div>
 </div>
 
  <!-- HALAMAN KONTAK KAMI -->

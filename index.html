@@ -4464,7 +4464,45 @@ if(!tombol.dataset.pencatatKlik){
  
  // MENJALANKAN PEMANTAU TIKTOK LIVE
 muatTiktokLivePublik();
+// CEK ID GAME MOBILE LEGENDS
+async function cekIdGame(){
 
+ const id = document.getElementById("userIdGame").value.trim();
+ const server = document.getElementById("zoneIdGame").value.trim();
+ const hasil = document.getElementById("hasilCekGame");
+
+ if(!id || !server){
+  hasil.textContent = "Masukkan User ID dan Zone ID terlebih dahulu.";
+  return;
+ }
+
+ hasil.textContent = "Sedang memeriksa nickname...";
+
+ try{
+
+  const url = new URL(WORKER_URL + "/cek-game");
+  url.searchParams.set("id", id);
+  url.searchParams.set("server", server);
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if(!response.ok || data.status !== "success"){
+   throw new Error(data.pesan || "ID tidak dapat diperiksa.");
+  }
+
+  hasil.textContent =
+   "Nickname: " + data.nickname +
+   " | User ID: " + data.id +
+   " | Zone ID: " + data.server;
+
+ }catch(error){
+
+  hasil.textContent = "Gagal cek ID: " + error.message;
+
+ }
+}
+ 
 </script> 
 </body>
 </html>

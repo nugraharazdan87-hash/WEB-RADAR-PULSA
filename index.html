@@ -722,24 +722,35 @@ footer p{color:#c8d9ef;font-size:13px}
  background:#082b59;
 }
 
+/* TABEL HARGA RESPONSIF */
 .table-wrap{
  width:100%;
+ max-width:100%;
  overflow-x:auto;
+ overflow-y:hidden;
  margin-top:15px;
- background:white;
+ background:#fff;
  border:1px solid #dce8f5;
  border-radius:14px;
  box-shadow:0 5px 18px rgba(8,43,89,.06);
+ -webkit-overflow-scrolling:touch;
 }
 
 .table-wrap table{
  width:100%;
- min-width:570px;
+ min-width:0;
+ table-layout:fixed;
  border-collapse:collapse;
 }
 
+.table-wrap th,
+.table-wrap td{
+ padding:12px 10px;
+ overflow-wrap:anywhere;
+ word-break:break-word;
+}
+
 .table-wrap th{
- padding:15px 13px;
  background:#083b78;
  color:white;
  text-align:left;
@@ -747,7 +758,6 @@ footer p{color:#c8d9ef;font-size:13px}
 }
 
 .table-wrap td{
- padding:14px 13px;
  border-bottom:1px solid #edf1f6;
  color:#344963;
  font-size:13px;
@@ -775,12 +785,22 @@ footer p{color:#c8d9ef;font-size:13px}
  border-radius:6px;
 }
 
+#harga{
+ min-width:0;
+ max-width:100%;
+}
+
 @media(max-width:600px){
  #harga h3{
   font-size:21px;
  }
  #harga .info{
   font-size:12px;
+ }
+ .table-wrap th,
+ .table-wrap td{
+  padding:9px 6px;
+  font-size:11px;
  }
 }
 

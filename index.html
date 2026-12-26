@@ -3036,6 +3036,98 @@ html{
  color:#64748b;
  font-size:12px;
 }
+
+/* MODERN GAMING - CEK ID GAME RADAR PULSA */
+#cekGame{
+ background:linear-gradient(145deg,#071a36,#0b3268,#0756a5);
+ color:#fff;
+ border:1px solid rgba(80,170,255,.35);
+ border-radius:20px;
+ padding:22px;
+ box-shadow:0 12px 35px rgba(0,25,65,.25);
+ overflow:hidden;
+}
+
+#cekGame h3{
+ color:#fff;
+ font-size:25px;
+ font-weight:800;
+ margin:0 0 10px;
+}
+
+#cekGame .info{
+ color:#c8ddff;
+ line-height:1.6;
+}
+
+#cekGame label{
+ display:block;
+ color:#e6f1ff;
+ font-weight:700;
+ margin:16px 0 8px;
+}
+
+#cekGame .filter,
+#cekGame .search{
+ width:100%;
+ box-sizing:border-box;
+ background:#102d54;
+ color:#fff;
+ border:1px solid #347bc5;
+ border-radius:12px;
+ padding:14px;
+ font-size:15px;
+ outline:none;
+}
+
+#cekGame .filter:focus,
+#cekGame .search:focus{
+ border-color:#36b7ff;
+ box-shadow:0 0 0 3px rgba(54,183,255,.18);
+}
+
+#cekGame .search::placeholder{
+ color:#9bb5d5;
+}
+
+#cekGame .action-button{
+ margin-top:20px;
+ padding:15px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(90deg,#0879ed,#21b8ff);
+ color:white;
+ font-weight:800;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 6px 18px rgba(0,130,255,.3);
+ transition:.2s;
+}
+
+#cekGame .action-button:hover{
+ transform:translateY(-2px);
+ box-shadow:0 9px 22px rgba(0,160,255,.4);
+}
+
+#cekGame #hasilCekGame{
+ background:rgba(255,255,255,.09);
+ border:1px solid rgba(120,190,255,.35);
+ border-radius:12px;
+ padding:15px;
+ margin-top:18px;
+ color:#fff;
+ min-height:24px;
+}
+
+@media(max-width:600px){
+ #cekGame{
+  padding:17px;
+  border-radius:16px;
+ }
+ #cekGame h3{
+  font-size:22px;
+ }
+}
  
 </style>
 </head>
@@ -3435,34 +3527,54 @@ html{
 </div>
 </div>
 
-<!-- HALAMAN CEK ID GAME -->
+<!-- MODERN GAMING CEK ID GAME -->
 <div id="cekGame" class="panel hidden">
 
  <h3>🎮 CEK ID GAME</h3>
+
  <p class="info">
-  Periksa ID akun game sebelum melakukan transaksi top up.
+  RADAR PULSA CS123 · GAME ID CHECKER
  </p>
 
- <label for="pilihGame">Pilih Game</label>
+ <p class="info">
+  Pastikan akun game kamu benar sebelum melakukan transaksi top up.
+ </p>
+
+ <label for="pilihGame">🎯 PILIH GAME</label>
  <select id="pilihGame" class="filter">
-  <option value="mobile-legends">Mobile Legends</option>
+  <option value="mobile-legends">
+   Mobile Legends
+  </option>
  </select>
 
- <label for="userIdGame">Masukkan User ID</label>
- <input id="userIdGame" class="search"
-  type="text" placeholder="Contoh: 123456789">
+ <label for="userIdGame">👤 USER ID</label>
+ <input
+  id="userIdGame"
+  class="search"
+  type="text"
+  inputmode="numeric"
+  placeholder="Masukkan User ID"
+ >
 
- <label for="zoneIdGame">Masukkan Zone ID</label>
- <input id="zoneIdGame" class="search"
-  type="text" placeholder="Contoh: 1234">
+ <label for="zoneIdGame">🌐 ZONE ID</label>
+ <input
+  id="zoneIdGame"
+  class="search"
+  type="text"
+  inputmode="numeric"
+  placeholder="Masukkan Zone ID"
+ >
 
- <button class="action-button"
-  style="width:100%" onclick="cekIdGame()">
-  🔍 CEK ID GAME
+ <button
+  class="action-button"
+  style="width:100%"
+  onclick="cekIdGame()"
+ >
+  🔍 CEK ID GAME SEKARANG
  </button>
 
  <p id="hasilCekGame" class="info">
-  Hasil pengecekan akan tampil di sini.
+  Hasil pengecekan nickname akan tampil di sini.
  </p>
 
 </div>

@@ -3207,6 +3207,270 @@ main #cekGame.panel #hasilCekGame {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+
+/* ===== RADAR PULSA GAME CHECKER ===== */
+
+#cekGame.game-checker {
+  background: #ffffff !important;
+  background-image: none !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid #c9def8 !important;
+  border-radius: 20px;
+  color: #153768 !important;
+  box-shadow: 0 8px 25px rgba(25, 95, 180, .12);
+}
+
+/* HEADER */
+#cekGame .game-header {
+  min-height: 150px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: white;
+  background: linear-gradient(120deg, #064db0, #087ee8);
+  position: relative;
+}
+
+#cekGame .game-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+#cekGame .game-logo {
+  font-size: 42px;
+  color: #64d8ff;
+}
+
+#cekGame .game-brand small {
+  display: inline-block;
+  margin-top: 5px;
+  color: #ffffff;
+  background: #16a9ed;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+#cekGame .game-header-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-left: 2px solid rgba(255,255,255,.65);
+  padding-left: 25px;
+}
+
+#cekGame .gamepad-icon {
+  font-size: 42px;
+}
+
+#cekGame .game-header h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: #ffffff !important;
+  font-size: 27px;
+  text-align: left;
+}
+
+#cekGame .game-header p {
+  margin: 7px 0 0;
+  color: #dcecff !important;
+  font-size: 12px;
+}
+
+/* BODY */
+#cekGame .game-body {
+  padding: 25px;
+}
+
+#cekGame .game-notice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #e4efff;
+  color: #153768;
+  border-radius: 15px;
+  padding: 17px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+#cekGame .notice-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0876e5;
+  color: white;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+/* FORM */
+#cekGame .game-field {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+#cekGame .field-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0876dc;
+  font-size: 25px;
+}
+
+#cekGame .field-content {
+  flex: 1;
+  min-width: 0;
+}
+
+#cekGame .field-content label {
+  display: block;
+  color: #153768 !important;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+#cekGame .field-content input,
+#cekGame .field-content select {
+  width: 100%;
+  min-height: 53px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border: 1.5px solid #a9c6ed !important;
+  border-radius: 13px;
+  background: #f0f6ff !important;
+  color: #153768 !important;
+  font-size: 16px;
+}
+
+/* BUTTON */
+#cekGame .game-submit {
+  width: 100%;
+  min-height: 65px;
+  margin-top: 10px;
+  border: none !important;
+  border-radius: 15px;
+  background: #0876dc !important;
+  color: white !important;
+  font-size: 19px;
+  font-weight: 900;
+  box-shadow: 0 6px 15px rgba(8, 118, 220, .2);
+}
+
+/* RESULT */
+#cekGame .game-result {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 25px;
+  padding: 20px;
+  border: 1.5px solid #a9caff;
+  border-radius: 15px;
+  background: #e5f0ff;
+  color: #153768;
+}
+
+#cekGame .result-icon {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #0876dc;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+#cekGame .game-result strong {
+  font-size: 20px;
+}
+
+#cekGame .game-result p {
+  margin: 7px 0 0;
+  color: #234d7c !important;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+  #cekGame .game-header {
+    padding: 18px 13px;
+    gap: 12px;
+    min-height: 110px;
+  }
+
+  #cekGame .game-brand {
+    font-size: 14px;
+  }
+
+  #cekGame .game-logo {
+    font-size: 28px;
+  }
+
+  #cekGame .game-header-title {
+    padding-left: 12px;
+    gap: 8px;
+  }
+
+  #cekGame .gamepad-icon {
+    font-size: 27px;
+  }
+
+  #cekGame .game-header h3 {
+    font-size: 18px;
+  }
+
+  #cekGame .game-header p {
+    font-size: 9px;
+  }
+
+  #cekGame .game-body {
+    padding: 15px;
+  }
+
+  #cekGame .field-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  #cekGame .field-content label {
+    font-size: 16px;
+  }
+
+  #cekGame .game-submit {
+    min-height: 55px;
+    font-size: 15px;
+  }
+
+  #cekGame .result-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 30px;
+  }
+
+  #cekGame .game-result strong {
+    font-size: 16px;
+  }
+}
  
 </style>
 </head>
@@ -3606,56 +3870,91 @@ main #cekGame.panel #hasilCekGame {
 </div>
 </div>
 
-<!-- MODERN GAMING CEK ID GAME -->
-<div id="cekGame" class="panel hidden">
+<!-- CEK ID GAME RADAR PULSA CS123 -->
+<div id="cekGame" class="panel hidden game-checker">
 
- <h3>🎮 CEK ID GAME</h3>
+  <!-- HEADER GAMING -->
+  <div class="game-header">
+    <div class="game-brand">
+      <span class="game-logo">◉</span>
+      <span>RADAR<br>PULSA <small>CS123</small></span>
+    </div>
 
- <p class="info">
-  RADAR PULSA CS123 · GAME ID CHECKER
- </p>
+    <div class="game-header-title">
+      <div class="gamepad-icon">🎮</div>
+      <div>
+        <h3>CEK ID GAME</h3>
+        <p>MOBILE LEGENDS · GAME ID CHECKER</p>
+      </div>
+    </div>
+  </div>
 
- <p class="info">
-  Pastikan akun game kamu benar sebelum melakukan transaksi top up.
- </p>
+  <!-- ISI FORM -->
+  <div class="game-body">
 
- <label for="pilihGame">🎯 PILIH GAME</label>
- <select id="pilihGame" class="filter">
-  <option value="mobile-legends">
-   Mobile Legends
-  </option>
- </select>
+    <div class="game-notice">
+      <span class="notice-icon">i</span>
+      <strong>
+        Pastikan akun game kamu benar sebelum melakukan top up.
+      </strong>
+    </div>
 
- <label for="userIdGame">👤 USER ID</label>
- <input
-  id="userIdGame"
-  class="search"
-  type="text"
-  inputmode="numeric"
-  placeholder="Masukkan User ID"
- >
+    <div class="game-field">
+      <span class="field-icon">🎮</span>
+      <div class="field-content">
+        <label for="pilihGame">Pilih Game</label>
+        <select id="pilihGame" class="filter">
+          <option value="mobile-legends">Mobile Legends</option>
+        </select>
+      </div>
+    </div>
 
- <label for="zoneIdGame">🌐 ZONE ID</label>
- <input
-  id="zoneIdGame"
-  class="search"
-  type="text"
-  inputmode="numeric"
-  placeholder="Masukkan Zone ID"
- >
+    <div class="game-field">
+      <span class="field-icon">👤</span>
+      <div class="field-content">
+        <label for="userIdGame">User ID</label>
+        <input
+          id="userIdGame"
+          class="search"
+          type="text"
+          inputmode="numeric"
+          placeholder="Masukkan User ID"
+        >
+      </div>
+    </div>
 
- <button
-  class="action-button"
-  style="width:100%"
-  onclick="cekIdGame()"
- >
-  🔍 CEK ID GAME SEKARANG
- </button>
+    <div class="game-field">
+      <span class="field-icon">🌐</span>
+      <div class="field-content">
+        <label for="zoneIdGame">Zone ID</label>
+        <input
+          id="zoneIdGame"
+          class="search"
+          type="text"
+          inputmode="numeric"
+          placeholder="Masukkan Zone ID"
+        >
+      </div>
+    </div>
 
- <p id="hasilCekGame" class="info">
-  Hasil pengecekan nickname akan tampil di sini.
- </p>
+    <button
+      class="action-button game-submit"
+      onclick="cekIdGame()"
+    >
+      🔍 CEK ID GAME SEKARANG
+    </button>
 
+    <div class="game-result">
+      <span class="result-icon">✓</span>
+      <div>
+        <strong>HASIL PENGECEKAN</strong>
+        <p id="hasilCekGame">
+          Nickname akan tampil di sini setelah pengecekan.
+        </p>
+      </div>
+    </div>
+
+  </div>
 </div>
 
  <!-- HALAMAN KONTAK KAMI -->

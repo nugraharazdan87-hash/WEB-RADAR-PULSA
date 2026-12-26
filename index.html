@@ -3527,6 +3527,7 @@ main #cekGame.panel #hasilCekGame {
    <button onclick="tampil('videoRadar')">🎬 Video Radar</button>
    <button onclick="tampil('testimoniRadar')">⭐ Testimoni Agen</button>
    <button onclick="tampil('kontak')">☎ Kontak Kami</button>
+   <button onclick="tampil('voucher')">🎟️ Input Voucher</button>
    <button onclick="bagikan()">↗ Bagikan Referral</button>
    <button class="register" onclick="tampil('daftar')">Daftar Sekarang →</button>
    <a
@@ -4042,7 +4043,60 @@ main #cekGame.panel #hasilCekGame {
  </div>
 
 </div>
- 
+
+ <!-- HALAMAN INPUT VOUCHER -->
+<div id="voucher" class="panel hidden">
+
+  <h2>🎟️ INPUT VOUCHER</h2>
+  <p>Pilih halaman operator untuk menginput voucher.</p>
+
+  <!-- TELKOMSEL -->
+  <div class="voucher-card">
+    <h3>🔴 TELKOMSEL</h3>
+
+    <iframe
+      src="https://www.telkomsel.com/shops/voucher/redeem"
+      width="100%"
+      height="650"
+      style="border:0;border-radius:12px;"
+      loading="lazy"
+      title="Input Voucher Telkomsel">
+    </iframe>
+
+    <p>
+      Jika halaman tidak muncul:
+      <a href="https://www.telkomsel.com/shops/voucher/redeem"
+         target="_blank"
+         rel="noopener noreferrer">
+        Buka Telkomsel
+      </a>
+    </p>
+  </div>
+
+  <!-- by.U -->
+  <div class="voucher-card">
+    <h3>🔵 by.U</h3>
+
+    <iframe
+      src="https://www.byu.id/v2/tkr-voucher"
+      width="100%"
+      height="650"
+      style="border:0;border-radius:12px;"
+      loading="lazy"
+      title="Input Voucher by.U">
+    </iframe>
+
+    <p>
+      Jika halaman tidak muncul:
+      <a href="https://www.byu.id/v2/tkr-voucher"
+         target="_blank"
+         rel="noopener noreferrer">
+        Buka by.U
+      </a>
+    </p>
+  </div>
+
+</div>
 </main>
 
 <button class="wa" onclick="bukaPilihanWA()">☏ WhatsApp</button>

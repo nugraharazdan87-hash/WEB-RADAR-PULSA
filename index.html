@@ -3417,13 +3417,27 @@ html{
  <button class="action-button" onclick="muatHarga()" style="width:100%">🔄 PERBARUI HARGA</button>
  <p id="infoHarga" class="info">Belum mengambil data harga.</p>
  <div class="table-wrap">
-  <table>
-   <thead><tr><th>Kode</th><th>Keterangan</th><th>Harga</th><th>Status</th></tr></thead>
-   <tbody id="tabelHarga"><tr><td colspan="4">Silakan buka menu Daftar Harga.</td></tr></tbody>
-  </table>
- </div>
- <!-- CEK ID GAME RADAR PULSA -->
+ <table>
+  <thead>
+   <tr>
+    <th>Kode</th>
+    <th>Keterangan</th>
+    <th>Harga</th>
+    <th>Status</th>
+   </tr>
+  </thead>
+  <tbody id="tabelHarga">
+   <tr>
+    <td colspan="4">Silakan buka menu Daftar Harga.</td>
+   </tr>
+  </tbody>
+ </table>
+</div>
+</div>
+
+<!-- HALAMAN CEK ID GAME -->
 <div id="cekGame" class="panel hidden">
+
  <h3>🎮 CEK ID GAME</h3>
  <p class="info">
   Periksa ID akun game sebelum melakukan transaksi top up.
@@ -3435,29 +3449,22 @@ html{
  </select>
 
  <label for="userIdGame">Masukkan User ID</label>
- <input
-  id="userIdGame"
-  class="search"
-  type="text"
-  placeholder="Contoh: 123456789"
- >
+ <input id="userIdGame" class="search"
+  type="text" placeholder="Contoh: 123456789">
 
  <label for="zoneIdGame">Masukkan Zone ID</label>
- <input
-  id="zoneIdGame"
-  class="search"
-  type="text"
-  placeholder="Contoh: 1234"
- >
+ <input id="zoneIdGame" class="search"
+  type="text" placeholder="Contoh: 1234">
 
- <button class="action-button" style="width:100%" onclick="cekIdGame()">
+ <button class="action-button"
+  style="width:100%" onclick="cekIdGame()">
   🔍 CEK ID GAME
  </button>
 
  <p id="hasilCekGame" class="info">
   Hasil pengecekan akan tampil di sini.
  </p>
-</div>
+
 </div>
 
  <!-- HALAMAN KONTAK KAMI -->

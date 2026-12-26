@@ -3939,8 +3939,9 @@ main #cekGame.panel #hasilCekGame {
       <div class="field-content">
         <label for="pilihGame">Pilih Game</label>
         <select id="pilihGame" class="filter">
-          <option value="mobile-legends">Mobile Legends</option>
-        </select>
+  <option value="mobile-legends">Mobile Legends</option>
+  <option value="free-fire">Free Fire</option>
+</select>
       </div>
     </div>
 
@@ -3958,19 +3959,19 @@ main #cekGame.panel #hasilCekGame {
       </div>
     </div>
 
-    <div class="game-field">
-      <span class="field-icon">🌐</span>
-      <div class="field-content">
-        <label for="zoneIdGame">Zone ID</label>
-        <input
-          id="zoneIdGame"
-          class="search"
-          type="text"
-          inputmode="numeric"
-          placeholder="Masukkan Zone ID"
-        >
-      </div>
-    </div>
+    <div class="game-field" id="zoneField">
+  <span class="field-icon">🌐</span>
+  <div class="field-content">
+    <label for="zoneIdGame">Zone ID</label>
+    <input
+      id="zoneIdGame"
+      class="search"
+      type="text"
+      inputmode="numeric"
+      placeholder="Masukkan Zone ID"
+    >
+  </div>
+</div>
 
     <button
       class="action-button game-submit"
@@ -4996,15 +4997,23 @@ if(!tombol.dataset.pencatatKlik){
  
  // MENJALANKAN PEMANTAU TIKTOK LIVE
 muatTiktokLivePublik();
-// CEK ID GAME MOBILE LEGENDS
+// CEK ID MOBILE LEGENDS DAN FREE FIRE
 async function cekIdGame(){
 
+ const game = document.getElementById("pilihGame").value;
  const id = document.getElementById("userIdGame").value.trim();
  const server = document.getElementById("zoneIdGame").value.trim();
  const hasil = document.getElementById("hasilCekGame");
 
- if(!id || !server){
-  hasil.textContent = "Masukkan User ID dan Zone ID terlebih dahulu.";
+ if(!id){
+  hasil.textContent = game === "free-fire"
+   ? "Masukkan Player ID Free Fire terlebih dahulu."
+   : "Masukkan User ID terlebih dahulu.";
+  return;
+ }
+
+ if(game === "mobile-legends" && !server){
+  hasil.textContent = "Masukkan Zone ID terlebih dahulu.";
   return;
  }
 
@@ -5012,9 +5021,17 @@ async function cekIdGame(){
 
  try{
 
-  const url = new URL(WORKER_URL + "/cek-game");
+  const endpoint = game === "free-fire"
+   ? "/cek-free-fire"
+   : "/cek-game";
+
+  const url = new URL(WORKER_URL + endpoint);
+
   url.searchParams.set("id", id);
-  url.searchParams.set("server", server);
+
+  if(game === "mobile-legends"){
+   url.searchParams.set("server", server);
+  }
 
   const response = await fetch(url);
   const data = await response.json();
@@ -5023,10 +5040,12 @@ async function cekIdGame(){
    throw new Error(data.pesan || "ID tidak dapat diperiksa.");
   }
 
-  hasil.textContent =
-   "Nickname: " + data.nickname +
-   " | User ID: " + data.id +
-   " | Zone ID: " + data.server;
+  hasil.textContent = game === "free-fire"
+   ? "Nickname: " + data.nickname +
+     " | Player ID: " + data.id
+   : "Nickname: " + data.nickname +
+     " | User ID: " + data.id +
+     " | Zone ID: " + data.server;
 
  }catch(error){
 
@@ -5034,6 +5053,36 @@ async function cekIdGame(){
 
  }
 }
+
+ // PENGATUR FORM MOBILE LEGENDS DAN FREE FIRE
+function aturFormGame() {
+  const game = document.getElementById("pilihGame").value;
+  const zoneField = document.getElementById("zoneField");
+  const zoneInput = document.getElementById("zoneIdGame");
+  const labelUser = document.querySelector(
+    'label[for="userIdGame"]'
+  );
+  const inputUser = document.getElementById("userIdGame");
+
+  if (game === "free-fire") {
+    zoneField.style.display = "none";
+    zoneInput.value = "";
+    labelUser.textContent = "Player ID";
+    inputUser.placeholder = "Masukkan Player ID Free Fire";
+  } else {
+    zoneField.style.display = "flex";
+    labelUser.textContent = "User ID";
+    inputUser.placeholder = "Masukkan User ID Mobile Legends";
+  }
+}
+
+// JALANKAN SAAT PILIHAN GAME BERUBAH
+document.getElementById("pilihGame").addEventListener(
+  "change",
+  aturFormGame
+);
+
+aturFormGame();
  
 </script> 
 </body>

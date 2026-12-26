@@ -3233,6 +3233,27 @@ main #cekGame.panel #hasilCekGame {
   position: relative;
 }
 
+#cekGame .game-header {
+  position: relative;
+  overflow: hidden;
+}
+
+#cekGame .game-banner {
+  width: 180px;
+  height: 125px;
+  object-fit: contain;
+  object-position: center;
+  margin-left: auto;
+  border-radius: 12px;
+}
+
+@media(max-width:600px) {
+  #cekGame .game-banner {
+    width: 95px;
+    height: 90px;
+  }
+}
+
 #cekGame .game-brand {
   display: flex;
   align-items: center;
@@ -3874,20 +3895,27 @@ main #cekGame.panel #hasilCekGame {
 <div id="cekGame" class="panel hidden game-checker">
 
   <!-- HEADER GAMING -->
-  <div class="game-header">
-    <div class="game-brand">
-      <span class="game-logo">◉</span>
-      <span>RADAR<br>PULSA <small>CS123</small></span>
-    </div>
+ <div class="game-header">
 
-    <div class="game-header-title">
-      <div class="gamepad-icon">🎮</div>
-      <div>
-        <h3>CEK ID GAME</h3>
-        <p>MOBILE LEGENDS · GAME ID CHECKER</p>
-      </div>
+  <div class="game-brand">
+    <span class="game-logo">◉</span>
+    <span>RADAR<br>PULSA <small>CS123</small></span>
+  </div>
+
+  <div class="game-header-title">
+    <div>
+      <h3>CEK ID GAME</h3>
+      <p>MOBILE LEGENDS · GAME ID CHECKER</p>
     </div>
   </div>
+
+  <img
+    class="game-banner"
+    src="banner-cek-game.png.jpg"
+    alt="Banner Cek ID Game Radar Pulsa CS123"
+  >
+
+</div>
 
   <!-- ISI FORM -->
   <div class="game-body">

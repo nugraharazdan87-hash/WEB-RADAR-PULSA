@@ -3239,18 +3239,25 @@ main #cekGame.panel #hasilCekGame {
 }
 
 #cekGame .game-banner {
-  width: 180px;
-  height: 125px;
+  width: 220px;
+  height: 140px;
   object-fit: contain;
   object-position: center;
   margin-left: auto;
-  border-radius: 12px;
+  border-radius: 14px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.2));
 }
 
 @media(max-width:600px) {
   #cekGame .game-banner {
-    width: 95px;
-    height: 90px;
+    width: 115px;
+    height: 100px;
+    margin-left: auto;
+  }
+
+  #cekGame .game-header {
+    gap: 10px;
+    padding: 18px 12px;
   }
 }
 
